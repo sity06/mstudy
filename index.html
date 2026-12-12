@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Find a good place to study at U-M right now, by how long it’s open, how far it is, and what it’s actually like.">
+  <meta name="theme-color" content="#0f1724">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trynna Study?">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Trynna Study?</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1724;
+      --surface: #172133;
+      --raised: #1d2a40;
+      --line: #2c3a52;
+      --ink: #edf2f8;
+      --muted: #a3b3c8;
+      --maize: #ffd257;
+      --good: #6fcf97;
+      --warn: #f0b45c;
+      --bad: #f08a80;
+      --link: #a9c8f5;
+      /* iPhones have a rounded system font. Everything else uses its own modern one. */
+      font-family: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scrollbar-gutter: stable; }
+    html:has(dialog[open]) { overflow: hidden; }
+    body { margin: 0; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    h1, h2, h3, h4, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    fieldset { border: 0; min-width: 0; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    button, select, input { font: inherit; color: inherit; }
+    button, select, summary, label { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--maize); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right));
+    }
+
+    /* Top bar */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding-top: env(safe-area-inset-top);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
+    .wordmark { color: var(--ink); font-size: 1.2rem; font-weight: 750; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+    .wordmark span { color: var(--maize); }
+    nav { display: flex; gap: 4px; }
+    nav a { padding: 9px 13px; border-radius: 999px; color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    nav a:hover { color: var(--ink); }
+    nav a[aria-current] { background: var(--raised); color: var(--ink); }
+
+    /* Search */
+    main { padding-block: 26px 56px; }
+    .find { display: grid; gap: 32px; }
+    .search { display: grid; gap: 22px; align-content: start; }
+    .ask { font-size: 1.6rem; font-weight: 650; line-height: 1.55; letter-spacing: -.02em; }
+    .ask select {
+      field-sizing: content;
+      max-width: 100%;
+      padding: 0 2px;
+      border: 0;
+      border-bottom: 2px solid var(--maize);
+      border-radius: 0;
+      background: transparent;
+      color: var(--maize);
+      font-weight: inherit;
+      letter-spacing: inherit;
+      appearance: none;
+    }
+    option { background: var(--surface); color: var(--ink); }
+    .later { display: flex; flex-wrap: wrap; gap: 12px; margin-top: -8px; }
+    .location { display: grid; justify-items: start; gap: 8px; margin-top: -8px; }
+    .later label, .map-app { display: grid; gap: 5px; color: var(--muted); font-size: .9rem; }
+    .later select, .later input, .map-app select, .browse input {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    legend { margin-bottom: 10px; padding: 0; font-weight: 650; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips button {
+      min-height: 40px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: .95rem;
+      transition: background-color .15s, border-color .15s;
+    }
+    .chips button:hover { border-color: var(--muted); }
+    .chips button[aria-pressed=true] { border-color: var(--maize); background: var(--maize); color: #1a1f2b; font-weight: 650; }
+    .segments { display: flex; padding: 4px; border-radius: 14px; background: var(--surface); }
+    .segments label { flex: 1; }
+    .segments input { position: absolute; opacity: 0; pointer-events: none; }
+    .segments span { display: block; padding: 8px 6px; border-radius: 11px; color: var(--muted); text-align: center; font-weight: 600; }
+    .segments input:checked + span { background: var(--raised); color: var(--ink); }
+    .segments input:focus-visible + span { outline: 3px solid var(--maize); outline-offset: 2px; }
+    summary { width: fit-content; padding-block: 6px; font-weight: 600; }
+    .settings > * + * { margin-top: 12px; }
+    .access { display: grid; gap: 14px; }
+    .access > div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .access p { flex-basis: 100%; font-weight: 600; }
+    .access label { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+    .access input { width: 18px; height: 18px; margin: 0; accent-color: var(--maize); }
+    .map-app { width: fit-content; }
+    .hint { color: var(--muted); font-size: .9rem; }
+    .note { margin-bottom: 16px; color: var(--muted); font-size: .95rem; }
+
+    /* Results */
+    .results { min-width: 0; }
+    .results h2 { margin-bottom: 14px; font-size: 1.35rem; }
+    .card { position: relative; padding: 18px; border-radius: 18px; background: var(--surface); }
+    .card + .card { margin-top: 12px; }
+    .card:hover { background: var(--raised); }
+    .card.top { padding: 22px; background: var(--raised); }
+    .card-head { display: flex; justify-content: space-between; gap: 16px; }
+    .building { color: var(--muted); font-size: .92rem; }
+    .card h3 { font-size: 1.15rem; }
+    .card.top h3 { font-size: 1.6rem; }
+    .card h3 a { color: inherit; text-decoration: none; }
+    /* The whole card opens the spot. Other links sit above this layer. */
+    .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+    .card h3 a:focus-visible { outline: 0; }
+    .card h3 a:focus-visible::after { outline: 3px solid var(--maize); outline-offset: 3px; }
+    .score { flex: none; text-align: right; line-height: 1.1; }
+    .score strong { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .score span { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .card.top .score strong { font-size: 2.2rem; }
+    .meter { display: block; height: 7px; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; }
+    .meter span { display: block; width: var(--fill); height: 100%; border-radius: inherit; background: var(--heat); }
+    .card > .meter { margin-block: 14px 12px; }
+    .card.top > .meter { height: 10px; }
+    .status { font-weight: 600; }
+    .status.good { color: var(--good); }
+    .status.warn { color: var(--warn); }
+    .status.bad { color: var(--bad); }
+    .status.off { color: var(--muted); }
+    .facts { color: var(--muted); font-size: .95rem; }
+    .blurb { margin-top: 8px; max-width: 62ch; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: .93rem; color: var(--muted); }
+    .card-links a { position: relative; }
+    .empty { color: var(--muted); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { border-color: var(--muted); }
+    .button.primary { border-color: var(--maize); background: var(--maize); color: #1a1f2b; }
+    #more { width: 100%; margin-top: 12px; }
+    #unavailable { margin-top: 22px; }
+    .off-list summary, .how summary { color: var(--muted); }
+    .off-list li { display: grid; gap: 1px; padding-block: 9px; border-top: 1px solid var(--line); }
+    .off-list li span { color: var(--muted); font-size: .92rem; }
+    .how p { max-width: 65ch; margin-top: 6px; color: var(--muted); font-size: .95rem; }
+
+    /* All spots */
+    #view-all h1 { font-size: 1.8rem; }
+    .browse { margin-block: 16px 10px; }
+    .browse input { width: 100%; max-width: 520px; }
+    .area { margin-top: 30px; }
+    .area > h2 { margin-bottom: 12px; font-size: 1.2rem; }
+    .house { padding: 18px; border-radius: 18px; background: var(--surface); }
+    .house + .house { margin-top: 12px; }
+    .house h3 { font-size: 1.12rem; }
+    .house h3 span { margin-left: 8px; color: var(--muted); font-weight: 500; font-size: .92rem; letter-spacing: 0; }
+    .house-head .status { margin-top: 3px; font-size: .93rem; }
+    .house ul { margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--line); }
+    .house li, .siblings li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; padding-block: 7px; }
+    .house li .status, .siblings .status { font-size: .92rem; font-weight: 500; }
+
+    /* One spot */
+    dialog {
+      width: min(560px, 100%);
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: var(--surface);
+      color: var(--ink);
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop { background: rgb(5 9 16 / .65); }
+    #detail-body { display: grid; gap: 10px; padding: 24px max(24px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) 24px; }
+    #detail-body header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    #detail-body h2 { font-size: 1.7rem; }
+    #detail-body h2:focus { outline: 0; }
+    .close { min-height: 40px; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--raised); font-weight: 600; }
+    .route iframe { display: block; width: 100%; height: min(380px, 60dvh); border: 0; border-radius: 16px; background: var(--raised); }
+    .detail-score { display: grid; gap: 8px; margin-top: 4px; }
+    .detail-score .score { display: flex; align-items: baseline; gap: 9px; text-align: left; }
+    .detail-score .score strong { font-size: 2rem; }
+    .detail-score .score span { font-size: 1rem; }
+    .detail-score .meter { height: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 8px 4px; }
+    #detail-body section { display: grid; gap: 7px; margin-top: 14px; }
+    #detail-body h3 { font-size: 1.05rem; }
+    .ratings { display: grid; gap: 9px; }
+    .ratings li { display: grid; grid-template-columns: 8.6em minmax(60px, 1fr) minmax(8.4em, auto); align-items: center; gap: 12px; }
+    .ratings li > span:last-child { color: var(--muted); font-size: .88rem; }
+    .takes { display: grid; gap: 14px; }
+    .takes li { padding-left: 14px; border-left: 2px solid var(--maize); }
+    .takes a, .takes span { color: var(--muted); font-size: .88rem; }
+    .hours + .hours { margin-top: 8px; }
+    .hours h4 { margin-bottom: 3px; color: var(--muted); font-size: .92rem; font-weight: 600; }
+    .hours dl div { display: grid; grid-template-columns: 6.4em 1fr; gap: 12px; padding-block: 4px; }
+    .hours dd { font-variant-numeric: tabular-nums; }
+    .hours dd span { margin-left: 8px; color: var(--muted); font-size: .88rem; }
+    .why { margin-top: 12px; }
+    .why ul { margin-top: 8px; }
+    .sources { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+    footer { display: grid; gap: 4px; padding-block: 20px max(26px, env(safe-area-inset-bottom)); color: var(--muted); font-size: .87rem; }
+    footer p { max-width: 80ch; }
+
+    @media (min-width: 940px) {
+      main { padding-top: 40px; }
+      .find { grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: start; }
+      .search { position: sticky; top: 98px; max-height: calc(100dvh - 118px); overflow-y: auto; padding: 3px; }
+      .ask { font-size: 1.85rem; }
+      dialog { border-radius: 22px 0 0 22px; }
+    }
+    @media (max-width: 600px) {
+      .find { gap: 24px; }
+      .search { gap: 18px; min-width: 0; }
+      .ask { font-size: 1.5rem; }
+      .chips { flex-wrap: nowrap; margin-inline: -18px; padding: 3px 18px; overflow-x: auto; scrollbar-width: none; }
+      .chips button { flex: none; }
+    }
+    @media (max-width: 480px) {
+      .ratings li { grid-template-columns: 7.4em 1fr; row-gap: 2px; }
+      .ratings li > span:last-child { grid-column: 2; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog[open] { animation: arrive .2s ease-out; }
+      @keyframes arrive { from { transform: translateX(28px); opacity: 0; } }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="shell bar-inner">
+      <a class="wordmark" href="#find">Trynna Study<span>?</span></a>
+      <nav aria-label="Main">
+        <a href="#find" data-view="find">Find</a>
+        <a href="#all" data-view="all">All spots</a>
+      </nav>
+    </div>
+  </header>
+
+  <noscript><p class="shell">This page needs JavaScript to check hours and rank spots.</p></noscript>
+
+  <main class="shell">
+    <section id="view-find" class="find" aria-labelledby="find-title">
+      <form id="search" class="search">
+        <h1 id="find-title" class="sr-only">Find a study spot</h1>
+        <p class="ask">
+          I’m leaving
+          <select id="when" aria-label="When you’re leaving">
+            <option value="now">now</option>
+            <option value="later">later</option>
+          </select>
+          from
+          <select id="from" aria-label="Where you’re starting from"></select>
+          to study for
+          <select id="need" aria-label="How long you want to study">
+            <option value="60">1 hour</option>
+            <option value="120">2 hours</option>
+            <option value="180">3 hours</option>
+            <option value="240">4 hours</option>
+            <option value="360">6 hours</option>
+            <option value="open">who knows how long</option>
+          </select>
+        </p>
+        <div id="later" class="later" hidden>
+          <label>Day <select id="day"></select></label>
+          <label>Time <input id="time" type="time" value="19:00" required></label>
+        </div>
+        <div id="location" class="location" hidden>
+          <button id="locate" class="button primary" type="button">Use my location</button>
+          <p id="location-status" class="hint" role="status"></p>
+        </div>
+
+        <fieldset>
+          <legend>What matters today?</legend>
+          <div id="priorities" class="chips"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Where?</legend>
+          <div id="campus" class="segments">
+            <label><input type="radio" name="campus" value="any" checked><span>Anywhere</span></label>
+            <label><input type="radio" name="campus" value="central"><span>Central</span></label>
+            <label><input type="radio" name="campus" value="north"><span>North</span></label>
+          </div>
+        </fieldset>
+
+        <details class="settings">
+          <summary>My dorm, school and map app</summary>
+          <p class="hint">Check what your MCard opens, and those places join your results.</p>
+          <div id="access" class="access"></div>
+          <label class="map-app">Open directions in
+            <select id="maps-app">
+              <option value="google">Google Maps</option>
+              <option value="apple">Apple Maps</option>
+            </select>
+          </label>
+        </details>
+      </form>
+
+      <div class="results">
+        <p id="term-note" class="note" hidden></p>
+        <h2 id="results-title" aria-live="polite"></h2>
+        <div id="results"></div>
+        <button id="more" class="button" type="button" hidden>Show more</button>
+        <div id="unavailable"></div>
+        <details class="how">
+          <summary>How scores work</summary>
+          <p>Each spot gets 0 to 100. Being open for your whole session counts the most, then the trip, your odds of a seat, the vibe, and warmth. Anything you pick under “What matters today?” counts extra, and places known to be bad at it drop.</p>
+          <p>Ratings come from student notes, published student reviews, and U-M’s own room descriptions. An overall rating from a student carries the most weight of any rating. If nobody has rated something yet, it counts as about average and says so. If you don’t know how long you’ll stay, places that stay open longer win. Trip times are estimates. Open a spot and tap “Show the route here” for the real one.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="view-all" aria-labelledby="all-title" hidden>
+      <h1 id="all-title">All spots</h1>
+      <div class="browse">
+        <input id="filter" type="search" placeholder="Search by name, nickname or floor" aria-label="Search spots" autocomplete="off">
+      </div>
+      <p id="all-note" class="hint" role="status"></p>
+      <div id="directory"></div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="shell">
+    <p>Made by a student for students. Not affiliated with or endorsed by the University of Michigan.</p>
+    <p>Hours checked <span id="checked"></span>. Your location stays on this page unless you open a route, which shares it with Google or Apple. Most building pins are from <a href="https://mguide.app/about/" target="_blank" rel="noopener noreferrer">MGuide</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</p>
+  </footer>
+
+  <script id="spot-data" type="application/json">{"checked":"2026-12-11","term":{"name":"Fall 2026","lastDay":"2026-12-19"},"finals":{"from":"2026-12-11","to":"2026-12-19"},"reviewSources":{"gems26":{"label":"U-M admissions student blog","published":"2026-09-23","url":"https://admissions.umich.edu/explore-visit/blog/hidden-gem-study-spots-around-campus","date":"Sep 2026"},"hcguide":{"label":"Her Campus U Mich","published":"2026-05-04","url":"https://www.hercampus.com/school/u-mich/a-guide-to-the-best-umich-study-spots/","date":"May 2026"},"hcunder":{"label":"Her Campus U Mich","published":"2025-12-05","url":"https://www.hercampus.com/school/u-mich/my-favorite-underrated-study-spots-at-umich/","date":"Dec 2025"},"current25":{"label":"Current Magazine","published":"2025-09-10","url":"https://www.ecurrent.com/?p=87214","date":"Sep 2025"},"mrads25":{"label":"LSA MRADS student post","published":"2025-03-11","url":"https://prod.lsa.umich.edu/mrads/news-events/all-news/search-news/studying-at-michigan--where-to-go-and-what-to-do.html","date":"Mar 2025"},"blog24":{"label":"U-M admissions student blog","published":"2024-10-09","url":"https://admissions.umich.edu/explore-visit/blog/study-spots-campus","date":"Oct 2024"},"themich24":{"label":"The Mich","published":"2024-04-09","url":"https://themich.org/2024/04/09/find-your-focus-the-essential-guide-to-central-campus-unique-study-spaces/","date":"Apr 2024"},"north24":{"label":"U-M admissions student blog","published":"2024-01-16","url":"https://admissions.umich.edu/explore-visit/blog/guide-north-campus","date":"Jan 2024"}},"groups":{"north-quad":{"label":"North Quad","kind":"dorm"},"east-quad":{"label":"East Quad","kind":"dorm"},"south-quad":{"label":"South Quad","kind":"dorm"},"alice-lloyd":{"label":"Alice Lloyd","kind":"dorm"},"markley":{"label":"Markley","kind":"dorm"},"munger":{"label":"Munger","kind":"dorm"},"engineering":{"label":"Engineering","kind":"school"},"public-health":{"label":"Public Health","kind":"school"},"education":{"label":"Education","kind":"school"},"art-arch":{"label":"Stamps / Taubman","kind":"school"}},"startingPoints":[{"id":"north-quad","label":"North Quad","pin":[42.28055,-83.74019]},{"id":"diag","label":"the Diag","pin":[42.27615,-83.73813]},{"id":"union","label":"the Union","pin":[42.27523,-83.74155]},{"id":"cctc","label":"CCTC","pin":[42.27737,-83.73527]},{"id":"east-quad","label":"East Quad","pin":[42.27274,-83.73519]},{"id":"hill","label":"the Hill","pin":[42.28018,-83.73148]},{"id":"pierpont","label":"Pierpont","pin":[42.2912,-83.71751]}],"busHubs":{"central":[42.27737,-83.73527],"north":[42.2912,-83.71751]},"buildings":[{"id":"league","reddit":"League","name":"Michigan League","area":"central","address":"911 N University Ave","pin":[42.27927,-83.73749],"doors":{"regular":{"windows":[[480,1320,"open"],[1860,2760,"open"],[3300,4200,"open"],[4740,5640,"open"],[6180,7080,"open"],[7620,8640,"open"],[9060,10080,"open"]],"rows":[["Mon–Thu","7am–10pm","open"],["Fri–Sat","7am–midnight","open"],["Sun","8am–10pm","open"]]}},"perks":["Fourth floor: free coffee, tea and ice. The Inn is on that floor, so it may be meant for hotel guests."],"sources":[{"label":"League hours","url":"https://uunions.umich.edu/league/"},{"label":"Dining hours","url":"https://dining.umich.edu/menus-locations/regularhours/"},{"label":"Lounges","url":"https://uunions.umich.edu/spaces-places/"}],"spots":[{"id":"league-underground","name":"The Underground","where":"Basement. Take the stairs or elevator down one level from the main floor.","about":"Big round booths and group tables, so it works alone or with people. Low-key enough that it doubles as a nap spot.","tags":["talk","food"],"ratings":{"seats":[4,"official"]},"takes":[{"by":"founder","text":"Good nap spot too. There’s sometimes a jazz practice around 4pm on Sundays."},{"by":"gems26","text":"Points groups here for the large circular booths when the first floor is full."}]},{"id":"league-cafe","name":"Café area (Maizie’s)","where":"First floor, around Maizie’s Kitchen & Market.","about":"Cozy, with natural light and background music. The café shuts well before the building does, so move to the Underground after that.","hours":{"regular":{"windows":[[1920,2580,"open"],[3360,4020,"open"],[4800,5460,"open"],[6240,6900,"open"],[7680,8280,"open"]],"rows":[["Mon–Thu","8am–7pm","open"],["Fri","8am–6pm","open"]]}},"busy":"Fills up around lunch.","tags":["talk","food"],"ratings":{"seats":[3,"reviews"],"vibe":[4,"reviews"],"light":[4,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"gems26","text":"A favorite between-class stop. The café has outlets, but the first floor fills on busy days."}]}]},{"id":"hatcher","reddit":"Hatcher OR \"grad library\"","name":"Hatcher Graduate Library","aka":"Grad Library, Hatch","area":"central","address":"The Diag, 913 S University Ave","pin":[42.27615,-83.73813],"doorNote":"Use the North entrance off the Diag. The South entrance needs an MCard after 6pm.","doors":{"regular":{"windows":[[780,1440,"open"],[1920,2880,"open"],[3360,4320,"open"],[4800,5760,"open"],[6240,7200,"open"],[7680,8220,"open"],[9240,9660,"open"]],"rows":[["Mon–Thu","8am–midnight","open"],["Fri","8am–5pm","open"],["Sat","10am–5pm","open"],["Sun","1pm–midnight","open"]]}},"sources":[{"label":"Library hours","url":"https://lib.umich.edu/locations-and-hours/hours-view"},{"label":"Evening entrances","url":"https://lib.umich.edu/locations-and-hours/hatcher-library/evening-access/"}],"spots":[{"id":"hatcher-asia","name":"Asia Library Reading Room","where":"Hatcher North, 4th floor, room 421.","about":"Bright, with a mix of seating and a separate quiet room. A calmer alternative to the big Reference Room.","tags":["quiet"],"ratings":{"vibe":[4,"official"],"light":[5,"official"],"quiet":[5,"official"]},"takes":[],"sources":[{"label":"Asia Library room","url":"https://lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/asia-library-reading-room/"}]},{"id":"hatcher-reference","name":"Reference Reading Room","where":"Hatcher North, 2nd floor, room 200. Outlets are under the long tables.","about":"The classic one: high ceilings, huge windows, long shared tables, and near silence. Charge up first.","tags":["quiet"],"ratings":{"vibe":[5,"official"],"light":[4,"official"],"quiet":[5,"official"],"outlets":[2,"founder"]},"takes":[{"by":"founder","text":"Limited outlets."}],"sources":[{"label":"Reference Room","url":"https://lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-reference-reading-room/"}]},{"id":"hatcher-international","name":"International Studies Reading Room","where":"Hatcher North, 1st floor, room 110, right by the lobby.","about":"Small, low-noise room with west-facing windows, tables, and a couple of armchairs.","tags":["quiet"],"ratings":{"vibe":[4,"official"],"light":[4,"official"],"quiet":[4,"official"]},"takes":[],"sources":[{"label":"International Studies room","url":"https://lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/international-studies-reading-room/"}]},{"id":"hatcher-stacks","name":"Stacks and South carrels","where":"Hatcher South. Carrels on almost every floor; floors 3 to 5 are mostly open, and floor 6 has reservable ones with doors.","about":"Silent single desks between the shelves. Made for long sessions and heavy writing. It’s easy to get turned around, so note your floor.","tags":["quiet"],"ratings":{"seats":[5,"reviews"],"quiet":[5,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"gems26","text":"Silent and great for long sessions, though a little intimidating to navigate."},{"by":"themich24","text":"The carrels on floors 3 to 6 have a desk, a window and outlets, and there’s usually one open."}]},{"id":"hatcher-lobby","name":"Grad Library lobby","where":"Hatcher North, 1st floor, just inside the Diag entrance.","about":"A quick stop more than a camp-out. If it’s full, room 110 is a few steps away.","tags":["talk"],"ratings":{},"takes":[]}]},{"id":"shapiro","reddit":"UGLi OR Shapiro","name":"Shapiro Undergraduate Library","aka":"UGLi","area":"central","address":"919 S University Ave","pin":[42.2757,-83.73721],"doorNote":"MCard needed from midnight to 8am.","doors":{"regular":{"windows":[[600,1440,"open"],[1440,1920,"mcard"],[1920,2880,"open"],[2880,3360,"mcard"],[3360,4320,"open"],[4320,4800,"mcard"],[4800,5760,"open"],[5760,6240,"mcard"],[6240,7200,"open"],[7200,7680,"mcard"],[7680,8280,"open"],[9240,9720,"open"]],"rows":[["Mon–Thu","8am–midnight","open"],["Fri","8am–6pm","open"],["Sat","10am–6pm","open"],["Sun","10am–midnight","open"],["Mon–Fri","midnight–8am","mcard"]]},"finals":{"windows":[[600,1440,"open"],[1440,1920,"mcard"],[1920,2880,"open"],[2880,3360,"mcard"],[3360,4320,"open"],[4320,4800,"mcard"],[4800,5760,"open"],[5760,6240,"mcard"],[6240,7200,"open"],[7200,7680,"mcard"],[7680,8640,"open"],[9240,10080,"open"]],"rows":[["Mon–Fri","8am–midnight","open"],["Sat–Sun","10am–midnight","open"],["Mon–Fri","midnight–8am","mcard"]]}},"sources":[{"label":"Library hours","url":"https://lib.umich.edu/locations-and-hours/hours-view"},{"label":"Book a group room","url":"https://lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/shapiro-bookable-study-rooms/"}],"spots":[{"id":"shapiro-fourth","name":"Fourth floor","where":"Top floor. Try the window nooks first.","about":"The quiet floor of the UGLi, and one of the few places open overnight on weeknights.","busy":"Seats go fast during midterms and finals.","tags":["quiet"],"ratings":{"seats":[4,"reviews"],"quiet":[4,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"themich24","text":"Quiet on the fourth floor, loud in the basement."},{"by":"hcguide","text":"8 out of 10 for finding a seat in the building overall."},{"by":"blog24","text":"Floors 2 and 4 are the quietest."}],"sources":[{"label":"Floor 4","url":"https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/shapiro-floor-4/"}]},{"id":"shapiro-lower","name":"Floors 1 to 3","where":"Group rooms are on floors 2 and 3. Book ahead, or walk in overnight.","about":"The social side of the library. Floor 3 is the renovated one, with daylight and comfier seats.","busy":"Seats go fast during midterms and finals.","tags":["talk","food"],"ratings":{"seats":[4,"reviews"],"quiet":[2,"reviews"],"outlets":[4,"reviews"],"light":[4,"reviews"]},"takes":[{"by":"hcguide","text":"Lively, and a good place to meet a group. You can book rooms for projects."},{"by":"themich24","text":"The renovated third floor has daylight and comfortable seats."},{"by":"blog24","text":"Floors 1 and 3 are the loudest because of group work."}]},{"id":"shapiro-berts","name":"Bert’s Café","where":"First floor of the UGLi.","about":"Coffee and café tables inside the library. These are service hours, so the library itself stays open later.","hours":{"regular":{"windows":[[720,1200,"open"],[1920,2760,"open"],[3360,4200,"open"],[4800,5640,"open"],[6240,7080,"open"],[7680,8220,"open"]],"rows":[["Sun","noon–8pm","open"],["Mon–Thu","8am–10pm","open"],["Fri","8am–5pm","open"]]}},"tags":["talk","food"],"ratings":{},"takes":[],"sources":[{"label":"Café hours","url":"https://dining.umich.edu/menus-locations/regularhours/"}]}]},{"id":"union","reddit":"Union","name":"Michigan Union","area":"central","address":"530 S State St","pin":[42.27523,-83.74155],"doors":{"regular":{"windows":[[540,1560,"open"],[1860,3000,"open"],[3300,4440,"open"],[4740,5880,"open"],[6180,7320,"open"],[7620,8760,"open"],[9060,10200,"open"]],"rows":[["Mon–Sat","7am–2am","open"],["Sun","9am–2am","open"]]}},"perks":["Fourth floor: massage chairs in the Wellness Zone (MCard), and sometimes free food."],"sources":[{"label":"Union hours","url":"https://uunions.umich.edu/union/"},{"label":"Lounges","url":"https://uunions.umich.edu/spaces-places/"},{"label":"Wellness Zone","url":"https://wolverinewellness.umich.edu/wellness-zones"}],"spots":[{"id":"union-quiet","name":"Quiet Study Lounge","where":"First floor, just inside the State Street entrance.","about":"Comfortable chairs, tables and good lighting, and open as late as the building. The easy answer for a late night.","tags":["quiet","food"],"ratings":{"seats":[3,"reviews"],"vibe":[4,"official"],"light":[4,"official"],"quiet":[5,"reviews"]},"takes":[{"by":"hcguide","text":"Feels like a library inside a busy building, and it’s very quiet. 6 out of 10 for finding a seat."}]},{"id":"union-ideahub","name":"IdeaHub","where":"Second floor. It’s the student org co-working space.","about":"Open tables with a working buzz. Better for group projects or low-stakes work than for silence.","hoursStatus":"unconfirmed","hoursNote":"The Union page showed noon to 10pm for Friday only. Other days here follow the building.","busy":"A bit noisy and full in the afternoon.","tags":["talk","food"],"ratings":{"seats":[3,"founder"],"quiet":[2,"founder"]},"takes":[{"by":"founder","text":"A bit noisy and full in the afternoon, but you can usually find a spot."}],"sources":[{"label":"IdeaHub","url":"https://uunions.umich.edu/service/ideahub/"}]},{"id":"union-ward","name":"Willis Ward Lounge","where":"In the Union, through the east doorway.","about":"Soft seating around a fireplace. Cozy and social, so bring headphones.","tags":["talk","food"],"ratings":{"seats":[4,"reviews"]},"takes":[{"by":"hcguide","text":"The Union has plenty of couches and tables across its floors. 9 out of 10 for finding a seat."}]}]},{"id":"public-health","reddit":"\"public health\" OR SPH","name":"School of Public Health","aka":"SPH","area":"hill","address":"1415 Washington Heights","pin":[42.28082,-83.73042],"doors":{"regular":{"windows":[[0,1440,"public-health"],[1440,2880,"public-health"],[1860,2520,"open"],[2880,4320,"public-health"],[3300,3960,"open"],[4320,5760,"public-health"],[4740,5400,"open"],[5760,7200,"public-health"],[6180,6840,"open"],[7200,8640,"public-health"],[7620,8280,"open"],[8640,10080,"public-health"]],"rows":[["Mon–Fri","7am–6pm","open"],["Every day","24 hours","public-health"]]}},"stay":{"minutes":null,"note":"The doors lock at 6pm, but if you’re already inside you can keep studying. Step out and you’re locked out. This is a student tip. Officially, after-hours access is for Public Health people."},"sources":[{"label":"SPH facilities and lounges","url":"https://sph.umich.edu/about/facilities.html"}],"spots":[{"id":"sph-tower","name":"SPH1 tower lounges","where":"SPH1 tower, north end of floors 3 to 7. There’s also open seating near room 2610.","about":"Lounges with kitchenettes on five floors in a row, so if one is full you can try the next level up.","tags":["quiet"],"ratings":{"overall":[5,"founder"]},"takes":[{"by":"founder","text":"An excellent study building. It says it closes at 6pm, but you can stay as long as you want if you don’t leave and lock yourself out."}]},{"id":"sph-lounge","name":"SPH1 student lounge","where":"SPH1, first floor, room 1627.","about":"The school’s main student lounge. It’s meant for Public Health students first, so be a good guest.","tags":["talk"],"ratings":{"overall":[5,"founder"]},"takes":[]}]},{"id":"sab","reddit":"SAB OR \"student activities\"","name":"Student Activities Building","aka":"SAB","area":"central","address":"515 E Jefferson St","pin":[42.27654,-83.74247],"doors":{"regular":{"windows":[[1920,2460,"open"],[3360,3900,"open"],[4800,5340,"open"],[6240,6780,"open"],[7680,8220,"open"]],"rows":[["Mon–Fri","8am–5pm","open"]]}},"doorNote":"These are the posted office hours. No official door schedule turned up.","stay":{"minutes":120,"note":"Posted hours end at 5pm, but it’s usually usable for a couple more hours."},"sources":[{"label":"Career Center hours","url":"https://careercenter.umich.edu/content/campus-interview-visitor-information"}],"spots":[{"id":"sab-balcony","name":"Second-floor balcony","where":"Second floor, out on the balcony.","about":"A smaller, easy-to-miss spot near the Union. If it’s taken, the Union is the backup.","tags":[],"ratings":{},"takes":[{"by":"founder","text":"Usually stays open a couple of hours past 5."}]}]},{"id":"angell-mason","reddit":"Fishbowl OR Mason","name":"Angell, Mason and Haven Halls","area":"central","address":"435 S State St","pin":[42.27681,-83.73991],"doorNote":"At night and on weekends, use the Haven Hall door on the Diag with your MCard.","doors":{"regular":{"windows":[[480,8610,"mcard"],[1860,2520,"open"],[3300,3960,"open"],[4740,5400,"open"],[6180,6840,"open"],[7620,8280,"open"],[9120,10050,"mcard"]],"rows":[["Mon–Fri","7am–6pm","open"],["Sun","8am–11:30pm Fri, nonstop","mcard"],["Sat","8am–11:30pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"fishbowl","name":"The Fishbowl","where":"Angell Hall courtyard, between Angell, Mason and Haven. It’s the glass-walled computer lab.","about":"Rows of Macs and PCs plus color printers. Good when you need a big screen or a late night near the Diag.","hours":{"regular":{"windows":[[600,8610,"open"],[9240,10050,"open"]],"rows":[["Sun","10am–11:30pm Fri, nonstop","open"],["Sat","10am–11:30pm","open"]]}},"hoursNote":"Weekend opening is from a 2024 student guide. The rest matches the building’s door hours.","busy":"Popular and noisy during the day.","tags":["talk"],"ratings":{"seats":[3,"reviews"],"quiet":[2,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"themich24","text":"Loud and sometimes busy, with partitioned desks, tables and couches."}]}]},{"id":"cccb","reddit":"CCCB","name":"Central Campus Classroom Building","aka":"CCCB","area":"central","address":"1225 Geddes Ave","pin":[42.27801,-83.73396],"doors":{"regular":{"windows":[[540,1320,"mcard"],[1860,2520,"open"],[2520,2760,"mcard"],[3300,3960,"open"],[3960,4200,"mcard"],[4740,5400,"open"],[5400,5640,"mcard"],[6180,6840,"open"],[6840,7080,"mcard"],[7620,8280,"open"],[8280,8520,"mcard"],[9180,9720,"mcard"]],"rows":[["Mon–Fri","7am–6pm","open"],["Mon–Fri","6pm–10pm","mcard"],["Sat","9am–6pm","mcard"],["Sun","9am–10pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"cccb-third","name":"Third floor and up","where":"Seating is on every floor. The third floor looks out over the east side of campus.","about":"New building with big windows, booths, tables and single desk-chairs. Best in the evening or between class changes.","busy":"Noisy when lectures let out.","tags":["talk"],"ratings":{"vibe":[4,"reviews"],"light":[4,"reviews"],"quiet":[3,"reviews"]},"takes":[{"by":"gems26","text":"Study seating with windows on every floor. Good in the evening and between lectures."},{"by":"mrads25","text":"The third floor is the favorite. Noise depends on the floor."}]}]},{"id":"palmer","reddit":"\"Palmer Commons\"","name":"Palmer Commons","area":"central","address":"100 Washtenaw Ave","pin":[42.28081,-83.73388],"doors":{"regular":{"windows":[[660,1140,"open"],[1860,2760,"open"],[3300,4200,"open"],[4740,5640,"open"],[6180,7080,"open"],[7620,8520,"open"],[9300,9780,"open"]],"rows":[["Mon–Fri","7am–10pm","open"],["Sat–Sun","11am–7pm","open"]]}},"sources":[{"label":"Palmer Commons hours","url":"https://palmercommons.umich.edu/"},{"label":"Places to study","url":"https://palmercommons.umich.edu/article/places-study"}],"spots":[{"id":"palmer-nooks","name":"Third floor and upper nooks","where":"The big open study area is on the third floor, with smaller nooks on 4, 5 and 6. The 6th-floor boardrooms are first come, first served when there’s no event. Ask at the third-floor Welcome Desk.","about":"A conference center that stays calm between events. Lots of daylight, booths and tables, right by the Museum of Natural History.","tags":["quiet","talk"],"ratings":{"seats":[4,"reviews"],"vibe":[4,"reviews"],"light":[5,"reviews"],"quiet":[3,"reviews"]},"takes":[{"by":"hcunder","text":"Lots of daylight, with booths and high-tops that are rarely busy."},{"by":"gems26","text":"Works for talking, quiet study or meeting a group."}]}]},{"id":"ross","reddit":"Ross OR \"Winter Garden\"","name":"Ross School of Business","area":"central","address":"701 Tappan Ave","pin":[42.27257,-83.73765],"doors":{"regular":{"windows":[[420,1320,"mcard"],[1860,2760,"mcard"],[3300,4200,"mcard"],[4740,5640,"mcard"],[6180,7080,"mcard"],[7620,8520,"mcard"],[9060,9960,"mcard"]],"rows":[["Every day","7am–10pm","mcard"]]}},"sources":[{"label":"Ross building hours","url":"https://michiganross.umich.edu/about/building-hours"}],"spots":[{"id":"ross-winter-garden","name":"Winter Garden","where":"The big atrium off the Tappan Avenue entrance.","about":"Bright, busy and energetic. Good people-watching, less good for silence. Same hours every day, weekends included.","busy":"Packed at peak class times.","tags":["talk","food"],"ratings":{"seats":[2,"reviews"],"vibe":[4,"reviews"],"light":[4,"reviews"],"quiet":[2,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"hcguide","text":"Energetic, and very busy at peak class hours. 5 out of 10 for finding a seat."},{"by":"themich24","text":"Modern and sunny, but seats are hard to come by."}]}]},{"id":"trotter","reddit":"Trotter","name":"Trotter Multicultural Center","area":"central","address":"428 S State St","pin":[42.2771,-83.74109],"routeByAddress":true,"doors":{"regular":{"windows":[[600,1440,"open"],[1920,2880,"open"],[3360,4320,"open"],[4800,5760,"open"],[6240,7200,"open"],[7680,8640,"open"],[9240,10080,"open"]],"rows":[["Mon–Fri","8am–midnight","open"],["Sat–Sun","10am–midnight","open"]]}},"sources":[{"label":"Trotter hours","url":"https://trotter.umich.edu/"}],"spots":[{"id":"trotter-lounges","name":"Lounge areas","where":"Off State Street, across from Angell Hall.","about":"Community lounges for studying, meeting and eating, open to midnight all week. Events can take over the space.","tags":["talk"],"ratings":{},"takes":[]}]},{"id":"bsb","reddit":"BSB OR \"biological sciences\"","name":"Biological Sciences and Natural History Museum","aka":"BSB","area":"central","address":"1105 N University Ave","pin":[42.27892,-83.7345],"doors":{"regular":{"windows":[[570,960,"open"],[1860,2520,"open"],[2520,2760,"mcard"],[3300,3960,"open"],[3960,4200,"mcard"],[4740,5400,"open"],[5400,5640,"mcard"],[6180,6840,"open"],[6840,7080,"mcard"],[7620,8280,"open"],[8280,8520,"mcard"],[9210,9600,"open"]],"rows":[["Mon–Fri","7am–6pm","open"],["Mon–Fri","6pm–10pm","mcard"],["Sat–Sun","9:30am–4pm","open"]]}},"doorNote":"On weekends only the West Atrium doors are open, on museum hours.","sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"bsb-atrium","name":"Atrium tables by Darwin’s","where":"Ground-floor atrium, next to Darwin’s café.","about":"Study next to dinosaur bones. Darwin’s serves weekdays 8am to 3:30pm. Expect museum visitors on weekends.","tags":["talk","food"],"ratings":{"vibe":[4,"reviews"]},"takes":[{"by":"mrads25","text":"Tables look out at the dinosaur bones, with snacks right there."}]}]},{"id":"kinesiology","reddit":"Kines OR Kinesiology","name":"School of Kinesiology","area":"central","address":"830 N University Ave","pin":[42.27793,-83.73901],"doorNote":"Entrances are on the west side by the small lot and the south side by the Diag.","doors":{"regular":{"windows":[[1890,2460,"open"],[2460,2700,"mcard"],[3330,3900,"open"],[3900,4140,"mcard"],[4770,5340,"open"],[5340,5610,"mcard"],[6210,6780,"open"],[6780,7020,"mcard"],[7650,8220,"open"]],"rows":[["Mon–Fri","7:30am–5pm","open"],["Mon–Tue","5pm–9pm","mcard"],["Wed","5pm–9:30pm","mcard"],["Thu","5pm–9pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"kines-second","name":"Second floor","where":"Second floor, up from the main atrium.","about":"Renovated in 2021, with booths, shared tables and a lot of natural light. The main atrium is the loud part.","busy":"The atrium gets loud, and tables there are hard to get.","tags":["talk"],"ratings":{"seats":[2,"reviews"],"vibe":[4,"reviews"],"light":[4,"reviews"],"quiet":[2,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"current25","text":"Mostly natural light. The atrium can be noisy and hard to get a table in."},{"by":"themich24","text":"Always busy and loud, with seats that look out over the atrium."}]}]},{"id":"weiser","reddit":"Weiser","name":"Weiser Hall","area":"central","address":"500 Church St","pin":[42.27646,-83.73508],"doors":{"regular":{"windows":[[1860,2520,"open"],[2520,2760,"mcard"],[3300,3960,"open"],[3960,4200,"mcard"],[4740,5400,"open"],[5400,5640,"mcard"],[6180,6840,"open"],[6840,7080,"mcard"],[7620,8280,"open"],[8280,8520,"mcard"]],"rows":[["Mon–Fri","7am–6pm","open"],["Mon–Fri","6pm–10pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"weiser-upper","name":"Common areas above floor 2","where":"Take the elevator up. Anywhere above the second floor.","about":"Open common areas stacked up a tower on the east edge of the Diag. Keep going up until you find a free one.","tags":[],"ratings":{},"takes":[{"by":"founder","text":"Anywhere above the 2nd floor."}]}]},{"id":"east-hall","reddit":"\"East Hall\"","name":"East Hall","area":"central","address":"530 Church St","pin":[42.27571,-83.73531],"doors":{"regular":{"windows":[[420,1320,"mcard"],[1860,2520,"open"],[2520,2760,"mcard"],[3300,3960,"open"],[3960,4200,"mcard"],[4740,5400,"open"],[5400,5640,"mcard"],[6180,6840,"open"],[6840,7080,"mcard"],[7620,8280,"open"],[8280,8520,"mcard"],[9060,9960,"mcard"]],"rows":[["Mon–Fri","7am–6pm","open"],["Mon–Fri","6pm–10pm","mcard"],["Sat–Sun","7am–10pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"east-hall-fourth","name":"Fourth-floor common area","where":"Fourth floor common area.","about":"One of the few Central buildings open at 7am on weekends, so it’s a strong early Saturday option.","tags":[],"ratings":{},"takes":[]}]},{"id":"thayer","reddit":"Thayer","name":"Thayer Building","area":"central","address":"202 S Thayer St","pin":[42.28009,-83.74005],"doors":{"regular":{"windows":[[1860,2520,"open"],[2520,2610,"mcard"],[3300,3960,"open"],[3960,4050,"mcard"],[4740,5400,"open"],[5400,5490,"mcard"],[6180,6840,"open"],[6840,6930,"mcard"],[7620,8280,"open"],[8280,8370,"mcard"]],"rows":[["Mon–Fri","7am–6pm","open"],["Mon–Fri","6pm–7:30pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"}],"spots":[{"id":"thayer-third","name":"Third-floor tables","where":"Third floor, in the open area.","about":"Open-area tables just down the street from North Quad. A quick weekday stop, not a late-night one.","tags":[],"ratings":{},"takes":[{"by":"founder","text":"Tables in the 3rd-floor open area."}]}]},{"id":"marsal","reddit":"Marsal OR \"school of education\"","name":"Marsal School of Education","area":"central","address":"610 E University Ave","pin":[42.27397,-83.7364],"doors":{"regular":{"windows":[[0,1440,"education"],[1440,2880,"education"],[1860,2700,"mcard"],[2880,4320,"education"],[3300,4140,"mcard"],[4320,5760,"education"],[4740,5580,"mcard"],[5760,7200,"education"],[6180,7020,"mcard"],[7200,8640,"education"],[7620,8460,"mcard"],[8640,10080,"education"]],"rows":[["Mon–Fri","7am–9pm","mcard"],["Every day","24 hours","education"]]}},"perks":["There may be a free soda machine."],"sources":[{"label":"Marsal building hours","url":"https://marsal.umich.edu/faq/frequently-asked-questions/general-questions/what-are-building-hours-marsal-family-school"},{"label":"Floor plans","url":"https://marsal.umich.edu/rooms-floor-plans"}],"spots":[{"id":"marsal-second","name":"Second-floor lounge","where":"Second floor, where the hallways meet. There’s another student lounge on the first floor, room 1330.","about":"A large study lounge. You need an MCard to get in, even during the day.","tags":[],"ratings":{},"takes":[{"by":"founder","text":"Large study lounge at the intersection of the halls, plus a free soda machine."}]}]},{"id":"umma","reddit":"UMMA","name":"U-M Museum of Art","aka":"UMMA","area":"central","address":"525 S State St","pin":[42.2755,-83.73974],"doors":{"regular":{"windows":[[660,1200,"open"],[3480,3900,"open"],[4920,5340,"open"],[6360,6960,"open"],[7800,8400,"open"],[9300,9840,"open"]],"rows":[["Tue–Wed","10am–5pm","open"],["Thu–Fri","10am–8pm","open"],["Sat–Sun","11am–8pm","open"]]}},"doorNote":"Galleries are closed Mondays. The café isn’t.","sources":[{"label":"UMMA hours","url":"https://umma.umich.edu/visit/"},{"label":"UMMA café","url":"https://umma.umich.edu/umma-cafe/"}],"spots":[{"id":"umma-second","name":"Second-floor seating","where":"Second floor, in and around the galleries.","about":"A change of scenery for reading or lighter work. It’s a museum first, so don’t expect desks.","tags":["quiet"],"ratings":{},"takes":[]},{"id":"umma-cafe","name":"UMMA Café","where":"First floor.","about":"The museum itself lists the café as a study spot. It’s open Mondays, when the galleries aren’t.","doors":{"regular":{"windows":[[660,1020,"open"],[1920,2460,"open"],[3360,3900,"open"],[4800,5340,"open"],[6240,6780,"open"],[7680,8220,"open"],[9300,9660,"open"]],"rows":[["Mon–Fri","8am–5pm","open"],["Sat–Sun","11am–5pm","open"]]}},"tags":["talk","food"],"ratings":{},"takes":[]}]},{"id":"north-quad","reddit":"\"North Quad\"","name":"North Quad","area":"central","address":"105 S State St","pin":[42.28055,-83.74019],"doorNote":"Academic side only. On weekends, use the Washington Street entrance.","doors":{"regular":{"windows":[[480,1320,"mcard"],[1860,2520,"open"],[2520,2760,"mcard"],[3300,3960,"open"],[3960,4200,"mcard"],[4740,5400,"open"],[5400,5640,"mcard"],[6180,6840,"open"],[6840,7080,"mcard"],[7620,8280,"open"],[8280,8520,"mcard"],[9120,9960,"mcard"]],"rows":[["Mon–Fri","7am–6pm","open"],["Mon–Fri","6pm–10pm","mcard"],["Sat–Sun","8am–10pm","mcard"]]}},"sources":[{"label":"LSA building hours","url":"https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html"},{"label":"Edward Said Lounge","url":"https://connectandengage.housing.umich.edu/edward-said-multicultural-lounge/using-this-space/"}],"spots":[{"id":"nq-academic","name":"Academic side and Language Center","where":"Main floor and basement of the academic tower.","about":"Couches and armchairs, plus some four-person tables. The basement Language Center swings from lively to silent.","tags":["quiet"],"ratings":{"vibe":[4,"reviews"],"quiet":[4,"reviews"]},"takes":[{"by":"current25","text":"Very quiet, with comfortable couches and armchairs on the main and basement floors."}]},{"id":"nq-study-rooms","name":"First-floor study rooms","where":"First floor, next to the Edward Said Lounge. The lounge has its own State Street entrance.","about":"Small study rooms with a lounge next door as the fallback. For North Quad residents.","doors":{"regular":{"windows":[[600,1440,"north-quad"],[2040,2880,"north-quad"],[3480,4320,"north-quad"],[4920,5760,"north-quad"],[6360,7200,"north-quad"],[7800,8640,"north-quad"],[9240,10080,"north-quad"]],"rows":[["Every day","10am–midnight","north-quad"]]}},"hoursNote":"These are the lounge’s posted hours. The study rooms may differ.","tags":["quiet"],"ratings":{},"takes":[{"by":"founder","text":"Study rooms next to the lounge."}]}]},{"id":"taubman-library","reddit":"Taubman","name":"Taubman Health Sciences Library","area":"hill","address":"1135 Catherine St","pin":[42.2836,-83.73449],"doorNote":"Use the Catherine Street entrance. Extended hours are for health sciences students.","doors":{"regular":{"windows":[[1980,2460,"open"],[3420,3900,"open"],[4860,5340,"open"],[6300,6780,"open"],[7740,8220,"open"]],"rows":[["Mon–Fri","9am–5pm","open"]]}},"sources":[{"label":"Library hours","url":"https://lib.umich.edu/locations-and-hours/hours-view"}],"spots":[{"id":"taubman-fourth","name":"Fourth floor","where":"Floor 4, which is street level from Catherine Street.","about":"The public floor of the medical campus library. A weekday daytime pick if you’re already near the hospital or the Hill.","tags":["quiet"],"ratings":{},"takes":[]}]},{"id":"east-quad","reddit":"\"East Quad\"","name":"East Quad","area":"central","address":"701 E University Ave","pin":[42.27274,-83.73519],"doors":{"regular":{"windows":[[0,1440,"east-quad"],[1440,2880,"east-quad"],[1860,2700,"mcard"],[2880,4320,"east-quad"],[3300,4140,"mcard"],[4320,5760,"east-quad"],[4740,5580,"mcard"],[5760,7200,"east-quad"],[6180,7020,"mcard"],[7200,8640,"east-quad"],[7620,8460,"mcard"],[8640,10080,"east-quad"]],"rows":[["Mon–Fri","7am–9pm","mcard"],["Every day","24 hours","east-quad"]]}},"doorNote":"The weekday window is for the Residential College side. Other times need a resident.","sources":[{"label":"Residential College access","url":"https://lsa.umich.edu/rc/about/room-reservations.html"},{"label":"Café hours","url":"https://dining.umich.edu/menus-locations/cafes/east-quad/"}],"spots":[{"id":"eq-cafe","name":"Blue Café seating","where":"Main floor, right as you walk in.","about":"Easy tables by the entrance with coffee next to them. Weekdays are the safe bet if you don’t live here.","hours":{"regular":{"windows":[[720,1320,"open"],[2040,2760,"open"],[3480,4200,"open"],[4920,5640,"open"],[6360,7080,"open"],[7800,8520,"open"],[9360,9960,"open"]],"rows":[["Mon–Fri","10am–10pm","open"],["Sat–Sun","noon–10pm","open"]]}},"hoursStatus":"unconfirmed","tags":["talk","food"],"ratings":{},"takes":[]},{"id":"eq-basement","name":"Basement lounges","where":"Basement level. Some rooms are on the academic side and some are residents only.","about":"Lots of lounges, study rooms and tables in one building, so there’s usually another room to try.","hoursStatus":"unconfirmed","tags":["quiet","talk"],"ratings":{},"takes":[{"by":"founder","text":"Many lounges, study rooms and tables."}]}]},{"id":"law","reddit":"\"law library\" OR \"law quad\"","name":"Law Library","area":"central","address":"801 Monroe St","pin":[42.27378,-83.73926],"doorNote":"Non-law access changes day to day. For December 11 to 19, only Friday the 18th (8am to 6pm) was open to everyone else.","sources":[{"label":"Non-law calendar","url":"https://reservations.law.umich.edu/hours"}],"spots":[{"id":"law-reading-room","name":"Reading Room","where":"The cathedral-looking hall in the Law Quad. Non-law students get about half of it.","about":"A gorgeous old reading room, and silent. Check the calendar first, because it closes to non-law students around exams.","busy":"Get there early. Seats go fast.","tags":["quiet"],"ratings":{"seats":[3,"reviews"],"vibe":[5,"reviews"],"quiet":[5,"reviews"],"light":[4,"reviews"]},"takes":[{"by":"hcguide","text":"Maybe the most beautiful place on campus, and silent. 7 out of 10 for finding a seat."},{"by":"mrads25","text":"Very popular and hard to find a seat. About half is open to non-law students."},{"by":"blog24","text":"Arrive early around exams."}]}],"doors":null},{"id":"alumni-center","reddit":"\"alumni center\"","name":"Alumni Center","area":"central","address":"200 Fletcher St","pin":[42.2801,-83.73764],"doorNote":"No posted hours found yet.","sources":[],"spots":[{"id":"alumni-basement","name":"Basement","where":"Next to the League. Take the spiral staircase down.","about":"A few tables, a big couch and a kitchen. A decent backup when the League is full.","tags":["food"],"ratings":{"seats":[3,"reviews"]},"takes":[{"by":"gems26","text":"A few tables are usually free."}]}],"doors":null},{"id":"social-work","reddit":"\"social work\"","name":"School of Social Work","area":"central","address":"1080 S University Ave","pin":[42.27456,-83.73649],"doorNote":"No posted hours found yet.","sources":[],"spots":[{"id":"ssw-atrium","name":"Lower-level atrium","where":"One level down from the entrance, with more seating on the first floor.","about":"Comfortable chairs and tables in a low-traffic building, steps from the Diag.","tags":["quiet"],"ratings":{"seats":[4,"reviews"],"vibe":[4,"reviews"]},"takes":[{"by":"hcunder","text":"Usually not too busy, with plenty of tables and comfy chairs."}]}],"doors":null},{"id":"south-quad","reddit":"\"South Quad\"","name":"South Quad","area":"central","address":"600 E Madison St","pin":[42.27372,-83.74203],"doors":{"regular":{"windows":[[0,1440,"south-quad"],[1440,2880,"south-quad"],[2880,4320,"south-quad"],[4320,5760,"south-quad"],[5760,7200,"south-quad"],[7200,8640,"south-quad"],[8640,10080,"south-quad"]],"rows":[["Every day","24 hours","south-quad"]]}},"sources":[{"label":"South Quad","url":"https://housing.umich.edu/residence-hall/south-quadrangle/"}],"spots":[{"id":"south-quad-lounge","name":"Lounge","where":"Try the basement, under the dining hall.","about":"Useful when you live here or you’re visiting someone who does.","hoursStatus":"unconfirmed","tags":["talk"],"ratings":{"seats":[4,"reviews"],"quiet":[4,"reviews"],"outlets":[4,"reviews"]},"takes":[{"by":"themich24","text":"The basement under the dining hall is quiet and private, with outlets and plenty of seats."}]}]},{"id":"alice-lloyd","reddit":"\"Alice Lloyd\"","name":"Alice Lloyd","area":"hill","address":"100 Observatory St","pin":[42.28127,-83.73158],"doors":{"regular":{"windows":[[0,1440,"alice-lloyd"],[1440,2880,"alice-lloyd"],[2880,4320,"alice-lloyd"],[4320,5760,"alice-lloyd"],[5760,7200,"alice-lloyd"],[7200,8640,"alice-lloyd"],[8640,10080,"alice-lloyd"]],"rows":[["Every day","24 hours","alice-lloyd"]]}},"sources":[{"label":"Alice Lloyd","url":"https://housing.umich.edu/residence-hall/alice-lloyd-hall/"}],"spots":[{"id":"alice-lloyd-rooms","name":"Study rooms","where":"Ask your host which floor.","about":"Student lounges and group rooms, for residents and their guests.","hoursStatus":"unconfirmed","tags":["quiet"],"ratings":{},"takes":[]}]},{"id":"markley","reddit":"Markley","name":"Mary Markley","area":"hill","address":"1503 Washington Heights","pin":[42.28086,-83.72888],"doors":{"regular":{"windows":[[0,1440,"markley"],[1440,2880,"markley"],[2880,4320,"markley"],[4320,5760,"markley"],[5760,7200,"markley"],[7200,8640,"markley"],[8640,10080,"markley"]],"rows":[["Every day","24 hours","markley"]]}},"sources":[{"label":"Markley","url":"https://housing.umich.edu/residence-hall/mary-markley-hall/"}],"spots":[{"id":"markley-basement","name":"Basement","where":"Basement level.","about":"For residents, or when you’re already visiting.","hoursStatus":"unconfirmed","tags":[],"ratings":{},"takes":[]}]},{"id":"munger","reddit":"Munger","name":"Munger Graduate Residences","area":"central","address":"540 Thompson St","pin":[42.27457,-83.74375],"doors":{"regular":{"windows":[[0,1440,"munger"],[1440,2880,"munger"],[2880,4320,"munger"],[4320,5760,"munger"],[5760,7200,"munger"],[7200,8640,"munger"],[8640,10080,"munger"]],"rows":[["Every day","24 hours","munger"]]}},"sources":[{"label":"Munger","url":"https://housing.umich.edu/residence-hall/munger/"}],"spots":[{"id":"munger-rooftop","name":"Rooftop","where":"Top of the building, by the running track.","about":"A warm-weather option for residents and guests. Skip it in winter.","hoursStatus":"unconfirmed","outdoors":true,"tags":[],"ratings":{},"takes":[]}]},{"id":"dude","reddit":"Dude OR Duderstadt","name":"Duderstadt Center","aka":"The Dude","area":"north","address":"2281 Bonisteel Blvd","pin":[42.29111,-83.71589],"doorNote":"Outside doors need an MCard from 8pm to 8am. Closed for winter break from 5pm on December 24 to 8am on January 4.","doors":{"regular":{"windows":[[480,1200,"open"],[1200,1920,"mcard"],[1920,2640,"open"],[2640,3360,"mcard"],[3360,4080,"open"],[4080,4800,"mcard"],[4800,5520,"open"],[5520,6240,"mcard"],[6240,6960,"open"],[6960,7680,"mcard"],[7680,8400,"open"],[8400,9120,"mcard"],[9120,9840,"open"],[9840,10560,"mcard"]],"rows":[["Every day","8am–8pm","open"],["Every day","8pm–8am","mcard"]]}},"perks":["Mujo Café serves Mon–Thu 8am–7:30pm, Fri 8am–4pm, Sun 11am–6pm."],"sources":[{"label":"Duderstadt hours","url":"https://www.dc.umich.edu/about-the-dc/hours-of-operation/"},{"label":"Solo room rules","url":"https://www.dc.umich.edu/study-rooms/"},{"label":"Book a room","url":"https://studyspaces.umich.edu/"}],"spots":[{"id":"dude-solo","name":"Solo study rooms","where":"Second floor, rooms 2340 to 2388. Book under North Campus, Duderstadt Center, Interview Rooms.","about":"Twelve small rooms with a door that closes. Book up to 3 days ahead, 4 hours a day at most.","hoursNote":"Closed for cleaning on weekdays from 4:30 to 7am. Job interviews can bump bookings.","hours":{"regular":{"windows":[[0,1440,"open"],[1440,1710,"open"],[1860,2880,"open"],[2880,3150,"open"],[3300,4320,"open"],[4320,4590,"open"],[4740,5760,"open"],[5760,6030,"open"],[6180,7200,"open"],[7200,7470,"open"],[7620,8640,"open"],[8640,10080,"open"]],"rows":[["Mon–Fri","midnight–4:30am","open"],["Mon–Fri","7am–midnight","open"],["Sat–Sun","24 hours","open"]]}},"bookable":true,"tags":["quiet","food"],"ratings":{"quiet":[5,"official"]},"takes":[]},{"id":"dude-open","name":"Open floors","where":"Third floor for the most seats, basement for the most quiet. The café is on the second floor.","about":"Open around the clock during term, with room for both social and silent studying and a café inside.","tags":["quiet","talk","food"],"ratings":{"quiet":[4,"reviews"]},"takes":[{"by":"north24","text":"The basement is the quietest but has no windows. The third floor is the biggest, with both open and tucked-away seats."},{"by":"blog24","text":"Many floors, each with a different feel from social to quiet."}]}]},{"id":"pierpont","reddit":"Pierpont","name":"Pierpont Commons","area":"north","address":"2101 Bonisteel Blvd","pin":[42.2912,-83.71751],"doors":{"regular":{"windows":[[720,1320,"open"],[1860,2760,"open"],[3300,4200,"open"],[4740,5640,"open"],[6180,7080,"open"],[7620,8520,"open"],[9360,9960,"open"]],"rows":[["Mon–Fri","7am–10pm","open"],["Sat–Sun","noon–10pm","open"]]}},"sources":[{"label":"Pierpont hours","url":"https://uunions.umich.edu/pierpont/"},{"label":"Lounges","url":"https://uunions.umich.edu/spaces-places/"}],"spots":[{"id":"pierpont-fireside","name":"Fireside Café seating","where":"Inside Pierpont, around Fireside Café.","about":"Cozy and bright, with a fireplace, big windows, and booths that have outlets. Food is only served weekdays 11am to 2pm, so evenings are calm.","hoursStatus":"unconfirmed","hoursNote":"Seating is assumed to follow the building. The café counter closes at 2pm.","busy":"Busy at weekday lunch.","tags":["food"],"ratings":{"seats":[4,"reviews"],"vibe":[5,"reviews"],"outlets":[4,"reviews"],"light":[4,"reviews"]},"takes":[{"by":"hcunder","text":"The writer’s favorite place to study on campus. In the evening you can almost always get a booth with outlets."}]},{"id":"pierpont-lounges","name":"Piano Lounge and Atrium","where":"First floor. Commons Corner, with comfy seats and a pool table, is the overflow.","about":"Study tables, soft chairs and daylight, right where the buses stop. The easiest North Campus landing spot.","tags":["talk","food"],"ratings":{"light":[4,"official"]},"takes":[]}]},{"id":"art-arch","reddit":"\"art and architecture\" OR Stamps","name":"Art & Architecture Building","aka":"Taubman College, Stamps","area":"north","address":"2000 Bonisteel Blvd","pin":[42.28963,-83.71692],"doors":{"regular":{"windows":[[0,1440,"art-arch"],[1440,2880,"art-arch"],[1860,2640,"open"],[2880,4320,"art-arch"],[3300,4080,"open"],[4320,5760,"art-arch"],[4740,5520,"open"],[5760,7200,"art-arch"],[6180,6960,"open"],[7200,8640,"art-arch"],[7620,8400,"open"],[8640,10080,"art-arch"]],"rows":[["Mon–Fri","7am–8pm","open"],["Every day","24 hours","art-arch"]]}},"sources":[{"label":"Building access","url":"https://intranet.tcaup.umich.edu/knowledge-base/art-and-architecture-building-access-and-closures/"}],"spots":[{"id":"aa-commons","name":"Taubman Commons and lounges","where":"The big white room, plus student lounges on floors 2 and 3.","about":"Full of windows and daylight, with long tables and benches. The opposite of a basement.","tags":["quiet"],"ratings":{"vibe":[4,"reviews"],"light":[5,"reviews"],"quiet":[4,"reviews"]},"takes":[{"by":"blog24","text":"Bright and quiet, especially in the morning."},{"by":"north24","text":"Lots of places to sit all over the building, with good natural light."}]}]},{"id":"beyster","reddit":"Beyster OR BBB","name":"Bob and Betty Beyster Building","aka":"BBB","area":"north","address":"2260 Hayward St","pin":[42.29297,-83.71611],"doors":{"regular":{"windows":[[0,1440,"engineering"],[1440,2880,"engineering"],[1860,2580,"open"],[2580,2880,"mcard"],[2880,4320,"engineering"],[3300,4020,"open"],[4020,4320,"mcard"],[4320,5760,"engineering"],[4740,5460,"open"],[5460,5760,"mcard"],[5760,7200,"engineering"],[6180,6900,"open"],[6900,7200,"mcard"],[7200,8640,"engineering"],[7620,8340,"open"],[8340,8640,"mcard"],[8640,10080,"engineering"]],"rows":[["Mon–Fri","7am–7pm","open"],["Mon–Fri","7pm–midnight","mcard"],["Every day","24 hours","engineering"]]}},"sources":[{"label":"Engineering door policy","url":"https://ece.engin.umich.edu/eecs-building-access/"},{"label":"Beyster","url":"https://cse.engin.umich.edu/about/our-facilities/"}],"spots":[{"id":"beyster-lounges","name":"Atrium lounges","where":"Lounge seating around the four-story atrium and spiral stair.","about":"The computer science building, open and bright around the middle. Late hours on weeknights with any MCard.","tags":["talk"],"ratings":{"light":[4,"official"]},"takes":[]}]},{"id":"fxb","reddit":"FXB","name":"François-Xavier Bagnoud Building","aka":"FXB","area":"north","address":"1320 Beal Ave","pin":[42.29341,-83.71194],"doors":{"regular":{"windows":[[0,1440,"engineering"],[1440,2880,"engineering"],[1860,2580,"open"],[2580,2880,"mcard"],[2880,4320,"engineering"],[3300,4020,"open"],[4020,4320,"mcard"],[4320,5760,"engineering"],[4740,5460,"open"],[5460,5760,"mcard"],[5760,7200,"engineering"],[6180,6900,"open"],[6900,7200,"mcard"],[7200,8640,"engineering"],[7620,8340,"open"],[8340,8640,"mcard"],[8640,10080,"engineering"]],"rows":[["Mon–Fri","7am–7pm","open"],["Mon–Fri","7pm–midnight","mcard"],["Every day","24 hours","engineering"]]}},"sources":[{"label":"Engineering door policy","url":"https://ece.engin.umich.edu/eecs-building-access/"},{"label":"FXB","url":"https://aero.engin.umich.edu/about/fxb-building/"}],"spots":[{"id":"fxb-learning-center","name":"Aerospace Student Learning Center","where":"Walk in and take the hallway on the right.","about":"A learning center inside the aerospace building. Worth a look if you’re already on this side of North.","hoursStatus":"unconfirmed","tags":[],"ratings":{},"takes":[{"by":"founder","text":"In the right hallway upon entering."}]}]},{"id":"erb","reddit":"ERB","name":"Engineering Research Building 1","aka":"ERB 1","area":"north","address":"2200 Bonisteel Blvd","pin":[42.2895,-83.71493],"doors":{"regular":{"windows":[[0,1440,"engineering"],[1440,2880,"engineering"],[1860,2580,"open"],[2580,2880,"mcard"],[2880,4320,"engineering"],[3300,4020,"open"],[4020,4320,"mcard"],[4320,5760,"engineering"],[4740,5460,"open"],[5460,5760,"mcard"],[5760,7200,"engineering"],[6180,6900,"open"],[6900,7200,"mcard"],[7200,8640,"engineering"],[7620,8340,"open"],[8340,8640,"mcard"],[8640,10080,"engineering"]],"rows":[["Mon–Fri","7am–7pm","open"],["Mon–Fri","7pm–midnight","mcard"],["Every day","24 hours","engineering"]]}},"doorNote":"Based on Engineering’s general door policy, not a schedule for this building.","sources":[{"label":"Engineering door policy","url":"https://ece.engin.umich.edu/eecs-building-access/"}],"spots":[{"id":"erb-lounge","name":"Lounge area","where":"Common lounge inside ERB 1.","about":"Not much is known about this one yet beyond a lounge with seating.","hoursStatus":"unconfirmed","tags":[],"ratings":{},"takes":[]}]}]}</script>
+  <script>
+"use strict";
+
+/*
+ * Decides which spots work and how well. Nothing here touches the page, storage,
+ * or the clock, so the same file can run inside an app later.
+ *
+ * Times are minutes from Sunday 12am in Ann Arbor (0 to 10079).
+ */
+const StudyEngine = (() => {
+  const DAY = 1440;
+  const WEEK = 7 * DAY;
+  const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  // Points each category is worth before someone says what matters to them.
+  const WEIGHTS = { time: 35, commute: 20, seats: 20, vibe: 15, warmth: 10 };
+  const BOOST = 25;           // Extra points for each thing marked as mattering today.
+  const DEALBREAKER = 0.75;   // Applied when a spot is rated 1 or 2 on something that matters today.
+  const STUDENT_WEIGHT = 30;  // Only counts once a student has rated the spot overall.
+
+  // How long a session has to be to count when someone doesn't know how long they'll stay.
+  const OPEN_ENDED = { least: 120, ideal: 360 };
+
+  // Sidewalks are longer than straight lines. Both factors were checked against real walking
+  // routes between campus buildings (Dec 2026): usually within a minute, 9 in 10 within two.
+  const ROUTE_FACTOR = 1.33;
+  const RIVER_FACTOR = 1.7;   // Central to North has to go around to a bridge.
+  const RIVER_LATITUDE = 42.286;
+  const WALK_MPH = 3;
+  const BUS_MINUTES = 20;     // Rough wait plus ride between CCTC and Pierpont.
+
+  const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+
+  /* ---------- Opening windows ---------- */
+
+  // Find the unbroken stretch of open time that contains a moment.
+  function spanAt(windows, at) {
+    const laid = [];
+    for (const shift of [-WEEK, 0, WEEK]) {
+      for (const [start, end] of windows) laid.push([start + shift, end + shift]);
+    }
+    laid.sort((a, b) => a[0] - b[0]);
+    let current = null;
+    for (const [start, end] of laid) {
+      if (current && start <= current[1]) current[1] = Math.max(current[1], end);
+      else {
+        if (current && at >= current[0] && at < current[1]) break;
+        current = [start, end];
+      }
+    }
+    if (!current || at < current[0] || at >= current[1]) return null;
+    return current[1] - current[0] >= WEEK ? { start: -Infinity, end: Infinity } : { start: current[0], end: current[1] };
+  }
+
+  const pick = (hours, finals) => (finals && hours.finals ? hours.finals : hours.regular).windows;
+  const canUse = (entry, access) => entry === "open" || entry === "mcard" || access.has(entry);
+
+  function openSpan(doors, hours, at, access, finals) {
+    const usable = pick(doors, finals).filter(([, , entry]) => canUse(entry, access));
+    const door = spanAt(usable, at);
+    if (!door) return null;
+    const own = hours ? spanAt(pick(hours, finals), at) : { start: -Infinity, end: Infinity };
+    if (!own) return null;
+    return { start: Math.max(door.start, own.start), end: Math.min(door.end, own.end), doorEnd: door.end };
+  }
+
+  function entryAt(doors, at, access, finals) {
+    const now = pick(doors, finals).filter(([start, end, entry]) =>
+      canUse(entry, access) && [at - WEEK, at, at + WEEK].some(moment => moment >= start && moment < end));
+    return now.some(([, , entry]) => entry === "open") ? "open" : now.length ? now[0][2] : null;
+  }
+
+  function nextOpening(doors, hours, at, access, finals) {
+    const starts = [...pick(doors, finals), ...(hours ? pick(hours, finals) : [])]
+      .flatMap(([start]) => [start, start + WEEK])
+      .filter(start => start > at && start <= at + WEEK)
+      .sort((a, b) => a - b);
+    return starts.find(start => openSpan(doors, hours, start, access, finals)) ?? null;
+  }
+
+  /*
+   * What is true of a spot if you walk up at this moment?
+   * state: open | closed | locked | restricted | unknown
+   *   doorsLock  the last minute you can get in
+   *   leaveBy    when you have to go (Infinity means nobody makes you)
+   *   staysLate  true when leaveBy comes from a tip about staying past closing
+   */
+  function availability(spot, building, at, access = new Set(), finals = false) {
+    const doors = spot.doors ?? building.doors;
+    if (!doors) return { state: "unknown" };
+    const hours = spot.hours ?? null;
+    const stay = "stay" in spot ? spot.stay : building.stay;
+
+    const span = openSpan(doors, hours, at, access, finals);
+    if (span) {
+      const limitedByDoors = span.end === span.doorEnd && span.end !== Infinity;
+      const staysLate = Boolean(stay) && limitedByDoors;
+      return {
+        state: "open",
+        entry: entryAt(doors, at, access, finals),
+        doorsLock: span.end,
+        leaveBy: staysLate ? (stay.minutes === null ? Infinity : span.end + stay.minutes) : span.end,
+        staysLate,
+      };
+    }
+
+    const opens = nextOpening(doors, hours, at, access, finals);
+    const everyone = new Set(pick(doors, finals).map(([, , entry]) => entry));
+    if (openSpan(doors, hours, at, everyone, finals)) {
+      const needs = [...everyone].filter(entry => !canUse(entry, access));
+      const locked = stay && recentlyClosed(doors, hours, at, access, finals, stay.minutes ?? 5 * 60);
+      return { state: locked ? "locked" : "restricted", needs, opens };
+    }
+    if (stay && recentlyClosed(doors, hours, at, access, finals, stay.minutes ?? 5 * 60)) {
+      return { state: "locked", opens };
+    }
+    return { state: "closed", opens };
+  }
+
+  function recentlyClosed(doors, hours, at, access, finals, within) {
+    for (let back = 15; back <= within; back += 15) {
+      if (openSpan(doors, hours, at - back, access, finals)) return true;
+    }
+    return false;
+  }
+
+  /* ---------- Getting there ---------- */
+
+  function milesBetween([latA, lonA], [latB, lonB]) {
+    const radians = Math.PI / 180;
+    const a = Math.sin((latB - latA) * radians / 2) ** 2
+      + Math.cos(latA * radians) * Math.cos(latB * radians) * Math.sin((lonB - lonA) * radians / 2) ** 2;
+    return 2 * 3958.76 * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function walkMinutes(from, to) {
+    const crossesRiver = (from[0] > RIVER_LATITUDE) !== (to[0] > RIVER_LATITUDE);
+    return milesBetween(from, to) * (crossesRiver ? RIVER_FACTOR : ROUTE_FACTOR) / WALK_MPH * 60;
+  }
+
+  // Walk, or take the campus bus when it clearly wins, or when the walk is long and it wins at all.
+  function travel(from, to, hubs) {
+    const walk = walkMinutes(from, to);
+    const { central, north } = hubs;
+    const bus = Math.min(
+      walkMinutes(from, central) + BUS_MINUTES + walkMinutes(north, to),
+      walkMinutes(from, north) + BUS_MINUTES + walkMinutes(central, to),
+    );
+    return bus + (walk > 20 ? 0 : 5) < walk
+      ? { minutes: Math.round(bus), mode: "bus" }
+      : { minutes: Math.max(1, Math.round(walk)), mode: "walk" };
+  }
+
+  /* ---------- Scoring ---------- */
+
+  const rated = (spot, key) => (spot.ratings[key] ? (spot.ratings[key][0] - 1) / 4 : null);
+
+  /*
+   * Score an open spot from 0 to 100.
+   * ctx: { at, need, from, hubs, access, finals, priorities }
+   * need is in minutes, or null when they don't know how long they'll stay.
+   * Returns null if you couldn't get in by the time you arrive.
+   */
+  function evaluate(spot, building, ctx) {
+    const trip = travel(ctx.from, building.pin, ctx.hubs);
+    const arrive = (ctx.at + trip.minutes) % WEEK;
+    const status = availability(spot, building, arrive, ctx.access, ctx.finals);
+    const result = { spot, building, trip, arrive, status, score: null, parts: [] };
+    if (status.state !== "open") return result;
+
+    const usable = status.leaveBy - arrive;
+    const openEnded = ctx.need === null;
+    const target = openEnded ? OPEN_ENDED.least : ctx.need;
+    const coverage = clamp(usable / target);
+    const extra = openEnded ? OPEN_ENDED.ideal - OPEN_ENDED.least : 120;
+    const cushion = usable === Infinity ? 1 : clamp((usable - target) / extra);
+    // Not knowing makes staying power matter much more than just clearing the minimum.
+    const cushionShare = openEnded ? 0.5 : 0.15;
+    const values = {
+      time: (1 - cushionShare) * coverage + cushionShare * cushion,
+      commute: clamp(1 - (trip.minutes - 3) / 32),
+      seats: rated(spot, "seats"),
+      vibe: rated(spot, "vibe"),
+      warmth: rated(spot, "warmth"),
+      quiet: rated(spot, "quiet") ?? (spot.tags.includes("quiet") ? 0.75 : null),
+      outlets: rated(spot, "outlets"),
+      light: rated(spot, "light"),
+      food: spot.tags.includes("food") ? 1 : 0.15,
+      talk: spot.tags.includes("talk") ? 1 : spot.tags.includes("quiet") ? 0.05 : null,
+      student: rated(spot, "overall"),
+    };
+
+    const weights = { ...WEIGHTS };
+    for (const key of ctx.priorities) weights[key] = (weights[key] ?? 0) + BOOST;
+    if (values.student !== null) weights.student = STUDENT_WEIGHT;
+
+    // Unrated categories sit in the middle, nudged toward the overall student rating if there is one.
+    const unknown = values.student === null ? 0.5 : 0.25 + values.student / 2;
+    let earned = 0;
+    let possible = 0;
+    for (const [key, weight] of Object.entries(weights)) {
+      const value = values[key];
+      earned += weight * (value ?? unknown);
+      possible += weight;
+      result.parts.push({ key, weight, value });
+    }
+    let score = earned / possible;
+    if (coverage < 1) score *= 0.5 + 0.5 * coverage;       // Can't finish the session there.
+    for (const key of ctx.priorities) {
+      if (values[key] !== null && values[key] <= 0.25) score *= DEALBREAKER;
+    }
+    if (spot.hoursStatus === "unconfirmed") score *= 0.93; // Might be a wasted walk.
+    result.score = Math.round(100 * score);
+    result.usable = usable;
+    result.coverage = coverage;
+    return result;
+  }
+
+  function rank(data, ctx, includes = () => true) {
+    const open = [];
+    const unavailable = [];
+    for (const building of data.buildings) {
+      for (const spot of building.spots) {
+        if (!includes(spot, building)) continue;
+        const result = evaluate(spot, building, ctx);
+        (result.score === null ? unavailable : open).push(result);
+      }
+    }
+    open.sort((a, b) => b.score - a.score || a.trip.minutes - b.trip.minutes);
+    return { open, unavailable };
+  }
+
+  // Keep each building's best spot and tuck the others beneath it.
+  function groupByBuilding(results) {
+    const groups = new Map();
+    for (const result of results) {
+      const id = result.building.id;
+      if (groups.has(id)) groups.get(id).others.push(result);
+      else groups.set(id, { best: result, others: [] });
+    }
+    return [...groups.values()];
+  }
+
+  /* ---------- Words ---------- */
+
+  function clock(minutes) {
+    const time = ((minutes % DAY) + DAY) % DAY;
+    if (time === 0) return "midnight";
+    if (time === 720) return "noon";
+    const hour = Math.floor(time / 60);
+    const minute = time % 60;
+    return (hour % 12 || 12) + (minute ? ":" + String(minute).padStart(2, "0") : "") + (hour < 12 ? "am" : "pm");
+  }
+
+  // "10pm", or "6pm Friday" when it isn't today or tonight.
+  function clockFrom(now, moment) {
+    const days = Math.floor((moment - 1) / DAY) - Math.floor(now / DAY);
+    const lateNight = days === 1 && moment % DAY <= 5 * 60;
+    if (days <= 0 || lateNight) return clock(moment);
+    return clock(moment) + " " + DAY_NAMES[Math.floor((moment - (moment % DAY === 0 ? 1 : 0)) / DAY) % 7];
+  }
+
+  function span(minutes) {
+    if (minutes === Infinity) return "no limit";
+    const hours = Math.floor(minutes / 60);
+    const rest = Math.round(minutes % 60);
+    if (!hours) return rest + " min";
+    return rest ? `${hours} hr ${rest} min` : `${hours} hr`;
+  }
+
+  const verdict = score => score >= 80 ? "Great bet" : score >= 65 ? "Solid" : score >= 50 ? "Could work" : "Last resort";
+
+  return {
+    DAY, WEEK, DAY_NAMES, OPEN_ENDED,
+    availability, travel, milesBetween, evaluate, rank, groupByBuilding,
+    clock, clockFrom, span, verdict,
+  };
+})();
+  </script>
+  <script>
+"use strict";
+
+(() => {
+  const data = JSON.parse(document.getElementById("spot-data").textContent);
+  const E = StudyEngine;
+  const $ = id => document.getElementById(id);
+
+  const FIRST_RESULTS = 6;
+  const FALLBACK_START = "diag";  // Used until someone shares their location.
+  const MOVED_MILES = 0.03;        // Ignore GPS wobble smaller than about 50 yards.
+  const PRIORITIES = [
+    ["seats", "Getting a seat"], ["commute", "Short trip"], ["vibe", "Nice vibe"], ["warmth", "Being warm"],
+    ["quiet", "Quiet"], ["talk", "Okay to talk"], ["outlets", "Outlets"], ["light", "Daylight"], ["food", "Food nearby"],
+  ];
+  const RATINGS = [
+    ["overall", "Overall"], ["seats", "Getting a seat"], ["vibe", "Vibe"], ["warmth", "Warmth"],
+    ["quiet", "Quiet"], ["outlets", "Outlets"], ["light", "Daylight"],
+  ];
+  const PART_LABELS = {
+    time: "Open long enough", commute: "Trip", seats: "Getting a seat", vibe: "Vibe", warmth: "Warmth", quiet: "Quiet",
+    talk: "Okay to talk", outlets: "Outlets", light: "Daylight", food: "Food nearby", student: "Student rating",
+  };
+  const ORIGINS = { founder: "student-rated", sheet: "student-rated", reviews: "from student reviews", official: "from U-M’s description" };
+  const TAG_WORDS = { quiet: "Quiet", talk: "Okay to talk", food: "Food nearby" };
+  const AREAS = { central: "Central Campus", hill: "The Hill", north: "North Campus" };
+
+  const places = new Map();
+  for (const building of data.buildings) {
+    for (const spot of building.spots) places.set(spot.id, { spot, building });
+  }
+
+  /* ---------- Small helpers ---------- */
+
+  // Build an element. Text always goes in as text, never as HTML.
+  function h(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "style") for (const [name, setting] of Object.entries(value)) node.style.setProperty(name, setting);
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : value);
+    }
+    node.append(...children.flat(Infinity).filter(child => child !== null && child !== undefined && child !== false));
+    return node;
+  }
+
+  const external = (label, url, extra = {}) =>
+    h("a", { href: url, target: "_blank", rel: "noopener noreferrer", ...extra }, label);
+
+  const store = {
+    read() {
+      try { return JSON.parse(localStorage.getItem("trynna-study-2")) ?? {}; } catch { return {}; }
+    },
+    write(value) {
+      try { localStorage.setItem("trynna-study-2", JSON.stringify(value)); } catch { /* Private mode: just don't save. */ }
+    },
+  };
+
+  function annArborNow() {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Detroit", weekday: "long", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
+    return {
+      date: `${parts.year}-${parts.month}-${parts.day}`,
+      day: E.DAY_NAMES.indexOf(parts.weekday),
+      minutes: Number(parts.hour) * 60 + Number(parts.minute),
+    };
+  }
+
+  function addDays(date, count) {
+    const moved = new Date(date + "T12:00:00Z");
+    moved.setUTCDate(moved.getUTCDate() + count);
+    return moved.toISOString().slice(0, 10);
+  }
+
+  const prettyDate = (date, options = { month: "short", day: "numeric" }) =>
+    new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(new Date(date + "T12:00:00Z"));
+
+  /* ---------- What the person asked for ---------- */
+
+  const saved = store.read();
+  const state = {
+    from: saved.from ?? "me",
+    myPin: null,
+    priorities: new Set(saved.priorities ?? []),
+    access: new Set(saved.access ?? []),
+    showAll: false,
+  };
+
+  function save() {
+    store.write({
+      from: state.from, need: $("need").value, campus: campus(), mapsApp: $("maps-app").value,
+      priorities: [...state.priorities], access: [...state.access],
+    });
+  }
+
+  const campus = () => document.querySelector("[name=campus]:checked").value;
+
+  function leaving() {
+    const now = annArborNow();
+    if ($("when").value === "now" || !$("time").value) return { ...now, isNow: true };
+    const [hour, minute] = $("time").value.split(":").map(Number);
+    const ahead = Number($("day").value);
+    return { date: addDays(now.date, ahead), day: (now.day + ahead) % 7, minutes: hour * 60 + minute, isNow: false };
+  }
+
+  // Where trips are measured from: your location, the place you picked, or the fallback.
+  function startPin() {
+    if (state.from === "me" && state.myPin) return state.myPin;
+    const id = state.from === "me" ? FALLBACK_START : state.from;
+    return data.startingPoints.find(point => point.id === id).pin;
+  }
+
+  function context() {
+    const when = leaving();
+    return {
+      when,
+      at: when.day * E.DAY + when.minutes,
+      need: $("need").value === "open" ? null : Number($("need").value),
+      from: startPin(),
+      hubs: data.busHubs,
+      access: state.access,
+      finals: when.date >= data.finals.from && when.date <= data.finals.to,
+      priorities: state.priorities,
+    };
+  }
+
+  const inCampus = building => {
+    const wanted = campus();
+    return wanted === "any" || (wanted === "north") === (building.area === "north");
+  };
+
+  /* ---------- Turning results into words ---------- */
+
+  function entryWords(entry) {
+    if (entry === "mcard") return "MCard to get in";
+    const group = data.groups[entry];
+    return group ? `${group.label} ${group.kind === "dorm" ? "residents" : "students"}` : "";
+  }
+
+  // [sentence, tone]. `at` is when you'd be at the door. `need` is null for an open-ended session.
+  function statusWords(status, at, need) {
+    if (status.state === "open") {
+      const left = status.leaveBy - at;
+      const target = need ?? E.OPEN_ENDED.least;
+      const tone = left >= target ? "good" : left >= target / 3 ? "warn" : "bad";
+      if (status.staysLate) {
+        const after = status.leaveBy === Infinity ? "stay as late as you want" : `stay until about ${E.clock(status.leaveBy)}`;
+        return [`Get in by ${E.clock(status.doorsLock)}, then ${after}`, tone];
+      }
+      if (status.leaveBy === Infinity) return ["Open all day and night", tone];
+      const until = E.clockFrom(at, status.leaveBy);
+      if (left < target) return [`Closes at ${until}, so you’d get ${E.span(left)}`, tone];
+      return [`Open until ${until}${need === null && left <= 12 * 60 ? ` (${E.span(left)})` : ""}`, tone];
+    }
+    if (status.state === "unknown") return ["Hours not posted. Check before you go", "off"];
+    if (status.state === "locked") return ["Doors are locked. Only works if you’re already inside", "off"];
+    if (status.state === "restricted") {
+      const who = (status.needs ?? []).map(entryWords).filter(Boolean).join(" or ");
+      const opens = status.opens === null ? "" : ` Opens to everyone ${E.clockFrom(at, status.opens)}`;
+      return [`Only ${who || "certain people"} can get in now.${opens}`, "off"];
+    }
+    return [status.opens === null ? "Closed" : `Closed. Opens ${E.clockFrom(at, status.opens)}`, "off"];
+  }
+
+  const tripWords = trip => `${trip.minutes} min ${trip.mode === "bus" ? "by bus" : "walk"}`;
+
+  const placeFor = building => encodeURIComponent(building.routeByAddress
+    ? `${building.name}, ${building.address}, Ann Arbor, MI` : building.pin.join(","));
+
+  // Opens the map app. Starting from "where I am" leaves the start blank, so it uses live GPS.
+  function directionsUrl(building, mode) {
+    const place = placeFor(building);
+    const start = state.from === "me" ? "" : encodeURIComponent(startPin().join(","));
+    return $("maps-app").value === "apple"
+      ? `https://maps.apple.com/?daddr=${place}${start && `&saddr=${start}`}&dirflg=${mode === "bus" ? "r" : "w"}`
+      : `https://www.google.com/maps/dir/?api=1&destination=${place}${start && `&origin=${start}`}&travelmode=${mode === "bus" ? "transit" : "walking"}`;
+  }
+
+  // A Google map inside the page. Only loads when asked, because it tells Google the start and end.
+  function routeMap(building, mode) {
+    const knowsStart = state.from !== "me" || state.myPin;
+    const query = knowsStart
+      ? `saddr=${encodeURIComponent(startPin().join(","))}&daddr=${placeFor(building)}&dirflg=${mode === "bus" ? "r" : "w"}`
+      : `q=${placeFor(building)}`;
+    return h("iframe", {
+      src: `https://www.google.com/maps?${query}&output=embed`, allowfullscreen: true,
+      title: knowsStart ? `Route to ${building.name}` : `Map of ${building.name}`,
+    });
+  }
+
+  // Newest first, since opinions on a building go stale. New places from the spreadsheet use their name.
+  function redditUrl(building) {
+    const query = `(${building.reddit ?? `"${building.name}"`}) AND study`;
+    return `https://www.reddit.com/r/uofm/search/?q=${encodeURIComponent(query)}&restrict_sr=1&sort=new`;
+  }
+
+  function routeButton(spot, building, startOpen) {
+    const holder = h("div", { class: "route" });
+    const button = h("button", { class: "button", type: "button" });
+    const show = open => {
+      if (open) holder.replaceChildren(routeMap(building, E.travel(startPin(), building.pin, data.busHubs).mode));
+      holder.hidden = !open;
+      button.textContent = open ? "Hide the route" : "Show the route here";
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", async () => {
+      if (holder.hidden && state.from === "me" && !state.myPin) {
+        button.disabled = true;
+        await locate();
+        button.disabled = false;
+        if (!button.isConnected) return;  // They moved on while we were looking.
+        if (state.myPin) {                // Redraw so the trip time and score use the real start too.
+          renderDetail(spot.id, true).focus();
+          return;
+        }
+      }
+      show(holder.hidden);
+    });
+    show(startOpen);
+    return { button, holder };
+  }
+
+  // Red at the bottom, amber in the middle, green at the top.
+  const heat = fraction => `oklch(76% .15 ${Math.round(25 + 130 * Math.min(1, Math.max(0, fraction)))})`;
+  const scoreHeat = score => heat((score - 40) / 50);
+
+  function bar(fraction, color) {
+    return h("span", { class: "meter", "aria-hidden": "true" },
+      fraction === null ? null : h("span", { style: { "--fill": `${Math.max(4, fraction * 100)}%`, "--heat": color } }));
+  }
+
+  // The short case for the top pick: what's good, then the one thing to watch for.
+  function pitch(result) {
+    const { spot, trip } = result;
+    const score = key => spot.ratings[key]?.[0];
+    const good = [];
+    if (result.coverage >= 1 && $("need").value === "open") {
+      good.push(result.usable === Infinity ? "no set time you have to leave"
+        : result.usable > 12 * 60 ? "won’t close on you anytime soon"
+        : `${Math.floor(result.usable / 60)}+ hours before it closes`);
+    } else if (result.coverage >= 1) good.push(`open for your full ${$("need").selectedOptions[0].textContent}`);
+    if (trip.mode === "walk" && trip.minutes <= 8) good.push("a short walk");
+    if (score("overall") >= 4) good.push("a student favorite");
+    if (score("seats") >= 4) good.push("usually has seats");
+    if (score("vibe") >= 4) good.push("nice to be in");
+    if (score("quiet") >= 4 && good.length < 4) good.push("quiet");
+    const unrated = result.parts.filter(part => part.value === null && state.priorities.has(part.key))
+      .map(part => PART_LABELS[part.key].toLowerCase());
+    const watch = result.coverage < 1 ? `you’d only get ${E.span(result.usable)}`
+      : spot.hoursStatus === "unconfirmed" ? "the hours aren’t confirmed"
+      : unrated.length ? `nobody has rated ${unrated.join(" or ")} here yet`
+      : score("seats") <= 2 ? "seats go fast"
+      : score("outlets") <= 2 ? "outlets are limited" : "";
+    const list = good.slice(0, 4).join(", ");
+    const sentence = list && list[0].toUpperCase() + list.slice(1) + ".";
+    return [sentence, watch && `Heads up: ${watch}.`].filter(Boolean).join(" ");
+  }
+
+  /* ---------- Find ---------- */
+
+  function resultCard({ best, others }, ctx, isTop) {
+    const { spot, building, trip, status, score, arrive } = best;
+    const [words, tone] = statusWords(status, arrive, ctx.need);
+    const entry = status.entry === "open" ? "" : entryWords(status.entry);
+    return h("article", { class: isTop ? "card top" : "card" },
+      h("div", { class: "card-head" },
+        h("div", {},
+          h("p", { class: "building" }, building.name),
+          h("h3", {}, h("a", { href: `#spot/${spot.id}` }, spot.name))),
+        h("p", { class: "score" }, h("strong", {}, String(score)), h("span", {}, E.verdict(score)))),
+      bar(score / 100, scoreHeat(score)),
+      h("p", { class: `status ${tone}` }, words),
+      h("p", { class: "facts" }, [tripWords(trip), entry].filter(Boolean).join(" · ")),
+      h("p", { class: "blurb" }, isTop ? pitch(best) : spot.about),
+      h("div", { class: "card-links" },
+        external("Directions", directionsUrl(building, trip.mode), { "aria-label": `Directions to ${building.name}` }),
+        others.length ? h("span", {}, "Also here: ", others.slice(0, 3).flatMap((other, index) => [
+          index ? ", " : "", h("a", { href: `#spot/${other.spot.id}` }, other.spot.name)])) : null));
+  }
+
+  function unavailableList(title, entries, words) {
+    if (!entries.length) return null;
+    return h("details", { class: "off-list" },
+      h("summary", {}, `${title} (${entries.length})`),
+      h("ul", {}, entries.map(entry => h("li", {},
+        h("a", { href: `#spot/${entry.spot.id}` }, `${entry.building.name}, ${entry.spot.name}`),
+        h("span", {}, words(entry))))));
+  }
+
+  function renderFind() {
+    const ctx = context();
+    const { when } = ctx;
+    const { open, unavailable } = E.rank(data, ctx, (spot, building) => inCampus(building));
+    const groups = E.groupByBuilding(open);
+
+    $("results-title").textContent = !groups.length
+      ? "Nothing fits right now"
+      : when.isNow ? "Best bets right now" : `Best bets for ${E.DAY_NAMES[when.day]} at ${E.clock(when.minutes)}`;
+
+    const note = $("term-note");
+    note.hidden = false;
+    if (when.date > data.term.lastDay) {
+      note.textContent = `These are ${data.term.name} hours, which ended ${prettyDate(data.term.lastDay)}. Breaks and the next term run differently, so check the official link first.`;
+    } else if (ctx.finals) {
+      note.textContent = `Using finals hours where they’re posted, through ${prettyDate(data.finals.to)}. Expect fuller rooms than usual.`;
+    } else note.hidden = true;
+
+    const shown = state.showAll ? groups : groups.slice(0, FIRST_RESULTS);
+    $("results").replaceChildren(...shown.map((group, index) => resultCard(group, ctx, index === 0)));
+    if (!groups.length) {
+      $("results").append(h("p", { class: "empty" }, campus() === "any"
+        ? "Try a shorter session or a different time."
+        : "Try Anywhere under “Where?” to widen the search."));
+    }
+    $("more").hidden = shown.length === groups.length;
+    $("more").textContent = `Show ${groups.length - shown.length} more`;
+
+    const unknown = unavailable.filter(({ status }) => status.state === "unknown");
+    const restricted = unavailable.filter(({ status }) => status.state === "restricted");
+    const closed = unavailable.filter(({ status }) => status.state === "closed" || status.state === "locked");
+    const why = ({ status, arrive, spot, building, trip }) => {
+      const stillOpen = E.availability(spot, building, ctx.at, ctx.access, ctx.finals).state === "open";
+      return stillOpen ? `Closes before you’d get there (${tripWords(trip)})` : statusWords(status, arrive, ctx.need)[0];
+    };
+    $("unavailable").replaceChildren(...[
+      unavailableList("Closed or locked", closed, why),
+      unavailableList("Needs special access", restricted, why),
+      unavailableList("Worth checking, hours not posted", unknown, entry => tripWords(entry.trip)),
+    ].filter(Boolean));
+  }
+
+  /* ---------- All spots ---------- */
+
+  function renderAll() {
+    const ctx = context();
+    const query = $("filter").value.trim().toLowerCase();
+    const matches = text => text.toLowerCase().includes(query);
+    const sections = [];
+    let count = 0;
+
+    for (const [area, label] of Object.entries(AREAS)) {
+      const buildings = data.buildings.filter(building => building.area === area).map(building => {
+        const whole = matches(`${building.name} ${building.aka ?? ""} ${building.address}`);
+        const spots = building.spots.filter(spot => whole || matches(`${spot.name} ${spot.where} ${spot.about} ${spot.tags.join(" ")}`));
+        return { building, spots };
+      }).filter(({ spots }) => spots.length);
+      if (!buildings.length) continue;
+      sections.push(h("section", { class: "area" }, h("h2", {}, label), buildings.map(({ building, spots }) => {
+        count += spots.length;
+        const doors = E.availability({}, building, ctx.at, ctx.access, ctx.finals);
+        const [doorWords, doorTone] = statusWords(doors, ctx.at, 0);
+        return h("article", { class: "house" },
+          h("div", { class: "house-head" },
+            h("h3", {}, building.name, building.aka ? h("span", {}, building.aka) : null),
+            h("p", { class: `status ${doorTone}` }, "Building: ", doorWords)),
+          h("ul", {}, spots.map(spot => {
+            const [words, tone] = statusWords(E.availability(spot, building, ctx.at, ctx.access, ctx.finals), ctx.at, 0);
+            return h("li", {},
+              h("a", { href: `#spot/${spot.id}` }, spot.name),
+              // Only call out hours that differ from the building's.
+              words === doorWords
+                ? h("span", { class: "status off" }, spot.tags.map(tag => TAG_WORDS[tag]).join(", "))
+                : h("span", { class: `status ${tone}` }, words));
+          })));
+      })));
+    }
+    $("directory").replaceChildren(...sections);
+    const moment = ctx.when.isNow ? "right now" : `${E.DAY_NAMES[ctx.when.day]} at ${E.clock(ctx.when.minutes)}`;
+    $("all-note").textContent = count ? `${count} spots. Status is for ${moment}.` : "No spots match that search.";
+  }
+
+  /* ---------- One spot ---------- */
+
+  function hoursTable(title, hours, finals) {
+    const schedule = finals && hours.finals ? hours.finals : hours.regular;
+    return h("div", { class: "hours" },
+      h("h4", {}, title + (finals && hours.finals ? " (finals)" : "")),
+      h("dl", {}, schedule.rows.map(([days, time, entry]) => h("div", {},
+        h("dt", {}, days),
+        h("dd", {}, time, entry === "open" ? null : h("span", {}, entry === "mcard" ? "MCard" : entryWords(entry)))))));
+  }
+
+  // Returns the route button so it can keep focus after a redraw.
+  function renderDetail(id, showRoute = false) {
+    const { spot, building } = places.get(id);
+    const ctx = context();
+    const result = E.evaluate(spot, building, ctx);
+    const [words, tone] = statusWords(result.status, result.arrive, ctx.need);
+    const stay = "stay" in spot ? spot.stay : building.stay;
+    const ratings = RATINGS.filter(([key]) => key !== "overall" || spot.ratings.overall);
+    const siblings = building.spots.filter(other => other !== spot);
+    const sources = [...(spot.sources ?? []), ...building.sources];
+    const section = (title, ...children) => h("section", {}, h("h3", {}, title), children);
+    const route = routeButton(spot, building, showRoute);
+
+    $("detail-body").replaceChildren(...[
+      h("header", {},
+        h("div", {},
+          h("p", { class: "building" }, building.name),
+          h("h2", { id: "detail-title", tabindex: "-1" }, spot.name)),
+        h("button", { class: "close", type: "button", onclick: () => $("detail").close() }, "Close")),
+
+      result.score === null ? null : h("div", { class: "detail-score" },
+        h("p", { class: "score" }, h("strong", {}, String(result.score)), h("span", {}, E.verdict(result.score))),
+        bar(result.score / 100, scoreHeat(result.score))),
+      h("p", { class: `status ${tone}` }, words),
+      h("p", { class: "facts" }, [tripWords(result.trip), AREAS[building.area], building.address].filter(Boolean).join(" · ")),
+      h("div", { class: "actions" },
+        external("Start directions", directionsUrl(building, result.trip.mode), { class: "button primary" }),
+        route.button,
+        spot.bookable ? external("Book a room", "https://studyspaces.umich.edu/", { class: "button" }) : null),
+      route.holder,
+
+      section("What it’s like", h("p", {}, spot.about),
+        spot.busy ? h("p", {}, h("strong", {}, "When it’s packed: "), spot.busy) : null,
+        spot.bestTime ? h("p", {}, h("strong", {}, "Best time to go: "), spot.bestTime) : null),
+      section("Finding it", h("p", {}, spot.where), building.doorNote ? h("p", {}, building.doorNote) : null),
+      stay ? section("Staying past closing", h("p", {}, stay.note)) : null,
+
+      section("Ratings", h("ul", { class: "ratings" }, ratings.map(([key, label]) => {
+        const [value, origin] = spot.ratings[key] ?? [null, null];
+        return h("li", {}, h("span", {}, label),
+          bar(value === null ? null : value / 5, value === null ? null : heat((value - 1) / 4)),
+          h("span", {}, value === null ? "Not rated yet" : `${value}/5, ${ORIGINS[origin]}`));
+      }))),
+
+      section("What students say", spot.takes.length ? h("ul", { class: "takes" }, spot.takes.map(take => {
+        const review = data.reviewSources[take.by];
+        return h("li", {}, h("p", {}, take.text),
+          review ? external(`${review.label}, ${review.date}`, review.url) : h("span", {}, "Student tip"));
+      })) : h("p", { class: "hint" }, "Nothing recent yet."),
+        h("p", {}, external("Search r/uofm for this building", redditUrl(building)))),
+
+      section("Hours",
+        spot.hoursStatus === "unconfirmed" ? h("p", { class: "hint" }, "Not confirmed for this exact spot.") : null,
+        spot.hours ? hoursTable("This spot", spot.hours, ctx.finals) : null,
+        spot.doors ? hoursTable("This spot", spot.doors, ctx.finals) : null,
+        building.doors ? hoursTable("Building doors", building.doors, ctx.finals) : h("p", {}, "No posted hours found."),
+        spot.hoursNote ? h("p", { class: "hint" }, spot.hoursNote) : null),
+
+      result.score === null ? null : h("details", { class: "why" },
+        h("summary", {}, "Why this score"),
+        h("ul", { class: "ratings" }, result.parts.sort((a, b) => b.weight - a.weight).map(({ key, value, weight }) =>
+          h("li", {}, h("span", {}, PART_LABELS[key]), bar(value, value === null ? null : heat(value)),
+            h("span", {}, value === null ? "Not rated yet" : ctx.priorities.has(key) ? "Counts extra" : `Worth ${weight}`))))),
+
+      building.perks?.length ? section("While you’re there", building.perks.map(perk => h("p", {}, perk))) : null,
+      siblings.length ? section(`Also in ${building.name}`, h("ul", { class: "siblings" }, siblings.map(other => {
+        const [text, otherTone] = statusWords(E.availability(other, building, result.arrive, ctx.access, ctx.finals), result.arrive, 0);
+        return h("li", {}, h("a", { href: `#spot/${other.id}` }, other.name), h("span", { class: `status ${otherTone}` }, text));
+      }))) : null,
+      sources.length ? h("p", { class: "sources" }, "Official info: ",
+        sources.flatMap((source, index) => [index ? " · " : "", external(source.label, source.url)])) : null,
+    ].filter(Boolean));
+    return route.button;
+  }
+
+  /* ---------- Moving between screens ---------- */
+
+  let view = "find";
+
+  function render() {
+    if (view === "find") renderFind();
+    else renderAll();
+  }
+
+  function route() {
+    const hash = location.hash.slice(1);
+    const id = hash.startsWith("spot/") ? hash.slice(5) : null;
+    const dialog = $("detail");
+    if (id && places.has(id)) {
+      renderDetail(id);
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+      $("detail-title").focus({ preventScroll: true });
+      return;
+    }
+    if (dialog.open) dialog.close();
+    const next = hash === "all" ? "all" : "find";
+    if (next !== view) window.scrollTo(0, 0);
+    view = next;
+    $("view-find").hidden = view !== "find";
+    $("view-all").hidden = view !== "all";
+    for (const link of document.querySelectorAll("[data-view]")) {
+      if (link.dataset.view === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    render();
+  }
+
+  $("detail").addEventListener("close", () => {
+    if (location.hash.startsWith("#spot/")) history.replaceState(null, "", "#" + view);
+    route();
+  });
+  // Clicking the dimmed area around the panel closes it.
+  $("detail").addEventListener("click", event => { if (event.target === $("detail")) $("detail").close(); });
+
+  /* ---------- Location ---------- */
+
+  // Show a message, plus the button whenever "where I am" is chosen but we don't know where that is.
+  function showLocation(message = "") {
+    const waiting = state.from === "me" && !state.myPin;
+    const text = message || (waiting ? "Trip times are from the Diag until you share your location." : "");
+    $("location-status").textContent = text;
+    $("location").hidden = !text;
+    $("locate").hidden = !waiting;
+  }
+
+  let locating = null;
+
+  // Ask the device where it is. Quiet mode is for refreshing in the background as you move.
+  function locate(quiet = false) {
+    if (locating) return locating;
+    if (!navigator.geolocation) {
+      showLocation("This browser can’t share your location. Pick a starting point above instead.");
+      return Promise.resolve();
+    }
+    if (!quiet) showLocation("Finding you…");
+    $("locate").disabled = true;
+    locating = new Promise(done => {
+      navigator.geolocation.getCurrentPosition(({ coords }) => {
+        const pin = [coords.latitude, coords.longitude];
+        const moved = !state.myPin || E.milesBetween(state.myPin, pin) > MOVED_MILES;
+        if (moved) state.myPin = pin;
+        const far = E.milesBetween(pin, data.busHubs.central) > 5;
+        showLocation(state.from !== "me" ? ""
+          : far ? "You look pretty far from campus, so trip times won’t mean much. You can pick a starting point above."
+          : coords.accuracy > 250 ? "Your location is a little fuzzy, so trip times are rough."
+          : "Trip times are from where you are, and update as you move.");
+        if (moved && state.from === "me") render();
+        done();
+      }, error => {
+        if (!state.myPin) {
+          showLocation(error.code === 1
+            ? "Location is blocked for this page. Allow it in your browser’s settings, or pick a starting point above."
+            : "Couldn’t find you just now. Try again, or pick a starting point above.");
+        } else if (state.from === "me") showLocation("Couldn’t refresh your location, so trip times are from where you were last.");
+        done();
+      }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 12000 });
+    }).finally(() => {
+      locating = null;
+      $("locate").disabled = false;
+    });
+    return locating;
+  }
+
+  /* ---------- Set up the controls ---------- */
+
+  function fillDays() {
+    const now = annArborNow();
+    const chosen = $("day").value || "0";
+    $("day").replaceChildren(...Array.from({ length: 7 }, (_, ahead) => {
+      const name = ahead === 0 ? "Today" : ahead === 1 ? "Tomorrow" : E.DAY_NAMES[(now.day + ahead) % 7];
+      return h("option", { value: String(ahead) }, `${name}, ${prettyDate(addDays(now.date, ahead))}`);
+    }));
+    $("day").value = chosen;
+  }
+
+  function setUp() {
+    $("from").append(h("option", { value: "me" }, "where I am"),
+      h("optgroup", { label: "Or plan from" }, data.startingPoints.map(point => h("option", { value: point.id }, point.label))));
+    $("checked").textContent = prettyDate(data.checked, { month: "long", day: "numeric", year: "numeric" });
+    fillDays();
+
+    const choose = (element, value) => {
+      if ([...element.options].some(option => option.value === value)) element.value = value;
+    };
+    $("need").value = "180";
+    choose($("need"), saved.need);
+    choose($("maps-app"), saved.mapsApp ?? (/iPhone|iPad|Macintosh/.test(navigator.userAgent) ? "apple" : "google"));
+    for (const radio of document.querySelectorAll("[name=campus]")) if (radio.value === saved.campus) radio.checked = true;
+    if (!data.startingPoints.some(point => point.id === state.from)) state.from = "me";
+
+    const opposite = { quiet: "talk", talk: "quiet" };
+    const chips = PRIORITIES.map(([key, label]) => h("button", {
+      type: "button", "data-key": key,
+      onclick: () => {
+        if (state.priorities.has(key)) state.priorities.delete(key);
+        else {
+          state.priorities.add(key);
+          state.priorities.delete(opposite[key]);
+        }
+        paintChips();
+        save();
+        render();
+      },
+    }, label));
+    const paintChips = () => {
+      for (const chip of chips) chip.setAttribute("aria-pressed", String(state.priorities.has(chip.dataset.key)));
+    };
+    $("priorities").append(...chips);
+    paintChips();
+
+    for (const [kind, title] of [["dorm", "I live in"], ["school", "I’m a student in"]]) {
+      $("access").append(h("div", {}, h("p", {}, title), Object.entries(data.groups)
+        .filter(([, group]) => group.kind === kind)
+        .map(([id, group]) => {
+          const box = h("input", {
+            type: "checkbox", value: id,
+            onchange: event => state.access[event.target.checked ? "add" : "delete"](id),
+          });
+          box.checked = state.access.has(id);
+          return h("label", {}, box, group.label);
+        })));
+    }
+
+    // If this browser already said yes before, find them right away. Otherwise wait for the button.
+    if (state.from === "me") {
+      navigator.permissions?.query({ name: "geolocation" }).then(({ state: permission }) => {
+        if (permission === "granted") locate();
+      }).catch(() => {});
+    }
+    $("from").value = state.from;
+    showLocation();
+  }
+
+  setUp();
+
+  $("search").addEventListener("submit", event => event.preventDefault());
+  $("search").addEventListener("change", event => {
+    if (event.target === $("from")) {
+      state.from = $("from").value;
+      if (state.from === "me") locate();
+      else showLocation();
+    }
+    if (event.target === $("when")) $("later").hidden = $("when").value === "now";
+    state.showAll = false;
+    save();
+    render();
+  });
+  $("locate").addEventListener("click", () => locate());
+  $("more").addEventListener("click", () => { state.showAll = true; renderFind(); });
+  $("filter").addEventListener("input", renderAll);
+  window.addEventListener("hashchange", route);
+
+  // Keep "now" honest while the page stays open.
+  const tick = () => {
+    if (document.hidden) return;
+    fillDays();
+    if (state.from === "me" && state.myPin) locate(true);
+    if ($("when").value === "now" && !$("detail").open) render();
+  };
+  setInterval(tick, 60000);
+  document.addEventListener("visibilitychange", tick);
+
+  route();
+})();
+  </script>
+</body>
+</html>
