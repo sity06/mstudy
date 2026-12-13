@@ -29,6 +29,8 @@
       <nav aria-label="Main">
         <a href="#find" data-view="find">Find</a>
         <a href="#all" data-view="all">All spots</a>
+        <a href="#favorites" data-view="favorites">Favorites</a>
+        <a href="#settings" data-view="settings">Settings</a>
       </nav>
     </div>
   </header>
@@ -101,18 +103,6 @@
           </div>
         </fieldset>
 
-        <details class="settings">
-          <summary>My dorm, school and map app</summary>
-          <p class="hint">Pick your dorm and school, and places your MCard opens join your results.</p>
-          <div id="access" class="access"></div>
-          <label class="map-app">Open directions in
-            <select id="maps-app">
-              <option value="google">Google Maps</option>
-              <option value="apple">Apple Maps</option>
-            </select>
-          </label>
-        </details>
-
         <button class="button primary go" type="submit">Find spots</button>
         <p id="coverage" class="hint coverage"></p>
       </form>
@@ -140,7 +130,7 @@
           <p>Ratings come from published student reviews, like articles in The Michigan Daily and Her Campus. Each review counts once, and the page shows the average. U-M’s own room descriptions only fill in what no student has rated. An overall rating from students carries the most weight of any rating. If nobody has rated something yet, it counts as about average and says so. If you don’t know how long you’ll stay, places that stay open longer win. Trip times are estimates. Open a spot and tap “Show me the way” for the real one.</p>
           <p>Hours checked <span id="checked"></span>. Events are live from <a href="https://events.umich.edu" target="_blank" rel="noopener noreferrer">Happening @ Michigan</a>, run by Student Life at the University of Michigan. Most building pins, and the elevator notes (shortened), are from <a href="https://mguide.app/about/" target="_blank" rel="noopener noreferrer">MGuide</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Maps and walking routes are from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, through <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> and <a href="https://www.fossgis.de" target="_blank" rel="noopener noreferrer">FOSSGIS</a>.</p>
           <p>We put the list of doors together from OpenStreetMap (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>), MGuide and the buildings’ own pages. A door has the wheelchair symbol when one of them says it’s accessible. We haven’t checked them all in person, and power doors and elevators break, so call ahead if you’re relying on one. Places to eat, campus buildings you can start from, and addresses (through Photon) are from OpenStreetMap too.</p>
-          <p>Your location stays on this page until you ask for the way somewhere. Then walking directions, including the walks to and from the bus, send it to OpenStreetMap’s route finder. Opening your maps app sends it to Google or Apple. If you search for a starting point, campus buildings are found on this page, but what you type is also sent to <a href="https://photon.komoot.io" target="_blank" rel="noopener noreferrer">Photon</a>, run by komoot, to look up addresses. Your 5 most recent places and up to 3 you save are kept in this browser, and nowhere else.</p>
+          <p>Your location stays on this page until you ask for the way somewhere. Then walking directions, including the walks to and from the bus, send it to OpenStreetMap’s route finder. Opening your maps app sends it to Google or Apple. If you search for a starting point, campus buildings are found on this page, but what you type is also sent to <a href="https://photon.komoot.io" target="_blank" rel="noopener noreferrer">Photon</a>, run by komoot, to look up addresses. Your favorites, your 5 most recent places and up to 3 you save are kept in this browser, and nowhere else. You can turn that off in Settings.</p>
         </details>
       </div>
     </section>
@@ -152,6 +142,55 @@
       </div>
       <p id="all-note" class="hint" role="status"></p>
       <div id="directory"></div>
+    </section>
+
+    <section id="view-favorites" class="page" aria-labelledby="favorites-title" hidden>
+      <h1 id="favorites-title">Favorites</h1>
+      <p id="favorites-note" class="hint" role="status"></p>
+      <div id="favorite-list"></div>
+    </section>
+
+    <section id="view-settings" class="page settings-page" aria-labelledby="settings-title" hidden>
+      <h1 id="settings-title">Settings</h1>
+
+      <section class="panel" aria-labelledby="theme-label">
+        <h2 id="theme-label">Theme</h2>
+        <div class="segments" role="radiogroup" aria-labelledby="theme-label" aria-describedby="theme-help">
+          <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </div>
+        <p id="theme-help" class="hint">System follows your phone or computer.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="access-title">
+        <h2 id="access-title">Dorm and school</h2>
+        <p class="hint">Places your MCard opens join your results.</p>
+        <div id="access" class="access"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="places-title">
+        <h2 id="places-title">Saved places</h2>
+        <p class="hint">Up to 3 places you often start from, like Home or Work. They come first in “from” on the search.</p>
+        <div id="saved-places" class="saved-places"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="directions-title">
+        <h2 id="directions-title">Directions</h2>
+        <label class="map-app">Open directions in
+          <select id="maps-app">
+            <option value="google">Google Maps</option>
+            <option value="apple">Apple Maps</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel" aria-labelledby="device-title">
+        <h2 id="device-title">On this device</h2>
+        <label class="switch"><input id="remember" type="checkbox" checked><span>Remember my choices on this device</span></label>
+        <p id="remember-note" class="hint"></p>
+        <div id="clear-all" class="clear-all"></div>
+      </section>
     </section>
   </main>
 
@@ -171,14 +210,6 @@
   </dialog>
 
   <footer class="shell">
-    <div class="theme">
-      <span id="theme-label">Theme</span>
-      <div class="segments" role="radiogroup" aria-labelledby="theme-label">
-        <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
-        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
-        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-      </div>
-    </div>
     <p class="disclaimer">MStudy is an independent project, made and run by students. It isn’t an official University of Michigan site, and the university doesn’t run, sponsor or endorse it.</p>
   </footer>
 

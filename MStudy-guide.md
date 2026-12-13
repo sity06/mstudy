@@ -16,8 +16,8 @@ Right now, MStudy covers 63 study spots in 37 buildings on Central Campus, North
 
 1. Fill in the sentence at the top: when you’re leaving, where you’re starting from, and how long you’ll study. Tap how long to type any length, like 2.5 hours or 45 minutes, or pick one. Not sure how long? Pick “Who knows how long,” and places that stay open later move up.
 1. Tap “Use my location” for trip times from where you are. Until you do, they start from the Diag. To start somewhere else, pick “manually search instead” at the bottom of the list and type a building, like IOE, or an address. Places you’ve searched for show up in the list next time, and you can save up to 3, like Home or Work, to keep them at the top.
-1. Under “What matters today?”, tap anything you care about, like Quiet, Outlets, Desk space or Getting a seat.
-1. If your MCard gets you into your dorm or your school’s building, pick them under “My dorm, school and map app.” Search or scroll to find yours.
+1. Under “What matters today?”, tap anything you care about, like Quiet, Outlets or Desk space.
+1. If your MCard gets you into your dorm or your school’s building, pick them in Settings. Search or scroll to find yours.
 1. Choose Central, North or Anywhere, then tap “Find spots.” The best matches come first, and you can see them as a list or on a map.
 1. Open a spot to see the day’s schedule, what it’s like, where to eat and how to find it, then tap “Show me the way.”
 
@@ -36,11 +36,14 @@ Right now, MStudy covers 63 study spots in 37 buildings on Central Campus, North
   - Spots are rated from 1 to 5 on things like getting a seat, quiet, outlets and daylight, using articles and blog posts by U-M students. I keep my own opinions out of the ratings so they stay objective. Each spot’s “Ratings and reviews” leads with the overall rating, then sums up each review in our own words, with a link to the original.
 - **Events and MCard Access**
   - A spot’s schedule lists public events in the building that day, from Happening @ Michigan, so you don’t walk into a room that’s been booked.
-  - Under “My dorm, school and map app,” you can pick your dorm (or “No dorm / commuter”) and your school from lists of every one on campus. Study spaces your MCard opens join your results, and the lists show which picks open any.
+  - In Settings, you can pick your dorm (or “No dorm / commuter”) and your school from lists of every one on campus. Study spaces your MCard opens join your results, and the lists show which picks open any.
 - **Food Nearby**
   - Each spot says whether there’s food in the building, or how many minutes’ walk it is to the closest place, cafés included. The places themselves are one tap away.
-- **Light and Dark**
-  - MStudy follows your phone’s light or dark mode, or you can pick one at the bottom of any page.
+- **Favorites**
+  - Tap the star on any spot to add it to Favorites. That section shows whether each one is open and how long it takes to get there, with the open ones first.
+- **Settings**
+  - Settings has your dorm and school, your saved places (rename, remove or add one), which maps app opens, and light or dark mode. MStudy follows your phone’s light or dark mode unless you pick one.
+  - You can turn off “Remember my choices on this device,” or clear everything MStudy kept on your phone or computer.
 
 ## How Spots Are Sorted
 
@@ -50,7 +53,7 @@ Each review counts once, and the page shows the average along with how many revi
 
 ## Privacy
 
-There are no accounts. MStudy only uses your location when you share it, by tapping “Use my location” or “Show me the way.” It stays on the page until you ask for directions. Then walking directions, including the walks to and from the bus, send it to OpenStreetMap’s route finder. Opening your maps app sends it to Google or Apple. If you search for a starting point, campus buildings are found on the page itself, but what you type is also sent to Photon, an OpenStreetMap search run by komoot, to look up addresses. Your choices, like how long you usually study, your dorm and school, places you searched for or saved, and light or dark mode, are saved in your own browser for next time. Your location isn’t saved.
+There are no accounts. MStudy only uses your location when you share it, by tapping “Use my location” or “Show me the way.” It stays on the page until you ask for directions. Then walking directions, including the walks to and from the bus, send it to OpenStreetMap’s route finder. Opening your maps app sends it to Google or Apple. If you search for a starting point, campus buildings are found on the page itself, but what you type is also sent to Photon, an OpenStreetMap search run by komoot, to look up addresses. Your choices, like how long you usually study, your dorm and school, places you searched for or saved, your favorites, and light or dark mode, are saved in your own browser for next time, unless you turn that off in Settings. Your location isn’t saved.
 
 ## Sources and Credits
 

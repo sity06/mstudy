@@ -163,7 +163,6 @@ legend { margin-bottom: 10px; padding: 0; font-weight: 650; }
 .segments input:checked + span { background: var(--raised); color: var(--ink); }
 .segments input:focus-visible + span { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
 summary { width: fit-content; padding-block: 6px; font-weight: 600; }
-.settings > * + * { margin-top: 12px; }
 .access { display: grid; gap: 14px; }
 .picker { display: grid; gap: 8px; }
 .picker > p { font-weight: 600; }
@@ -236,8 +235,6 @@ summary { width: fit-content; padding-block: 6px; font-weight: 600; }
 .front .need-picks { justify-items: center; }
 .front fieldset { width: 100%; }
 .front .segments { width: min(340px, 100%); margin-inline: auto; }
-.front .settings summary { margin-inline: auto; color: var(--muted); }
-.front .settings > :not(summary, .hint) { text-align: left; }
 .front .go { min-width: min(260px, 100%); min-height: 52px; font-size: 1.1rem; }
 .front .coverage { margin-top: -16px; }
 .find:not(.front) .coverage { display: none; }
@@ -414,6 +411,34 @@ summary { width: fit-content; padding-block: 6px; font-weight: 600; }
 .house ul { margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--line); }
 .house li, .siblings li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; padding-block: 7px; }
 .house li .status, .siblings .status { font-size: .92rem; font-weight: 500; }
+.fav-mark { margin-left: 6px; color: var(--accent-ink); font-size: .9em; }
+
+/* Favorites and Settings */
+.page { display: grid; gap: 14px; max-width: 720px; }
+.page > h1 { margin-bottom: 4px; font-size: 1.8rem; }
+#favorite-list:empty { display: none; }
+.star { flex: none; width: 40px; height: 40px; margin: -6px -8px 0 0; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; }
+.star:hover { background: var(--tint); color: var(--ink); }
+.star[aria-pressed=true] { color: var(--accent-ink); }
+.head-tools { display: flex; flex: none; align-items: center; gap: 6px; }
+.head-tools .star { margin: 0; }
+.settings-page .panel { gap: 10px; }
+.settings-page .panel > h2 { font-size: 1.1rem; }
+.settings-page .segments { width: min(340px, 100%); background: var(--bg); }
+.settings-page .place-search { margin-top: 0; }
+.saved-places { display: grid; gap: 10px; }
+.saved-places > ul { display: grid; gap: 4px; }
+.saved-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.saved-row > span:nth-child(2) { flex: 1; min-width: 10em; }
+.saved-row b { display: block; font-weight: 600; }
+.saved-row small { display: block; color: var(--muted); font-size: .85rem; }
+.saved-places .button, .clear-all .button { justify-self: start; min-height: 40px; padding: 7px 16px; font-size: .94rem; }
+.switch { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.switch input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent-ink); }
+.clear-all { display: grid; gap: 10px; }
+.clear-all .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.danger { border-color: var(--bad); color: var(--bad); }
+.button.primary.danger { border-color: var(--bad); background: var(--bad); color: var(--bg); }
 
 /* One spot */
 dialog::backdrop { background: rgb(5 9 16 / .65); }
@@ -557,9 +582,6 @@ dialog::backdrop { background: rgb(5 9 16 / .65); }
 #viewer-next { right: 14px; }
 
 /* Quiet, but still easy enough to read: 4.5 to 1 against the background is the usual minimum. */
-.theme { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; color: var(--muted); font-size: .85rem; font-weight: 600; }
-.theme .segments { padding: 3px; border-radius: 12px; }
-.theme .segments span { padding: 5px 13px; border-radius: 9px; }
 footer { padding-block: 16px max(22px, env(safe-area-inset-bottom)); color: color-mix(in srgb, var(--muted) 72%, var(--bg)); font-size: .78rem; }
 
 @media (min-width: 940px) {
@@ -584,6 +606,23 @@ footer { padding-block: 16px max(22px, env(safe-area-inset-bottom)); color: colo
   .front .search { gap: 24px; }
   .front .chips { flex-wrap: wrap; overflow: visible; }
   .other-doors .chips { flex-wrap: wrap; margin-inline: 0; padding: 0; overflow: visible; }
+}
+/* Four sections don't fit beside the name on a phone, so they move to a bar along the bottom, like an app. */
+@media (max-width: 600px) {
+  .bar nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .bar nav a { padding: 9px 2px; text-align: center; font-size: .84rem; }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 480px) {
   .events li { grid-template-columns: 1fr; gap: 0; }

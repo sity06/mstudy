@@ -11,7 +11,7 @@
   const MOVED_MILES = 0.03;        // Ignore GPS wobble smaller than about 50 yards.
   const FAR_MILES = 5;             // Farther than this from campus, trip times stop meaning much.
   const PRIORITIES = [
-    ["seats", "Getting a seat"], ["commute", "Short trip"], ["vibe", "Nice vibe"], ["warmth", "Being warm"],
+    ["commute", "Short trip"], ["vibe", "Nice vibe"], ["warmth", "Being warm"],
     ["quiet", "Quiet"], ["talk", "Okay to talk"], ["outlets", "Outlets"], ["desks", "Desk space"], ["light", "Daylight"],
     ["food", "Food nearby"],
   ];
@@ -91,10 +91,13 @@
     place: null,          // That place: { label, name, address, pin }, plus a nickname if they named it.
     saved: [],
     recent: [],           // Newest first. Never holds a saved place.
+    favorites: (saved.favorites ?? []).filter(id => places.has(id)),  // Spot ids, newest first.
+    remember: saved.remember !== false,  // Off means nothing is kept on this device.
     need: saved.need === "open" ? null : Number(saved.need) || 180,  // Minutes, or null for "who knows how long".
     theme: saved.theme ?? "system",
     myPin: null,
-    priorities: new Set(saved.priorities ?? []),
+    // Only buttons that still exist. "Getting a seat" was taken out on December 13, 2026.
+    priorities: new Set((saved.priorities ?? []).filter(key => PRIORITIES.some(([known]) => known === key))),
     // Dorms and schools they picked. A shared door, like the Art & Architecture Building's, comes with the school.
     access: new Set((saved.access ?? []).filter(id => data.groups[id] && data.groups[id].kind !== "shared")),
     showAll: false,
@@ -103,12 +106,17 @@
   };
 
   function save() {
+    if (!state.remember) return store.write({ remember: false });
     store.write({
       need: state.need ?? "open", campus: campus(), mapsApp: $("maps-app").value,
       priorities: [...state.priorities], access: [...state.access], theme: state.theme,
       from: state.from === "place" ? `place:${keyOf(state.place)}` : "me", saved: state.saved, recent: state.recent,
+      favorites: state.favorites,
     });
   }
+
+  // Ask the browser not to clear the site's storage when space runs low. It may say no, and that's fine.
+  const keepStorage = () => navigator.storage?.persist?.().catch(() => {});
 
   /* Places are known by where they are, so the same building found twice is one place.
      Older versions saved one searched place as "place", so it joins the recent ones. */
@@ -1002,7 +1010,8 @@
         thumbnail(spot),
         h("div", { class: "card-name" },
           h("p", { class: "building" }, building.name),
-          h("h3", {}, h("a", { href: `#spot/${spot.id}` }, spot.name)))),
+          h("h3", {}, h("a", { href: `#spot/${spot.id}` }, spot.name))),
+        star(spot)),
       h("p", { class: `status ${tone}` }, words),
       best.event ? h("p", { class: "status warn" }, `Event here, ${eventTimes(best.event).toLowerCase()}: `, external(best.event.title, best.event.url, { class: "above" })) : null,
       h("p", { class: "facts" }, [tripWords(trip), entry].filter(Boolean).join(" · ")),
@@ -1114,10 +1123,11 @@
     if (on) finder.map?.resize();
   }
 
-  function unavailableList(title, entries, words) {
+  function unavailableList(title, entries, words, hint = null) {
     if (!entries.length) return null;
     return h("details", { class: "off-list" },
       h("summary", {}, `${title} (${entries.length})`),
+      hint,
       h("ul", {}, entries.map(entry => h("li", {},
         h("a", { href: `#spot/${entry.spot.id}` }, `${entry.building.name}, ${entry.spot.name}`),
         h("span", {}, words(entry))))));
@@ -1163,7 +1173,8 @@
     };
     $("unavailable").replaceChildren(...[
       unavailableList("Closed or locked", closed, why),
-      unavailableList("Needs special access", restricted, why),
+      unavailableList("Needs special access", restricted, why,
+        h("p", { class: "hint" }, "Your MCard might open some of these. Pick your dorm and school in ", h("a", { href: "#settings" }, "Settings"), ".")),
     ].filter(Boolean));
   }
 
@@ -1194,7 +1205,8 @@
           h("ul", {}, spots.map(spot => {
             const [words, tone] = statusWords(E.availability(spot, building, ctx.at, ctx.access, ctx.finals), ctx.at, 0);
             return h("li", {},
-              h("a", { href: `#spot/${spot.id}` }, spot.name),
+              h("span", {}, h("a", { href: `#spot/${spot.id}` }, spot.name),
+                isFavorite(spot.id) ? h("span", { class: "fav-mark", title: "Favorite" }, "★", h("span", { class: "sr-only" }, " Favorite")) : null),
               // Only call out hours that differ from the building's.
               words === doorWords
                 ? h("span", { class: "status off" }, spot.tags.map(tag => TAG_WORDS[tag]).join(", "))
@@ -1395,7 +1407,9 @@
         h("div", {},
           h("p", { class: "building" }, building.name),
           h("h2", { id: "detail-title", tabindex: "-1" }, spot.name)),
-        h("button", { class: "close", type: "button", onclick: () => $("detail").close() }, "Close")),
+        h("div", { class: "head-tools" },
+          star(spot),
+          h("button", { class: "close", type: "button", onclick: () => $("detail").close() }, "Close"))),
       photoBox(spot),
       photoLink(spot),
 
@@ -1422,9 +1436,11 @@
 
   let view = "home";
 
+  // Settings has nothing that changes with the time, so it's only drawn when it opens or changes.
   function render() {
     if (view === "find") renderFind();
     else if (view === "all") renderAll();
+    else if (view === "favorites") renderFavorites();
   }
 
   function route() {
@@ -1440,13 +1456,17 @@
       return;
     }
     if (dialog.open) dialog.close();
-    const next = ["find", "all"].includes(hash) ? hash : "home";
+    const next = ["find", "all", "favorites", "settings"].includes(hash) ? hash : "home";
     const changed = next !== view;
     view = next;
-    $("view-find").hidden = view === "all";
+    $("view-find").hidden = !["home", "find"].includes(view);
     $("view-find").classList.toggle("front", view === "home");
     if (view !== "find") stopFinder();
     $("view-all").hidden = view !== "all";
+    $("view-favorites").hidden = view !== "favorites";
+    $("view-settings").hidden = view !== "settings";
+    if (view === "settings") renderSettings();
+    else clearing = false;
     for (const link of document.querySelectorAll("[data-view]")) {
       if (link.dataset.view === view) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -1829,14 +1849,24 @@
   }
 
   function savePlace(place, nickname) {
+    if (state.saved.length >= SAVED_MOST || state.saved.some(other => keyOf(other) === keyOf(place))) return;
     const kept = nickname ? { ...place, nickname } : place;
-    state.saved = [...state.saved, kept].slice(0, SAVED_MOST);
+    state.saved = [...state.saved, kept];
     state.recent = without(state.recent, place);
-    state.place = kept;
+    if (state.place && keyOf(state.place) === keyOf(place)) state.place = kept;
     fillFrom();
     save();
-    // Ask the browser not to clear the site's storage when space runs low. It may say no, and that's fine.
-    navigator.storage?.persist?.().catch(() => {});
+    keepStorage();
+  }
+
+  function renamePlace(place, nickname) {
+    const renamed = { ...place };
+    delete renamed.nickname;
+    if (nickname) renamed.nickname = nickname;
+    state.saved = state.saved.map(other => other === place ? renamed : other);
+    if (state.place === place) state.place = renamed;
+    fillFrom();
+    save();
   }
 
   // A place that's no longer saved goes back to the top of the recent ones, under its own name.
@@ -1844,10 +1874,30 @@
     const { nickname, ...unnamed } = place;
     state.saved = state.saved.filter(other => other !== place);
     state.recent = [unnamed, ...without(state.recent, place)].slice(0, PLACES_SHOWN);
-    state.place = unnamed;
+    if (state.place === place) state.place = unnamed;
     fillFrom();
     save();
   }
+
+  // Asks for a name, like Home or Work. keep gets what they typed.
+  function nameForm(title, initial, keep, cancel) {
+    const name = h("input", { type: "text", maxlength: 24, value: initial, autocomplete: "off", enterkeyhint: "done", "aria-label": title });
+    const done = () => keep(name.value.trim());
+    name.addEventListener("change", event => event.stopPropagation());
+    name.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); done(); }  // Not a search for spots.
+      if (event.key === "Escape") { event.preventDefault(); cancel(); }
+    });
+    queueMicrotask(() => { name.focus(); name.select(); });
+    return h("div", { class: "naming" },
+      h("p", {}, title),
+      name,
+      h("div", { class: "chips" }, ["Home", "Work"].map(word => h("button", { type: "button", onclick: () => { name.value = word; name.focus(); } }, word))),
+      h("div", { class: "naming-actions" },
+        h("button", { type: "button", class: "button primary", onclick: done }, "Save"),
+        h("button", { type: "button", class: "button", onclick: cancel }, "Cancel")));
+  }
+  const nicknameFor = (place, typed) => typed && typed !== place.label ? typed : null;
 
   // Under the sentence while starting from a place: save it, name it, or remove it from saved.
   function placeTools(naming = false) {
@@ -1861,39 +1911,17 @@
     }
     if (state.saved.length >= SAVED_MOST) {
       return box.replaceChildren(h("p", { class: "hint" },
-        `You’ve saved ${SAVED_MOST} places, the most there’s room for. To save this one, pick a saved place and remove it.`));
+        `You’ve saved ${SAVED_MOST} places, the most there’s room for. To save this one, remove one in `, h("a", { href: "#settings" }, "Settings"), "."));
     }
     if (!naming) {
       return box.replaceChildren(h("button", { type: "button", class: "button", onclick: () => placeTools(true) }, "☆ Save this place"));
     }
-    const name = h("input", { type: "text", maxlength: 24, value: place.label, autocomplete: "off", enterkeyhint: "done", "aria-label": "Name for this place" });
-    const keep = () => {
-      const nickname = name.value.trim();
-      savePlace(place, nickname && nickname !== place.label ? nickname : null);
-    };
-    name.addEventListener("change", event => event.stopPropagation());
-    name.addEventListener("keydown", event => {
-      if (event.key === "Enter") { event.preventDefault(); keep(); }  // Not a search for spots.
-      if (event.key === "Escape") { event.preventDefault(); placeTools(); }
-    });
-    box.replaceChildren(h("div", { class: "naming" },
-      h("p", {}, "Save as"),
-      name,
-      h("div", { class: "chips" }, ["Home", "Work"].map(word => h("button", { type: "button", onclick: () => { name.value = word; name.focus(); } }, word))),
-      h("div", { class: "naming-actions" },
-        h("button", { type: "button", class: "button primary", onclick: keep }, "Save"),
-        h("button", { type: "button", class: "button", onclick: () => placeTools() }, "Cancel"))));
-    name.focus();
-    name.select();
+    box.replaceChildren(nameForm("Save as", place.label, typed => savePlace(place, nicknameFor(place, typed)), () => placeTools()));
   }
 
-  // "manually search instead" opens a search box under the sentence. Picking a place adds it to the list.
-  function setUpPlaceSearch() {
-    const box = $("place-search");
-    const input = $("place");
-    const list = $("place-results");
-    const note = $("place-note");
-
+  /* A search box for places: campus buildings as you type, then addresses from Photon after a pause.
+     onPick gets { label, name, address, pin }. Used in the sentence and in Settings. */
+  function placeFinder(input, list, note, onPick, onEscape) {
     let shown = [];
     let active = -1;
     let remote = { query: "", places: [], status: "idle" };
@@ -1908,7 +1936,7 @@
       shown = [...local, ...more].slice(0, 8);
       active = Math.min(active, shown.length - 1);
       list.replaceChildren(...shown.map((place, index) => h("li", {
-        role: "option", id: `place-${index}`, "aria-selected": String(index === active), onclick: () => use(place),
+        role: "option", id: `${list.id}-${index}`, "aria-selected": String(index === active), onclick: () => pick(place),
       }, h("span", { class: "place-mark", "aria-hidden": "true" }),
         h("span", {}, h("b", {}, place.name), place.address ? h("small", {}, place.address) : null))));
       note.textContent = !query ? "Campus buildings by name or initials, or any address in Ann Arbor."
@@ -1917,46 +1945,26 @@
         : !shown.length ? "Nothing matches. Try the full name or a street address."
         : more.length ? "Addresses are from Photon, with OpenStreetMap data." : "";
       input.setAttribute("aria-expanded", String(shown.length > 0));
-      if (active >= 0) input.setAttribute("aria-activedescendant", `place-${active}`);
+      if (active >= 0) input.setAttribute("aria-activedescendant", `${list.id}-${active}`);
       else input.removeAttribute("aria-activedescendant");
     }
 
-    function open() {
-      box.hidden = false;
-      $("need-picks").hidden = true;
-      input.value = "";
-      remote = { query: "", places: [], status: "idle" };
-      active = -1;
-      paint();
-      input.focus();
-    }
-
-    function close(backToList) {
-      box.hidden = true;
+    function stop() {
       clearTimeout(timer);
       asking?.abort();
-      if (backToList) $("from").focus();
     }
 
-    function use(place) {
+    function pick(place) {
+      stop();
       // A long name reads badly in the sentence, so use a short one if OpenStreetMap has it.
       const label = place.name.length <= 32 ? place.name : place.aka?.find(name => name.length > 2) ?? place.name;
-      close(true);
-      startFrom({ label, name: place.name, address: place.address ?? "", pin: place.at.map(value => Math.round(value * 1e5) / 1e5) });
+      onPick({ label, name: place.name, address: place.address ?? "", pin: place.at.map(value => Math.round(value * 1e5) / 1e5) });
     }
 
-    // Picking "manually search instead" opens the box, and the list keeps its old answer until they choose.
-    $("from").addEventListener("change", event => {
-      if ($("from").value !== "search") return;
-      event.stopPropagation();
-      $("from").value = fromValue();
-      open();
-    });
     input.addEventListener("change", event => event.stopPropagation());
     input.addEventListener("input", () => {
       active = -1;
-      clearTimeout(timer);
-      asking?.abort();
+      stop();
       const query = input.value.trim();
       remote = { query, places: [], status: query.length > 2 ? "asking" : "idle" };
       paint();
@@ -1982,15 +1990,185 @@
         list.children[active].scrollIntoView({ block: "nearest" });
       } else if (event.key === "Enter") {
         event.preventDefault();  // Not a search for spots yet.
-        if (shown.length) use(shown[Math.max(active, 0)]);
+        if (shown.length) pick(shown[Math.max(active, 0)]);
       } else if (event.key === "Escape") {
         event.preventDefault();
-        close(true);
+        onEscape();
       }
+    });
+    paint();
+    return {
+      stop,
+      reset() {
+        input.value = "";
+        remote = { query: "", places: [], status: "idle" };
+        active = -1;
+        paint();
+      },
+    };
+  }
+
+  // "manually search instead" opens a search box under the sentence. Picking a place adds it to the list.
+  function setUpPlaceSearch() {
+    const box = $("place-search");
+    const finder = placeFinder($("place"), $("place-results"), $("place-note"), place => {
+      close(true);
+      startFrom(place);
+    }, () => close(true));
+
+    function open() {
+      box.hidden = false;
+      $("need-picks").hidden = true;
+      finder.reset();
+      $("place").focus();
+    }
+
+    function close(backToList) {
+      box.hidden = true;
+      finder.stop();
+      if (backToList) $("from").focus();
+    }
+
+    // Picking "manually search instead" opens the box, and the list keeps its old answer until they choose.
+    $("from").addEventListener("change", event => {
+      if ($("from").value !== "search") return;
+      event.stopPropagation();
+      $("from").value = fromValue();
+      open();
     });
     const away = target => !box.contains(target) && target !== $("from");
     document.addEventListener("pointerdown", event => { if (!box.hidden && away(event.target)) close(false); });
     document.addEventListener("focusin", event => { if (!box.hidden && away(event.target)) close(false); });
+  }
+
+  /* ---------- Favorites ---------- */
+
+  const isFavorite = id => state.favorites.includes(id);
+
+  function paintStar(button) {
+    const { spot } = places.get(button.dataset.spot);
+    const on = isFavorite(spot.id);
+    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-label", on ? `Remove ${spot.name} from favorites` : `Add ${spot.name} to favorites`);
+    button.title = on ? "Remove from favorites" : "Add to favorites";
+    button.textContent = on ? "★" : "☆";
+  }
+
+  function star(spot) {
+    const button = h("button", { type: "button", class: "star", "data-spot": spot.id, onclick: () => toggleFavorite(spot.id) });
+    paintStar(button);
+    return button;
+  }
+
+  // Every star for the spot changes at once. Lists catch up the next time they're drawn,
+  // so a spot taken off Favorites by mistake is still there to star again.
+  function toggleFavorite(id) {
+    state.favorites = isFavorite(id) ? state.favorites.filter(other => other !== id) : [id, ...state.favorites];
+    save();
+    if (isFavorite(id)) keepStorage();
+    for (const button of document.querySelectorAll(".star")) if (button.dataset.spot === id) paintStar(button);
+  }
+
+  // Open ones first, newest favorite first within each.
+  function renderFavorites() {
+    const ctx = context();
+    const results = state.favorites.map(id => places.get(id)).map(({ spot, building }) => E.evaluate(spot, building, ctx));
+    const shown = [...results.filter(result => result.status.state === "open"), ...results.filter(result => result.status.state !== "open")];
+    $("favorite-list").replaceChildren(...shown.map(result => resultCard({ best: result, others: [] }, ctx, false)));
+    const moment = ctx.when.isNow ? "right now" : `${E.DAY_NAMES[ctx.when.day]} at ${E.clock(ctx.when.minutes)}`;
+    $("favorites-note").replaceChildren(...(shown.length
+      ? [`${shown.length} favorite${shown.length === 1 ? "" : "s"}, open ones first. Status and trips are for ${moment}, from your search.`]
+      : ["No favorites yet. Tap ☆ on a spot to keep it here, or look through ", h("a", { href: "#all" }, "all spots"), "."]));
+  }
+
+  /* ---------- Settings ---------- */
+
+  let clearing = false;  // "Clear everything" asks once more before it does anything.
+
+  function renderSettings() {
+    // Saved places: rename or remove each, add one by searching, and clear the recent ones.
+    const holder = $("saved-places");
+    const row = place => {
+      const item = h("li", { class: "saved-row" },
+        h("span", { class: "place-mark", "aria-hidden": "true" }),
+        h("span", {}, h("b", {}, placeName(place)),
+          h("small", {}, [place.nickname ? place.label : "", place.address].filter(Boolean).join(", ") || " ")),
+        h("button", {
+          type: "button", class: "text-button", "aria-label": `Rename ${placeName(place)}`,
+          onclick: () => item.replaceChildren(nameForm("Rename", placeName(place), typed => {
+            renamePlace(place, nicknameFor(place, typed));
+            renderSettings();
+          }, renderSettings)),
+        }, "Rename"),
+        h("button", {
+          type: "button", class: "text-button", "aria-label": `Remove ${placeName(place)}`,
+          onclick: () => { forgetPlace(place); renderSettings(); },
+        }, "Remove"));
+      return item;
+    };
+    const adding = h("div", { class: "saved-places" });
+    const addButton = h("button", {
+      type: "button", class: "button",
+      onclick: () => {
+        const input = h("input", {
+          type: "search", role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": "add-place-results",
+          "aria-label": "Search for a place to save", "aria-describedby": "add-place-note", autocomplete: "off", spellcheck: "false",
+          enterkeyhint: "search", placeholder: "A building, like IOE, or an address",
+        });
+        const results = h("ul", { id: "add-place-results", class: "place-results", role: "listbox", "aria-label": "Places" });
+        const note = h("p", { id: "add-place-note", class: "hint", role: "status" });
+        placeFinder(input, results, note, place => {
+          if (state.saved.some(other => keyOf(other) === keyOf(place))) return renderSettings();
+          adding.replaceChildren(nameForm("Save as", place.label, typed => {
+            savePlace(place, nicknameFor(place, typed));
+            renderSettings();
+          }, renderSettings));
+        }, renderSettings);
+        adding.replaceChildren(h("div", { class: "place-search" }, input, results, note),
+          h("button", { type: "button", class: "button", onclick: renderSettings }, "Cancel"));
+        input.focus();
+      },
+    }, "Add a place");
+    adding.append(state.saved.length < SAVED_MOST ? addButton : h("p", { class: "hint" }, `That’s ${SAVED_MOST}, the most there’s room for.`));
+    holder.replaceChildren(...[
+      state.saved.length ? h("ul", {}, state.saved.map(row)) : h("p", {}, "No saved places yet."),
+      adding,
+      state.recent.length ? h("p", { class: "hint" },
+        `${state.recent.length} recent place${state.recent.length === 1 ? "" : "s"} from your searches. `,
+        h("button", { type: "button", class: "text-button", onclick: clearRecent }, "Clear recent places")) : null,
+    ].filter(Boolean));
+
+    // This device: remembering, and clearing it all.
+    $("remember").checked = state.remember;
+    $("remember-note").textContent = state.remember
+      ? "Your favorites, places, dorm, school and these settings stay in this browser, and nowhere else."
+      : "Nothing is kept on this device. Your choices last until you close the page.";
+    $("clear-all").replaceChildren(...(clearing ? [
+      h("p", {}, "This removes your favorites, saved and recent places, dorm, school and settings from this device. It can’t be undone."),
+      h("div", { class: "row" },
+        h("button", { type: "button", class: "button primary danger", onclick: clearEverything }, "Clear everything"),
+        h("button", { type: "button", class: "button", onclick: () => { clearing = false; renderSettings(); } }, "Cancel")),
+    ] : [h("button", { type: "button", class: "button danger", onclick: () => { clearing = true; renderSettings(); } }, "Clear everything on this device")]));
+  }
+
+  function clearRecent() {
+    state.recent = [];
+    if (state.from === "place" && !state.saved.includes(state.place)) {
+      state.from = "me";
+      state.place = null;
+    }
+    fillFrom();
+    save();
+    showLocation();
+    renderSettings();
+  }
+
+  function clearEverything() {
+    try {
+      localStorage.removeItem("mstudy");
+      if (!state.remember) store.write({ remember: false });
+    } catch { /* Nothing was saved. */ }
+    location.reload();
   }
 
   function setUp() {
@@ -2067,6 +2245,13 @@
     render();
   });
   $("locate").addEventListener("click", () => locate());
+  $("maps-app").addEventListener("change", () => { save(); render(); });
+  $("remember").addEventListener("change", () => {
+    state.remember = $("remember").checked;
+    save();  // Turning it off leaves only that choice behind.
+    if (state.remember) keepStorage();
+    renderSettings();
+  });
   $("results-view").addEventListener("change", event => setMap(event.target.value === "map"));
   $("more").addEventListener("click", () => { state.showAll = true; renderFind(); });
   $("filter").addEventListener("input", renderAll);

@@ -10,13 +10,20 @@ Open **index.html** in a browser like Chrome, Safari or Edge to use it. It start
 
 ## What's on the site
 
-- **The search** is one sentence: when you're leaving, where from, and how long you'll study. Where from is "where I am", a saved or recent place, or "manually search instead", which finds campus buildings by name, nickname or initials (IOE, BBB, the UGLI) and any address in Ann Arbor. Up to 3 places can be saved under a name like Home or Work. How long takes any length. Type hours (2.5, 1:45) or minutes (45), scroll or use the arrow keys on a computer, or tap a quick pick, including "who knows how long". Below it are **What matters today?** (including Desk space), **Where?** (anywhere, Central or North) and **My dorm, school and map app**.
-- **My dorm, school and map app** lists every dorm, plus "No dorm / commuter", and every school and college. Each list can be searched or scrolled, and picks show on top. Places only your MCard opens join the results, and "opens 2 spots" marks the picks that change anything. It also sets whether directions open in Google Maps or Apple Maps.
-- **Results** put the best bets first. Spots that are closed or need special access fold away below them. **List** and **Map** switch views. On the map, yellow dots are open for you and gray dots are closed or need access. "How spots are sorted, sources and privacy" at the bottom explains the order, the credits and location.
+The site has four sections: **Find**, **All spots**, **Favorites** and **Settings**. They're at the top on a computer, and in a bar along the bottom on a phone.
+
+- **The search** is one sentence: when you're leaving, where from, and how long you'll study. Where from is "where I am", a saved or recent place, or "manually search instead", which finds campus buildings by name, nickname or initials (IOE, BBB, the UGLI) and any address in Ann Arbor. Up to 3 places can be saved under a name like Home or Work. How long takes any length. Type hours (2.5, 1:45) or minutes (45), scroll or use the arrow keys on a computer, or tap a quick pick, including "who knows how long". Below it are **What matters today?** (including Desk space) and **Where?** (anywhere, Central or North).
+- **Results** put the best bets first. Spots that are closed or need special access fold away below them, and the special-access list points to Settings for dorm and school. **List** and **Map** switch views. On the map, yellow dots are open for you and gray dots are closed or need access. "How spots are sorted, sources and privacy" at the bottom explains the order, the credits and location.
 - **There's no score on the site.** Results are still sorted (see "How spots are sorted" below), but students judge a spot from its photos and ratings.
 - **A spot's page** starts with its photos, whether it's open, and **Show me the way**. Then each kind of detail gets its own card: today's schedule with events from U-M's calendar, before you go (anything that could stop or surprise you), what it's like (including food), finding it, getting in, ratings and reviews, and the rest of the building. Long lists open from a row. The bottom links the official pages and lists anything not known yet.
 - **Ratings and reviews** lead with the overall student rating, then one quote. The ratings by category and the other reviews open from rows.
-- **Theme** at the bottom of every page switches between System, Light and Dark. System follows the phone or computer, and the choice is saved on the device.
+- **Favorites**: the star on a result card or a spot's page adds the spot, and the star again takes it off. The Favorites section shows them as result cards, open ones first, with status and trips for the time and place in the search. All spots marks them with a star.
+- **Settings** has:
+  - **Theme**: System, Light or Dark. System follows the phone or computer.
+  - **Dorm and school**: every dorm, plus "No dorm / commuter", and every school and college. Each list can be searched or scrolled, and picks show on top. Places only your MCard opens join the results, and "opens 2 spots" marks the picks that change anything.
+  - **Saved places**: rename or remove each of the 3, add one by searching, and clear the recent ones.
+  - **Directions**: whether directions open in Google Maps or Apple Maps.
+  - **On this device**: "Remember my choices on this device", on unless someone turns it off, and "Clear everything on this device", which asks once more first.
 
 ## Add what you know
 
@@ -148,7 +155,7 @@ Each building has **doors**, and each spot inside follows them unless it has its
 
 Times are 24-hour. Midnight at the end of a day is `24:00`. For a 2am close, use `02:00` with `"closeDaysLater": 1`.
 
-**groups** at the top of **src/spots.json** lists every dorm and school a student can pick under "My dorm, school and map app". Each one has:
+**groups** at the top of **src/spots.json** lists every dorm and school a student can pick under "Dorm and school" in Settings. Each one has:
 
 - **name**: the full name in the list, like "Mary Markley Hall".
 - **label**: the short one on spot pages and picked chips, like "Markley". "Only Markley residents" comes from it.
@@ -228,13 +235,12 @@ There's no server, account, database or package to keep updated.
 
 ## What's saved on the device
 
-Choices are kept in the browser's local storage under `mstudy`: the dorm and school picks, study length, What matters today, campus, maps app, theme, the starting place, and the saved and recent places. Nothing goes to a server. It lasts until someone clears their browser data, and private windows forget it when they close. On iPhones, Safari can clear it after about a week without a visit, unless the site is added to the Home Screen. Saving a place asks the browser to keep the site's storage.
+Choices are kept in the browser's local storage under `mstudy`: the dorm and school picks, study length, What matters today, campus, maps app, theme, the starting place, the saved and recent places, and favorites (by spot id, so don't rename a spot's `id`). Nothing goes to a server. If someone turns off "Remember my choices on this device", only `{"remember": false}` is kept, and everything else lasts until the page closes. It lasts until someone clears their browser data, and private windows forget it when they close. On iPhones, Safari can clear it after about a week without a visit, unless the site is added to the Home Screen. Saving a place or a favorite asks the browser to keep the site's storage.
 
 ## Later plans
 
 - **Accounts, if the site is published.** Signing in would be optional, so saved places, favorites and settings can follow someone to another device, and the planned review system knows who wrote each review. Everything keeps working without one. It would need a server (free tiers like Supabase or Firebase would do), a privacy policy and a way to delete an account. U-M's own login isn't open to unofficial sites without U-M's approval.
 - **The iPhone app** keeps the same choices in the app's own storage, which lasts until the app is deleted, and can back them up through iCloud with no MStudy server.
-- **Next:** favorites for study spots, and a settings area that the theme switch moves into.
 
 ## Try location on your computer
 
