@@ -1,0 +1,330 @@
+{
+ "about": "Places to eat in and near each building, checked against OpenStreetMap on the date below. Places close and move, so recheck each term. Includes information from OpenStreetMap, so this file is available under the Open Database License (ODbL): https://opendatacommons.org/licenses/odbl/1-0/",
+ "checked": "2026-12-13",
+ "source": {"label": "OpenStreetMap", "url": "https://www.openstreetmap.org/copyright"},
+ "buildings": {
+  "league": {
+   "inside": [
+    {"name": "Maizie's", "kind": "Restaurant", "at": [42.27901, -83.73742], "osm": "node/3072665434"}
+   ],
+   "nearby": [
+    {"name": "Mercy's at the Bell Tower", "kind": "International", "at": [42.2792, -83.73974], "osm": "node/2344584616"},
+    {"name": "Jamaican Jerk Pit", "kind": "Jamaican", "at": [42.27909, -83.73976], "osm": "node/2760098986"},
+    {"name": "Panera Bread", "kind": "Sandwiches", "at": [42.27874, -83.73977], "osm": "node/2742771151"}
+   ]
+  },
+  "hatcher": {
+   "inside": [],
+   "nearby": [
+    {"name": "Bert's Cafe", "kind": "Café", "at": [42.27588, -83.73711], "osm": "node/3068653993"},
+    {"name": "UMMA Cafe", "kind": "Café", "at": [42.27585, -83.73952], "osm": "node/13287878030"},
+    {"name": "Joe's Pizza", "kind": "Pizza", "at": [42.27521, -83.73567], "osm": "node/9403993530"}
+   ]
+  },
+  "shapiro": {
+   "inside": [
+    {"name": "Bert's Cafe", "kind": "Café", "at": [42.27588, -83.73711], "osm": "node/3068653993"}
+   ],
+   "nearby": [
+    {"name": "Joe's Pizza", "kind": "Pizza", "at": [42.27521, -83.73567], "osm": "node/9403993530"},
+    {"name": "M-36 Coffee Roasters", "kind": "Café", "at": [42.27512, -83.73565], "osm": "node/3072665436"},
+    {"name": "Raising Cane's", "kind": "Chicken", "at": [42.27489, -83.7356], "osm": "node/13147598564"}
+   ]
+  },
+  "union": {
+   "inside": [
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.27523, -83.74161], "osm": "node/3074036038"},
+    {"name": "Ahmo's", "kind": "Mediterranean", "at": [42.27522, -83.74152], "osm": "node/3074036040"},
+    {"name": "Sweetwaters Coffee & Tea", "kind": "Café", "at": [42.27517, -83.74144], "osm": "node/10942330076"}
+   ],
+   "nearby": [
+    {"name": "South Quad Dining Hall", "kind": "Dining hall", "at": [42.27384, -83.74226], "osm": "node/11982505591"},
+    {"name": "UMMA Cafe", "kind": "Café", "at": [42.27585, -83.73952], "osm": "node/13287878030"},
+    {"name": "UniTea", "kind": "Bubble tea", "at": [42.27773, -83.74226], "osm": "node/2887795516"}
+   ]
+  },
+  "public-health": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mosher-Jordan Dining Hall", "kind": "Dining hall", "at": [42.28008, -83.73154], "osm": "node/3065616343"},
+    {"name": "Victors", "kind": "Café", "at": [42.28022, -83.73175], "osm": "node/3065610484"},
+    {"name": "Markley Dining Hall", "kind": "Dining hall", "at": [42.28096, -83.7288], "osm": "node/3068937737"}
+   ]
+  },
+  "sab": {
+   "inside": [],
+   "nearby": [
+    {"name": "Asian Legend", "kind": "Chinese", "at": [42.27773, -83.74243], "osm": "node/4958401109"},
+    {"name": "Coratti's Pizzeria", "kind": "Pizza", "at": [42.27773, -83.74266], "osm": "node/5024950006"},
+    {"name": "Iorio Gelato", "kind": "Ice cream", "at": [42.27772, -83.74274], "osm": "node/10542067711"}
+   ]
+  },
+  "angell-mason": {
+   "inside": [],
+   "nearby": [
+    {"name": "UMMA Cafe", "kind": "Café", "at": [42.27585, -83.73952], "osm": "node/13287878030"},
+    {"name": "Dunkin'", "kind": "Donuts", "at": [42.27798, -83.74096], "osm": "node/13123598952"},
+    {"name": "Pita Kabob Grill", "kind": "Restaurant", "at": [42.27797, -83.74112], "osm": "node/748964467"}
+   ]
+  },
+  "cccb": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mosher-Jordan Dining Hall", "kind": "Dining hall", "at": [42.28008, -83.73154], "osm": "node/3065616343"},
+    {"name": "Maizie's", "kind": "Restaurant", "at": [42.27901, -83.73742], "osm": "node/3072665434"},
+    {"name": "Victors", "kind": "Café", "at": [42.28022, -83.73175], "osm": "node/3065610484"}
+   ]
+  },
+  "palmer": {
+   "inside": [],
+   "nearby": [
+    {"name": "Victors", "kind": "Café", "at": [42.28022, -83.73175], "osm": "node/3065610484"},
+    {"name": "Mosher-Jordan Dining Hall", "kind": "Dining hall", "at": [42.28008, -83.73154], "osm": "node/3065616343"},
+    {"name": "La Serre", "kind": "French", "at": [42.28286, -83.73584], "osm": "node/13551069049"}
+   ]
+  },
+  "ross": {
+   "inside": [],
+   "nearby": [
+    {"name": "Casa Dominick's", "kind": "Italian", "at": [42.27315, -83.73871], "osm": "way/485228245"},
+    {"name": "East Quad Dining Hall", "kind": "Dining hall", "at": [42.27309, -83.73512], "osm": "node/11982476362"},
+    {"name": "Ray's Red Hots", "kind": "Hot dogs", "at": [42.27398, -83.73555], "osm": "way/468944450"}
+   ]
+  },
+  "trotter": {
+   "inside": [],
+   "nearby": [
+    {"name": "Pita Kabob Grill", "kind": "Restaurant", "at": [42.27797, -83.74112], "osm": "node/748964467"},
+    {"name": "Dunkin'", "kind": "Donuts", "at": [42.27798, -83.74096], "osm": "node/13123598952"},
+    {"name": "Tianchu Restaurant", "kind": "Chinese", "at": [42.27798, -83.74129], "osm": "node/2887264864"}
+   ]
+  },
+  "bsb": {
+   "inside": [],
+   "nearby": [
+    {"name": "Maizie's", "kind": "Restaurant", "at": [42.27901, -83.73742], "osm": "node/3072665434"},
+    {"name": "Victors", "kind": "Café", "at": [42.28022, -83.73175], "osm": "node/3065610484"},
+    {"name": "Mosher-Jordan Dining Hall", "kind": "Dining hall", "at": [42.28008, -83.73154], "osm": "node/3065616343"}
+   ]
+  },
+  "kinesiology": {
+   "inside": [],
+   "nearby": [
+    {"name": "Panera Bread", "kind": "Sandwiches", "at": [42.27874, -83.73977], "osm": "node/2742771151"},
+    {"name": "Hola Seoul", "kind": "Korean", "at": [42.27875, -83.73997], "osm": "node/4842861418"},
+    {"name": "Mama Satto", "kind": "Sushi", "at": [42.27875, -83.74005], "osm": "node/9099007295"}
+   ]
+  },
+  "weiser": {
+   "inside": [],
+   "nearby": [
+    {"name": "Joe's Pizza", "kind": "Pizza", "at": [42.27521, -83.73567], "osm": "node/9403993530"},
+    {"name": "M-36 Coffee Roasters", "kind": "Café", "at": [42.27512, -83.73565], "osm": "node/3072665436"},
+    {"name": "BO's Bagels", "kind": "Bagels", "at": [42.27486, -83.73513], "osm": "node/14045913845"}
+   ]
+  },
+  "east-hall": {
+   "inside": [],
+   "nearby": [
+    {"name": "Joe's Pizza", "kind": "Pizza", "at": [42.27521, -83.73567], "osm": "node/9403993530"},
+    {"name": "M-36 Coffee Roasters", "kind": "Café", "at": [42.27512, -83.73565], "osm": "node/3072665436"},
+    {"name": "Raising Cane's", "kind": "Chicken", "at": [42.27489, -83.7356], "osm": "node/13147598564"}
+   ]
+  },
+  "thayer": {
+   "inside": [],
+   "nearby": [
+    {"name": "North Quad Dining Hall", "kind": "Dining hall", "at": [42.28055, -83.7399], "osm": "node/11982486335"},
+    {"name": "aMa Bistro", "kind": "American", "at": [42.27981, -83.74067], "osm": "node/4995373012"},
+    {"name": "Totoro Sushi", "kind": "Japanese", "at": [42.27977, -83.74066], "osm": "node/2344584615"}
+   ]
+  },
+  "marsal": {
+   "inside": [],
+   "nearby": [
+    {"name": "Ray's Red Hots", "kind": "Hot dogs", "at": [42.27398, -83.73555], "osm": "way/468944450"},
+    {"name": "Revive", "kind": "Sandwiches", "at": [42.27428, -83.7356], "osm": "node/4792172899"},
+    {"name": "Misfit Society Coffee Club", "kind": "Café", "at": [42.27452, -83.73555], "osm": "node/13340511601"}
+   ]
+  },
+  "umma": {
+   "inside": [
+    {"name": "UMMA Cafe", "kind": "Café", "at": [42.27585, -83.73952], "osm": "node/13287878030"}
+   ],
+   "nearby": [
+    {"name": "Sweetwaters Coffee & Tea", "kind": "Café", "at": [42.27517, -83.74144], "osm": "node/10942330076"},
+    {"name": "Ahmo's", "kind": "Mediterranean", "at": [42.27522, -83.74152], "osm": "node/3074036040"},
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.27523, -83.74161], "osm": "node/3074036038"}
+   ]
+  },
+  "north-quad": {
+   "inside": [
+    {"name": "North Quad Dining Hall", "kind": "Dining hall", "at": [42.28055, -83.7399], "osm": "node/11982486335"}
+   ],
+   "nearby": [
+    {"name": "aMa Bistro", "kind": "American", "at": [42.27981, -83.74067], "osm": "node/4995373012"},
+    {"name": "Totoro Sushi", "kind": "Japanese", "at": [42.27977, -83.74066], "osm": "node/2344584615"},
+    {"name": "Taste of India Suvai", "kind": "Indian", "at": [42.27968, -83.74066], "osm": "node/2344584614"}
+   ]
+  },
+  "taubman-library": {
+   "inside": [],
+   "nearby": [
+    {"name": "La Serre", "kind": "French", "at": [42.28286, -83.73584], "osm": "node/13551069049"},
+    {"name": "Jimmy John's", "kind": "Sandwiches", "at": [42.28235, -83.73705], "osm": "node/3072793304"},
+    {"name": "Victors", "kind": "Café", "at": [42.28022, -83.73175], "osm": "node/3065610484"}
+   ]
+  },
+  "east-quad": {
+   "inside": [
+    {"name": "East Quad Dining Hall", "kind": "Dining hall", "at": [42.27309, -83.73512], "osm": "node/11982476362"}
+   ],
+   "nearby": [
+    {"name": "Ray's Red Hots", "kind": "Hot dogs", "at": [42.27398, -83.73555], "osm": "way/468944450"},
+    {"name": "Pizza House", "kind": "Restaurant", "at": [42.27419, -83.73479], "osm": "node/11061643006"},
+    {"name": "Revive", "kind": "Sandwiches", "at": [42.27428, -83.7356], "osm": "node/4792172899"}
+   ]
+  },
+  "law": {
+   "inside": [],
+   "nearby": [
+    {"name": "Casa Dominick's", "kind": "Italian", "at": [42.27315, -83.73871], "osm": "way/485228245"},
+    {"name": "UMMA Cafe", "kind": "Café", "at": [42.27585, -83.73952], "osm": "node/13287878030"},
+    {"name": "Sweetwaters Coffee & Tea", "kind": "Café", "at": [42.27517, -83.74144], "osm": "node/10942330076"}
+   ]
+  },
+  "rackham": {
+   "inside": [],
+   "nearby": [
+    {"name": "North Quad Dining Hall", "kind": "Dining hall", "at": [42.28055, -83.7399], "osm": "node/11982486335"},
+    {"name": "Jimmy John's", "kind": "Sandwiches", "at": [42.28235, -83.73705], "osm": "node/3072793304"},
+    {"name": "Maizie's", "kind": "Restaurant", "at": [42.27901, -83.73742], "osm": "node/3072665434"}
+   ]
+  },
+  "alumni-center": {
+   "inside": [],
+   "nearby": [
+    {"name": "Maizie's", "kind": "Restaurant", "at": [42.27901, -83.73742], "osm": "node/3072665434"},
+    {"name": "North Quad Dining Hall", "kind": "Dining hall", "at": [42.28055, -83.7399], "osm": "node/11982486335"},
+    {"name": "Mercy's at the Bell Tower", "kind": "International", "at": [42.2792, -83.73974], "osm": "node/2344584616"}
+   ]
+  },
+  "social-work": {
+   "inside": [],
+   "nearby": [
+    {"name": "Misfit Society Coffee Club", "kind": "Café", "at": [42.27452, -83.73555], "osm": "node/13340511601"},
+    {"name": "Revive", "kind": "Sandwiches", "at": [42.27428, -83.7356], "osm": "node/4792172899"},
+    {"name": "Raising Cane's", "kind": "Chicken", "at": [42.27489, -83.7356], "osm": "node/13147598564"}
+   ]
+  },
+  "south-quad": {
+   "inside": [
+    {"name": "South Quad Dining Hall", "kind": "Dining hall", "at": [42.27384, -83.74226], "osm": "node/11982505591"}
+   ],
+   "nearby": [
+    {"name": "Sweetwaters Coffee & Tea", "kind": "Café", "at": [42.27517, -83.74144], "osm": "node/10942330076"},
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.27523, -83.74161], "osm": "node/3074036038"},
+    {"name": "Ahmo's", "kind": "Mediterranean", "at": [42.27522, -83.74152], "osm": "node/3074036040"}
+   ]
+  },
+  "alice-lloyd": {
+   "inside": [],
+   "nearby": [
+    {"name": "Victors", "kind": "Café", "at": [42.28022, -83.73175], "osm": "node/3065610484"},
+    {"name": "Mosher-Jordan Dining Hall", "kind": "Dining hall", "at": [42.28008, -83.73154], "osm": "node/3065616343"},
+    {"name": "Markley Dining Hall", "kind": "Dining hall", "at": [42.28096, -83.7288], "osm": "node/3068937737"}
+   ]
+  },
+  "markley": {
+   "inside": [
+    {"name": "Markley Dining Hall", "kind": "Dining hall", "at": [42.28096, -83.7288], "osm": "node/3068937737"}
+   ],
+   "nearby": [
+    {"name": "Grand Grounds", "kind": "Café", "at": [42.28198, -83.72746], "osm": "node/12152091521"},
+    {"name": "Get Away N’ Play Café", "kind": "Fast food", "at": [42.2821, -83.72708], "osm": "node/12152012391"},
+    {"name": "Subway", "kind": "Sandwiches", "at": [42.28216, -83.72705], "osm": "node/12152091522"}
+   ]
+  },
+  "munger": {
+   "inside": [],
+   "nearby": [
+    {"name": "South Quad Dining Hall", "kind": "Dining hall", "at": [42.27384, -83.74226], "osm": "node/11982505591"},
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.27523, -83.74161], "osm": "node/3074036038"},
+    {"name": "Ahmo's", "kind": "Mediterranean", "at": [42.27522, -83.74152], "osm": "node/3074036040"}
+   ]
+  },
+  "dude": {
+   "inside": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"}
+   ],
+   "nearby": [
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.29078, -83.71763], "osm": "way/1288443649"},
+    {"name": "Sweetwaters Coffee & Tea UM Pierpont", "kind": "Café", "at": [42.291, -83.71769], "osm": "way/1288443647"},
+    {"name": "Fireside Café", "kind": "Restaurant", "at": [42.29092, -83.71769], "osm": "way/1288443668"}
+   ]
+  },
+  "pierpont": {
+   "inside": [
+    {"name": "Fireside Roast", "kind": "Café", "at": [42.29094, -83.71781], "osm": "node/3062442003"},
+    {"name": "Sweetwaters Coffee & Tea UM Pierpont", "kind": "Café", "at": [42.291, -83.71769], "osm": "way/1288443647"},
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.29078, -83.71763], "osm": "way/1288443649"},
+    {"name": "The Great Greek", "kind": "Greek", "at": [42.29105, -83.71788], "osm": "way/1288443651"},
+    {"name": "Fireside Café", "kind": "Restaurant", "at": [42.29092, -83.71769], "osm": "way/1288443668"},
+    {"name": "Blue Market", "kind": "Market", "at": [42.29142, -83.71725], "osm": "way/1288443684"}
+   ],
+   "nearby": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"},
+    {"name": "Bursley Dining Hall", "kind": "Dining hall", "at": [42.29383, -83.721], "osm": "node/3065610483"},
+    {"name": "Blue Apple", "kind": "Café", "at": [42.29364, -83.72127], "osm": "node/3065601646"}
+   ]
+  },
+  "art-arch": {
+   "inside": [],
+   "nearby": [
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.29078, -83.71763], "osm": "way/1288443649"},
+    {"name": "Fireside Café", "kind": "Restaurant", "at": [42.29092, -83.71769], "osm": "way/1288443668"},
+    {"name": "Fireside Roast", "kind": "Café", "at": [42.29094, -83.71781], "osm": "node/3062442003"}
+   ]
+  },
+  "beyster": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"},
+    {"name": "Sweetwaters Coffee & Tea UM Pierpont", "kind": "Café", "at": [42.291, -83.71769], "osm": "way/1288443647"},
+    {"name": "The Great Greek", "kind": "Greek", "at": [42.29105, -83.71788], "osm": "way/1288443651"}
+   ]
+  },
+  "leinweber": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"},
+    {"name": "The Great Greek", "kind": "Greek", "at": [42.29105, -83.71788], "osm": "way/1288443651"},
+    {"name": "Sweetwaters Coffee & Tea UM Pierpont", "kind": "Café", "at": [42.291, -83.71769], "osm": "way/1288443647"}
+   ]
+  },
+  "gg-brown": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"},
+    {"name": "Sweetwaters Coffee & Tea UM Pierpont", "kind": "Café", "at": [42.291, -83.71769], "osm": "way/1288443647"},
+    {"name": "Fireside Café", "kind": "Restaurant", "at": [42.29092, -83.71769], "osm": "way/1288443668"}
+   ]
+  },
+  "fxb": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"},
+    {"name": "Sweetwaters Coffee & Tea UM Pierpont", "kind": "Café", "at": [42.291, -83.71769], "osm": "way/1288443647"},
+    {"name": "Fireside Café", "kind": "Restaurant", "at": [42.29092, -83.71769], "osm": "way/1288443668"}
+   ]
+  },
+  "erb": {
+   "inside": [],
+   "nearby": [
+    {"name": "Mujo Cafe", "kind": "Café", "at": [42.2915, -83.71587], "osm": "way/1287761527"},
+    {"name": "Panda Express", "kind": "Chinese", "at": [42.29078, -83.71763], "osm": "way/1288443649"},
+    {"name": "Fireside Café", "kind": "Restaurant", "at": [42.29092, -83.71769], "osm": "way/1288443668"}
+   ]
+  }
+ }
+}

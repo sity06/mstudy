@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 .vscode/
 reddit-notes.txt
+page-copies/
+photos/private/
+photos/removed/
+my-old-reviews.json

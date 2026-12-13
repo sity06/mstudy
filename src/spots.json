@@ -5,39 +5,70 @@
 
   "reviewSources": {
     "gems26": { "label": "U-M admissions student blog", "published": "2026-09-23", "url": "https://admissions.umich.edu/explore-visit/blog/hidden-gem-study-spots-around-campus" },
+    "daily26": { "label": "The Michigan Daily", "published": "2026-05-24", "url": "https://www.michigandaily.com/special/orientation-edition/bookstores-and-libraries-to-visit-in-ann-arbor/" },
     "hcguide": { "label": "Her Campus U Mich", "published": "2026-05-04", "url": "https://www.hercampus.com/school/u-mich/a-guide-to-the-best-umich-study-spots/" },
+    "hcfinals26": { "label": "Her Campus U Mich", "published": "2026-04-30", "url": "https://www.hercampus.com/school/u-mich/my-number-1s-for-finals/" },
     "hcunder": { "label": "Her Campus U Mich", "published": "2025-12-05", "url": "https://www.hercampus.com/school/u-mich/my-favorite-underrated-study-spots-at-umich/" },
+    "tour25": { "label": "U-M admissions student blog", "published": "2025-10-28", "url": "https://admissions.umich.edu/explore-visit/blog/best-spots-sightseeing-campus" },
     "current25": { "label": "Current Magazine", "published": "2025-09-10", "url": "https://www.ecurrent.com/?p=87214" },
+    "iss25": { "label": "U-M International Center student blog", "published": "2025-08-08", "url": "https://umichiss.blogspot.com/2025/08/study-spaces-i-love-and-when-to-use.html" },
     "mrads25": { "label": "LSA MRADS student post", "published": "2025-03-11", "url": "https://prod.lsa.umich.edu/mrads/news-events/all-news/search-news/studying-at-michigan--where-to-go-and-what-to-do.html" },
+    "cozy24": { "label": "U-M admissions student blog", "published": "2024-10-30", "url": "https://admissions.umich.edu/explore-visit/blog/ann-arbors-coziest-places-escape-cold" },
+    "hcnorth24": { "label": "Her Campus U Mich", "published": "2024-10-18", "url": "https://www.hercampus.com/school/u-mich/i-got-stuck-on-north-campus-am-i-doomed/" },
     "blog24": { "label": "U-M admissions student blog", "published": "2024-10-09", "url": "https://admissions.umich.edu/explore-visit/blog/study-spots-campus" },
     "themich24": { "label": "The Mich", "published": "2024-04-09", "url": "https://themich.org/2024/04/09/find-your-focus-the-essential-guide-to-central-campus-unique-study-spaces/" },
+    "mich24week": { "label": "The Mich", "published": "2024-04-09", "url": "https://themich.org/2024/04/09/umich-weekly-wonders-a-daily-guide-to-thriving-in-winter-semester/" },
     "north24": { "label": "U-M admissions student blog", "published": "2024-01-16", "url": "https://admissions.umich.edu/explore-visit/blog/guide-north-campus" }
   },
 
   "groups": {
-    "north-quad": { "label": "North Quad", "kind": "dorm" },
-    "east-quad": { "label": "East Quad", "kind": "dorm" },
-    "south-quad": { "label": "South Quad", "kind": "dorm" },
-    "alice-lloyd": { "label": "Alice Lloyd", "kind": "dorm" },
-    "markley": { "label": "Markley", "kind": "dorm" },
-    "munger": { "label": "Munger", "kind": "dorm" },
-    "engineering": { "label": "Engineering", "kind": "school" },
-    "public-health": { "label": "Public Health", "kind": "school" },
-    "education": { "label": "Education", "kind": "school" },
-    "art-arch": { "label": "Stamps / Taubman", "kind": "school" }
+    "no-dorm": { "label": "No dorm", "name": "No dorm / commuter", "kind": "dorm", "none": true, "aka": ["off campus", "commute", "apartment"] },
+    "alice-lloyd": { "label": "Alice Lloyd", "name": "Alice Lloyd Hall", "kind": "dorm" },
+    "baits": { "label": "Baits II", "name": "Baits II", "kind": "dorm" },
+    "betsy-barbour": { "label": "Betsy Barbour", "name": "Betsy Barbour", "kind": "dorm" },
+    "bursley": { "label": "Bursley", "name": "Bursley Hall", "kind": "dorm" },
+    "couzens": { "label": "Couzens", "name": "Couzens Hall", "kind": "dorm" },
+    "east-quad": { "label": "East Quad", "name": "East Quadrangle", "kind": "dorm" },
+    "fletcher": { "label": "Fletcher", "name": "Fletcher Hall", "kind": "dorm" },
+    "helen-newberry": { "label": "Helen Newberry", "name": "Helen Newberry", "kind": "dorm" },
+    "henderson": { "label": "Henderson House", "name": "Henderson House", "kind": "dorm" },
+    "martha-cook": { "label": "Martha Cook", "name": "Martha Cook Building", "kind": "dorm" },
+    "markley": { "label": "Markley", "name": "Mary Markley Hall", "kind": "dorm" },
+    "mosher-jordan": { "label": "Mosher-Jordan", "name": "Mosher-Jordan Hall", "kind": "dorm", "aka": ["MoJo"] },
+    "munger": { "label": "Munger", "name": "Munger Graduate Residences", "kind": "dorm" },
+    "north-quad": { "label": "North Quad", "name": "North Quadrangle", "kind": "dorm" },
+    "oxford": { "label": "Oxford Houses", "name": "Oxford Houses", "kind": "dorm" },
+    "south-quad": { "label": "South Quad", "name": "South Quadrangle", "kind": "dorm" },
+    "stockwell": { "label": "Stockwell", "name": "Stockwell Hall", "kind": "dorm" },
+    "west-quad": { "label": "West Quad", "name": "West Quadrangle & Cambridge House", "kind": "dorm" },
+    "wolverine-village": { "label": "Wolverine Village", "name": "Wolverine Village", "kind": "dorm", "aka": ["Buildings 1–4", "Dr. E. Royster Harper Hall"] },
+
+    "taubman": { "label": "Taubman", "name": "A. Alfred Taubman College of Architecture and Urban Planning", "kind": "school", "opens": ["art-arch"] },
+    "stamps": { "label": "Stamps", "name": "Penny W. Stamps School of Art and Design", "kind": "school", "opens": ["art-arch"] },
+    "ross": { "label": "Ross", "name": "Stephen M. Ross School of Business", "kind": "school" },
+    "dentistry": { "label": "Dentistry", "name": "School of Dentistry", "kind": "school" },
+    "education": { "label": "Education", "name": "Marsal Family School of Education", "kind": "school" },
+    "engineering": { "label": "Engineering", "name": "College of Engineering", "kind": "school", "aka": ["CoE"] },
+    "seas": { "label": "SEAS", "name": "School for Environment and Sustainability (SEAS)", "kind": "school" },
+    "information": { "label": "UMSI", "name": "School of Information (UMSI)", "kind": "school" },
+    "kinesiology": { "label": "Kinesiology", "name": "School of Kinesiology", "kind": "school" },
+    "law": { "label": "Law", "name": "Law School", "kind": "school" },
+    "lsa": { "label": "LSA", "name": "College of Literature, Science, and the Arts (LSA)", "kind": "school" },
+    "medicine": { "label": "Medical School", "name": "Medical School", "kind": "school", "aka": ["medicine", "med school"] },
+    "smtd": { "label": "SMTD", "name": "School of Music, Theatre & Dance (SMTD)", "kind": "school", "aka": ["theater"] },
+    "nursing": { "label": "Nursing", "name": "School of Nursing", "kind": "school" },
+    "pharmacy": { "label": "Pharmacy", "name": "College of Pharmacy", "kind": "school" },
+    "public-health": { "label": "Public Health", "name": "School of Public Health", "kind": "school", "aka": ["SPH"] },
+    "ford": { "label": "Ford School", "name": "Gerald R. Ford School of Public Policy", "kind": "school" },
+    "rackham": { "label": "Rackham grad", "name": "Horace H. Rackham School of Graduate Studies", "kind": "school", "aka": ["grad school"] },
+    "social-work": { "label": "Social Work (MSW)", "name": "School of Social Work", "kind": "school", "aka": ["MSW", "SSW"] },
+
+    "art-arch": { "label": "Stamps / Taubman", "kind": "shared" }
   },
 
-  "startingPoints": [
-    { "id": "north-quad", "label": "North Quad", "pin": [42.28055, -83.74019] },
-    { "id": "diag", "label": "the Diag", "pin": [42.27615, -83.73813] },
-    { "id": "union", "label": "the Union", "pin": [42.27523, -83.74155] },
-    { "id": "cctc", "label": "CCTC", "pin": [42.27737, -83.73527] },
-    { "id": "east-quad", "label": "East Quad", "pin": [42.27274, -83.73519] },
-    { "id": "hill", "label": "the Hill", "pin": [42.28018, -83.73148] },
-    { "id": "pierpont", "label": "Pierpont", "pin": [42.2912, -83.71751] }
-  ],
+  "fallbackStart": { "label": "the Diag", "pin": [42.27694, -83.73821] },
 
-  "busHubs": { "central": [42.27737, -83.73527], "north": [42.2912, -83.71751] },
+  "busHubs": { "central": [42.278, -83.73515], "north": [42.2912, -83.71751] },
 
   "buildings": [
     {
@@ -46,6 +77,8 @@
       "name": "Michigan League",
       "area": "central",
       "address": "911 N University Ave",
+      "calendar": ["1000191"],
+      "plan": "https://uunions.umich.edu/league/",
       "pin": [42.27927, -83.73749],
       "doors": {
         "regular": [
@@ -66,10 +99,12 @@
           "name": "The Underground",
           "where": "Basement. Take the stairs or elevator down one level from the main floor.",
           "about": "Big round booths and group tables, so it works alone or with people. Low-key enough that it doubles as a nap spot.",
+          "setup": "Big round booths and group tables.",
+          "limits": ["There’s sometimes a jazz practice around 4pm on Sundays."],
+          "rooms": ["Underground"],
           "tags": ["talk", "food"],
-          "ratings": { "seats": [4, "official"] },
+          "ratings": { "official": { "seats": 4 } },
           "takes": [
-            { "by": "founder", "text": "Good nap spot too. There’s sometimes a jazz practice around 4pm on Sundays." },
             { "by": "gems26", "text": "Points groups here for the large circular booths when the first floor is full." }
           ]
         },
@@ -78,6 +113,9 @@
           "name": "Café area (Maizie’s)",
           "where": "First floor, around Maizie’s Kitchen & Market.",
           "about": "Cozy, with natural light and background music. The café shuts well before the building does, so move to the Underground after that.",
+          "setup": "Café tables, with music playing.",
+          "limits": ["Maizie’s closes hours before the building does."],
+          "rooms": ["Maizie’s", "Maizie's"],
           "hours": {
             "regular": [
               { "days": "Mon-Thu", "open": "08:00", "close": "19:00" },
@@ -86,9 +124,10 @@
           },
           "busy": "Fills up around lunch.",
           "tags": ["talk", "food"],
-          "ratings": { "seats": [3, "gems26"], "vibe": [4, "gems26"], "light": [4, "gems26"], "outlets": [4, "gems26"] },
+          "ratings": { "gems26": { "seats": 3, "vibe": 4, "outlets": 4, "light": 4 } },
           "takes": [
-            { "by": "gems26", "text": "A favorite between-class stop. The café has outlets, but the first floor fills on busy days." }
+            { "by": "gems26", "text": "A favorite between-class stop. The café has outlets, but the first floor fills on busy days." },
+            { "by": "tour25", "text": "Maizie’s and the courtyard are good when you want somewhere laid-back." }
           ]
         }
       ]
@@ -100,8 +139,10 @@
       "aka": "Grad Library, Hatch",
       "area": "central",
       "address": "The Diag, 913 S University Ave",
+      "calendar": ["1000181"],
+      "elevators": "From the North entrance, go down the hall and turn right. It’s on the left.",
       "pin": [42.27615, -83.73813],
-      "doorNote": "Use the North entrance off the Diag. The South entrance needs an MCard after 6pm.",
+      "doorNote": "The north and south buildings only connect on floor 2, and through the stacks on floor 4.",
       "doors": {
         "regular": [
           { "days": "Mon-Thu", "open": "08:00", "close": "24:00" },
@@ -117,44 +158,102 @@
       "spots": [
         {
           "id": "hatcher-asia",
+          "photoPage": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/asia-library-reading-room/",
           "name": "Asia Library Reading Room",
           "where": "Hatcher North, 4th floor, room 421.",
-          "about": "Bright, with a mix of seating and a separate quiet room. A calmer alternative to the big Reference Room.",
+          "inside": {
+            "ways": [
+              { "door": "North entrance", "steps": ["You come in on floor 1 of Hatcher North.", "Go down the hall and turn right. The elevator is on your left.", "Take it to floor 4 and look for room 421."] },
+              { "door": "South entrance", "steps": ["You’re in Hatcher South, which only connects to Hatcher North on floor 2.", "Take a lobby elevator to floor 2 and cross into Hatcher North.", "Take a Hatcher North elevator to floor 4 and look for room 421."] }
+            ],
+            "sources": [
+              { "label": "Hatcher Library", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/navigating-building" },
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "Bright, with lots of natural light and a separate quiet room. A calmer alternative to the big Reference Room.",
+          "setup": "Study desks and booths along the windows, two large tables in the quiet room, and low tables with tatami benches in the Oka Tadoku Room.",
+          "limits": ["Language classes and events sometimes use these rooms, and the noise carries."],
+          "rooms": ["Asia Library", "421"],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-4",
           "tags": ["quiet"],
-          "ratings": { "vibe": [4, "official"], "light": [5, "official"], "quiet": [5, "official"] },
+          "ratings": { "official": { "vibe": 4, "quiet": 5, "light": 5 } },
           "takes": [],
           "sources": [{ "label": "Asia Library room", "url": "https://lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/asia-library-reading-room/" }]
         },
         {
           "id": "hatcher-reference",
           "name": "Reference Reading Room",
-          "where": "Hatcher North, 2nd floor, room 200. Outlets are under the long tables.",
-          "about": "The classic one: high ceilings, huge windows, long shared tables, and near silence. Charge up first.",
+          "where": "Hatcher North, 2nd floor, room 200. The outlets are on the underside of the tables.",
+          "inside": {
+            "ways": [
+              { "door": "North entrance", "steps": ["You come in on floor 1 of Hatcher North.", "Go down the hall and turn right. The elevator is on your left.", "Take it to floor 2. The Reference Reading Room is room 200."] },
+              { "door": "South entrance", "steps": ["You’re in Hatcher South, which only connects to Hatcher North on floor 2.", "Take a lobby elevator to floor 2 and cross into Hatcher North.", "The Reference Reading Room is room 200."] }
+            ],
+            "sources": [
+              { "label": "Hatcher Library", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/navigating-building" },
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "The classic one: high ceilings, huge windows, long shared tables, and near silence.",
+          "setup": "Lines of long wooden tables with reading lamps down the middle, and a few armchairs by the shelves.",
+          "limits": [],
+          "rooms": ["Reference Reading", "Reference Room"],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-2",
           "tags": ["quiet"],
-          "ratings": { "vibe": [5, "official"], "light": [4, "official"], "quiet": [5, "official"], "outlets": [2, "founder"] },
-          "takes": [{ "by": "founder", "text": "Limited outlets." }],
+          "ratings": { "cozy24": { "vibe": 5, "quiet": 5, "light": 4 }, "official": { "vibe": 5, "quiet": 5, "light": 4 } },
+          "takes": [
+            { "by": "cozy24", "text": "A favorite place to escape the cold: towering shelves, huge windows, and wooden tables with lamps. Quiet enough to settle in for hours." }
+          ],
           "sources": [{ "label": "Reference Room", "url": "https://lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-reference-reading-room/" }]
         },
         {
           "id": "hatcher-international",
           "name": "International Studies Reading Room",
-          "where": "Hatcher North, 1st floor, room 110, right by the lobby.",
-          "about": "Small, low-noise room with west-facing windows, tables, and a couple of armchairs.",
+          "where": "Hatcher North, 1st floor, room 110. From the lobby, head toward the elevators and women’s restroom, then look for the sign and door on your left.",
+          "inside": {
+            "ways": [
+              { "door": "North entrance", "steps": ["You come in on floor 1, in the lobby.", "Head toward the elevators and the women’s restroom.", "Look for the International Studies sign and the door on your left. It’s room 110."] },
+              { "door": "South entrance", "steps": ["You’re in Hatcher South, which only connects to Hatcher North on floor 2.", "Take a lobby elevator to floor 2 and cross into Hatcher North.", "Take a Hatcher North elevator down to floor 1. Room 110 is near the elevators and the women’s restroom."] }
+            ],
+            "sources": [
+              { "label": "Hatcher Library", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/navigating-building" },
+              { "label": "International Studies Reading Room", "url": "https://lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/international-studies-reading-room/" }
+            ]
+          },
+          "about": "A small, tucked-away room with tall ceilings and west-facing windows.",
+          "setup": "Movable tables and chairs, and a pair of armchairs.",
+          "limits": ["Library staff work right next to it, and the walls don’t reach the ceiling, so voices carry."],
+          "rooms": ["International Studies", "110"],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-1",
           "tags": ["quiet"],
-          "ratings": { "vibe": [4, "official"], "light": [4, "official"], "quiet": [4, "official"] },
+          "ratings": { "official": { "vibe": 4, "quiet": 4, "light": 4 } },
           "takes": [],
           "sources": [{ "label": "International Studies room", "url": "https://lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/international-studies-reading-room/" }]
         },
         {
           "id": "hatcher-stacks",
           "name": "Stacks and South carrels",
-          "where": "Hatcher South. Carrels on almost every floor; floors 3 to 5 are mostly open, and floor 6 has reservable ones with doors.",
+          "where": "Hatcher South. Floors 4 and 5 have open carrels you can just take. Floor 3’s are booked by the day, and the few with doors, mostly on floor 6, by the week.",
+          "inside": {
+            "ways": [
+              { "door": "South entrance", "steps": ["You’re in Hatcher South. The elevators are in the lobby.", "Take one to floor 4 or 5 for the open carrels."] },
+              { "door": "North entrance", "steps": ["Hatcher North only connects to Hatcher South on floor 2, and through the stacks on floor 4.", "Take a lobby elevator to floor 2 and cross into Hatcher South.", "Take a Hatcher South elevator to floor 4 or 5 for the open carrels."] }
+            ],
+            "sources": [
+              { "label": "Hatcher Library", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/navigating-building" }
+            ]
+          },
           "about": "Silent single desks between the shelves. Made for long sessions and heavy writing. It’s easy to get turned around, so note your floor.",
+          "setup": "One desk, one chair and one window per carrel. Most have no door, and none are soundproof.",
+          "limits": ["Floor 3’s 92 carrels need a booking, up to 4 hours a day.", "Some carrels are set aside for researchers and for students with accommodations."],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-south-floors",
           "tags": ["quiet"],
-          "ratings": { "seats": [5, "themich24"], "quiet": [5, "gems26+themich24"], "outlets": [4, "themich24"] },
+          "ratings": { "themich24": { "seats": 5, "quiet": 5, "outlets": 4 }, "gems26": { "quiet": 5 } },
           "takes": [
             { "by": "gems26", "text": "Silent and great for long sessions, though a little intimidating to navigate." },
-            { "by": "themich24", "text": "The carrels on floors 3 to 6 have a desk, a window and outlets, and there’s usually one open." }
+            { "by": "themich24", "text": "The carrels on floors 3 to 6 have a desk, a window and outlets, and there’s usually one open." },
+            { "by": "daily26", "text": "Carrels line the walls of the stacks, so you study surrounded by books. Easy to get lost in, and a finals favorite." }
           ]
         },
         {
@@ -162,6 +261,9 @@
           "name": "Grad Library lobby",
           "where": "Hatcher North, 1st floor, just inside the Diag entrance.",
           "about": "A quick stop more than a camp-out. If it’s full, room 110 is a few steps away.",
+          "limits": ["Exhibits and talks run in the first-floor Gallery, so it can get busy."],
+          "rooms": ["Lobby"],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-1",
           "tags": ["talk"],
           "ratings": {},
           "takes": []
@@ -175,6 +277,8 @@
       "aka": "UGLi",
       "area": "central",
       "address": "919 S University Ave",
+      "calendar": ["1000227"],
+      "elevators": "Go straight, then take the first hallway on the left.",
       "pin": [42.2757, -83.73721],
       "doorNote": "MCard needed from midnight to 8am.",
       "doors": {
@@ -198,12 +302,25 @@
       "spots": [
         {
           "id": "shapiro-fourth",
+          "photoPage": "https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/shapiro-floor-4/",
           "name": "Fourth floor",
           "where": "Top floor. Try the window nooks first.",
+          "inside": {
+            "ways": [
+              { "steps": ["You come in on floor 1.", "Go straight, then take the first hallway on the left to the elevators.", "Take one to floor 4, the top floor."] }
+            ],
+            "sources": [
+              { "label": "Shapiro Library", "url": "https://www.lib.umich.edu/locations-and-hours/shapiro-library/navigating-building" },
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
           "about": "The quiet floor of the UGLi, and one of the few places open overnight on weeknights.",
+          "setup": "Tables for 2 to 6 in floor-to-ceiling window nooks, and round tables with dividers near the elevators.",
+          "limits": [],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/shapiro-library-floors/floor-4",
           "busy": "Seats go fast during midterms and finals.",
           "tags": ["quiet"],
-          "ratings": { "seats": [4, "hcguide+themich24"], "quiet": [4, "blog24+themich24"], "outlets": [4, "themich24"] },
+          "ratings": { "hcguide": { "seats": 4 }, "themich24": { "seats": 4, "quiet": 4, "outlets": 4 }, "blog24": { "quiet": 4 } },
           "takes": [
             { "by": "themich24", "text": "Quiet on the fourth floor, loud in the basement." },
             { "by": "hcguide", "text": "8 out of 10 for finding a seat in the building overall." },
@@ -213,23 +330,51 @@
         },
         {
           "id": "shapiro-lower",
+          "photoPage": "https://www.lib.umich.edu/visit-and-study/study-spaces/conversational-study-spaces/shapiro-floor-2/",
           "name": "Floors 1 to 3",
-          "where": "Group rooms are on floors 2 and 3. Book ahead, or walk in overnight.",
+          "where": "Group rooms are on floors 2 and 3. Book ahead, or walk in from midnight to 8am Sunday to Thursday.",
+          "inside": {
+            "ways": [
+              { "steps": ["You come in on floor 1.", "Go straight, then take the first hallway on the left to the elevators.", "Group rooms are on floors 2 and 3."] }
+            ],
+            "sources": [
+              { "label": "Shapiro Library", "url": "https://www.lib.umich.edu/locations-and-hours/shapiro-library/navigating-building" },
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
           "about": "The social side of the library. Floor 3 is the renovated one, with daylight and comfier seats.",
+          "setup": "Floor 1 has couches, benches and small tables around a big computer area. Floor 2 has large wooden tables and 12 group rooms. Floor 3 has two more rooms and a quiet reading room at its south end.",
+          "limits": ["Group rooms hold 4 to 9 people and can be booked a week ahead, so a free one isn’t a given."],
+          "rooms": ["PIE Space", "3100"],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/shapiro-library-floors",
           "busy": "Seats go fast during midterms and finals.",
           "tags": ["talk", "food"],
-          "ratings": { "seats": [4, "hcguide+themich24"], "quiet": [2, "blog24+hcguide"], "outlets": [4, "themich24"], "light": [4, "themich24"] },
+          "ratings": { "hcguide": { "seats": 4, "quiet": 2 }, "themich24": { "seats": 4, "outlets": 4, "light": 4 }, "blog24": { "quiet": 2 }, "daily26": { "vibe": 3, "outlets": 4 } },
           "takes": [
             { "by": "hcguide", "text": "Lively, and a good place to meet a group. You can book rooms for projects." },
             { "by": "themich24", "text": "The renovated third floor has daylight and comfortable seats." },
-            { "by": "blog24", "text": "Floors 1 and 3 are the loudest because of group work." }
+            { "by": "blog24", "text": "Floors 1 and 3 are the loudest because of group work." },
+            { "by": "daily26", "text": "Not the prettiest, but convenient. Clark Commons on floor 3 is a favorite, with whiteboards and easy outlets." },
+            { "by": "iss25", "text": "Best for group projects and casual studying. Book a group room ahead during busy weeks." },
+            { "by": "hcfinals26", "text": "Floor 3 is hard to get a seat on during finals." }
           ]
         },
         {
           "id": "shapiro-berts",
+          "photoPage": "https://www.lib.umich.edu/visit-and-study/study-spaces/conversational-study-spaces/berts-study-lounge/",
           "name": "Bert’s Café",
           "where": "First floor of the UGLi.",
+          "inside": {
+            "ways": [
+              { "steps": ["You come in on floor 1. Bert’s is next to the information desk in the lobby."] }
+            ],
+            "sources": [{ "label": "Bert’s Study Lounge", "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/conversational-study-spaces/berts-study-lounge/" }, { "label": "Bert’s Study Lounge", "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/conversational-study-spaces/berts-study-lounge/" }]
+          },
           "about": "Coffee and café tables inside the library. These are service hours, so the library itself stays open later.",
+          "setup": "Couches, armchairs, small round tables and bar-height seats, with more tables between the two entrances.",
+          "limits": ["It’s a main walkway, and groups host info tables here, so expect noise."],
+          "rooms": ["Bert’s", "Bert's", "Lobby"],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/shapiro-library-floors/floor-1",
           "hours": {
             "regular": [
               { "days": "Sun", "open": "12:00", "close": "20:00" },
@@ -238,7 +383,7 @@
             ]
           },
           "tags": ["talk", "food"],
-          "ratings": {},
+          "ratings": { "official": { "quiet": 2, "light": 4 } },
           "takes": [],
           "sources": [{ "label": "Café hours", "url": "https://dining.umich.edu/menus-locations/regularhours/" }]
         }
@@ -250,6 +395,8 @@
       "name": "Michigan Union",
       "area": "central",
       "address": "530 S State St",
+      "calendar": ["1000120"],
+      "plan": "https://conferences.umich.edu/maps/",
       "pin": [42.27523, -83.74155],
       "doors": {
         "regular": [
@@ -269,8 +416,10 @@
           "name": "Quiet Study Lounge",
           "where": "First floor, just inside the State Street entrance.",
           "about": "Comfortable chairs, tables and good lighting, and open as late as the building. The easy answer for a late night.",
+          "setup": "Comfortable chairs and tables.",
+          "rooms": ["Study Lounge"],
           "tags": ["quiet", "food"],
-          "ratings": { "seats": [3, "hcguide"], "vibe": [4, "official"], "light": [4, "official"], "quiet": [5, "hcguide"] },
+          "ratings": { "hcguide": { "seats": 3 }, "official": { "light": 4 } },
           "takes": [
             { "by": "hcguide", "text": "Feels like a library inside a busy building, and it’s very quiet. 6 out of 10 for finding a seat." }
           ]
@@ -279,22 +428,53 @@
           "id": "union-ideahub",
           "name": "IdeaHub",
           "where": "Second floor. It’s the student org co-working space.",
+          "inside": {
+            "ways": [
+              { "door": "State Street entrance", "steps": ["Take the main stairs, right by the entrance, up to floor 2.", "With State Street behind you, IdeaHub is on your left, across from the Pendleton Room."], "elevator": "Go straight to the main hallway. It’s on your right, across from the Study Lounge." },
+              { "door": "North entrance", "steps": ["You come in on the ground floor. Take an elevator up to floor 2.", "IdeaHub is on the State Street side of the floor, across from the Pendleton Room."], "stepFree": true }
+            ],
+            "sources": [
+              { "label": "University Unions", "url": "https://conferences.umich.edu/maps/" },
+              { "label": "the Union tour", "url": "https://uunions.umich.edu/michigan-union-walking-tour/" }
+            ]
+          },
           "about": "Open tables with a working buzz. Better for group projects or low-stakes work than for silence.",
+          "setup": "A large open area with shared tables, plus seven meeting rooms.",
+          "limits": [
+            "The Union’s website says it’s closed until further notice, but IdeaHub’s own page says it’s open this fall. Check before you go.",
+            "The meeting rooms are only for registered student orgs.",
+            "Student orgs hold events in here."
+          ],
+          "hours": {
+            "regular": [
+              { "days": "Mon-Fri", "open": "12:15", "close": "21:30" },
+              { "days": "Sat-Sun", "open": "10:30", "close": "21:30" }
+            ]
+          },
+          "rooms": ["IdeaHub"],
+          "photoPage": "https://alumni.umich.edu/michigan-alum/re-union/",
           "hoursStatus": "unconfirmed",
-          "hoursNote": "The Union page showed noon to 10pm for Friday only. Other days here follow the building.",
+          "hoursNote": "These are the hours its rooms can be booked. Nothing official gives separate hours for the open area.",
           "busy": "A bit noisy and full in the afternoon.",
           "tags": ["talk", "food"],
-          "ratings": { "seats": [3, "founder"], "quiet": [2, "founder"] },
-          "takes": [{ "by": "founder", "text": "A bit noisy and full in the afternoon, but you can usually find a spot." }],
-          "sources": [{ "label": "IdeaHub", "url": "https://uunions.umich.edu/service/ideahub/" }]
+          "ratings": {},
+          "takes": [],
+          "sources": [
+            { "label": "IdeaHub", "url": "https://uunions.umich.edu/service/ideahub/" },
+            { "label": "IdeaHub rooms", "url": "https://campusinvolvement.umich.edu/ideahub/rooms" },
+            { "label": "IdeaHub rules", "url": "https://campusinvolvement.umich.edu/ideahub/rooms/policies" }
+          ]
         },
         {
           "id": "union-ward",
           "name": "Willis Ward Lounge",
           "where": "In the Union, through the east doorway.",
           "about": "Soft seating around a fireplace. Cozy and social, so bring headphones.",
+          "setup": "Soft seating around a fireplace.",
+          "rooms": ["Willis Ward", "Ward Lounge"],
+          "photoPage": "https://alumni.umich.edu/michigan-alum/re-union/",
           "tags": ["talk", "food"],
-          "ratings": { "seats": [4, "hcguide"] },
+          "ratings": { "hcguide": { "seats": 4 } },
           "takes": [
             { "by": "hcguide", "text": "The Union has plenty of couches and tables across its floors. 9 out of 10 for finding a seat." }
           ]
@@ -308,6 +488,7 @@
       "aka": "SPH",
       "area": "hill",
       "address": "1415 Washington Heights",
+      "calendar": ["1000204"],
       "pin": [42.28082, -83.73042],
       "doors": {
         "regular": [
@@ -326,17 +507,20 @@
           "name": "SPH1 tower lounges",
           "where": "SPH1 tower, north end of floors 3 to 7. There’s also open seating near room 2610.",
           "about": "Lounges with kitchenettes on five floors in a row, so if one is full you can try the next level up.",
+          "setup": "Open seating, with a kitchenette on each floor.",
           "tags": ["quiet"],
-          "ratings": { "overall": [5, "founder"] },
-          "takes": [{ "by": "founder", "text": "An excellent study building. It says it closes at 6pm, but you can stay as long as you want if you don’t leave and lock yourself out." }]
+          "ratings": {},
+          "takes": []
         },
         {
           "id": "sph-lounge",
           "name": "SPH1 student lounge",
           "where": "SPH1, first floor, room 1627.",
-          "about": "The school’s main student lounge. It’s meant for Public Health students first, so be a good guest.",
+          "about": "The school’s main student lounge.",
+          "limits": ["It’s meant for Public Health students first."],
+          "rooms": ["1627"],
           "tags": ["talk"],
-          "ratings": { "overall": [5, "founder"] },
+          "ratings": {},
           "takes": []
         }
       ]
@@ -348,6 +532,8 @@
       "aka": "SAB",
       "area": "central",
       "address": "515 E Jefferson St",
+      "calendar": ["1000215"],
+      "elevators": "From the Maynard Street entrance, it’s down the hallway to the left, just before the stairs.",
       "pin": [42.27654, -83.74247],
       "doors": { "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "17:00" }] },
       "doorNote": "These are the posted office hours. No official door schedule turned up.",
@@ -361,10 +547,18 @@
           "id": "sab-balcony",
           "name": "Second-floor balcony",
           "where": "Second floor, out on the balcony.",
+          "inside": {
+            "ways": [
+              { "door": "Maynard Street entrance", "steps": ["Go down the hallway to the left. The elevator is just before the stairs.", "Go up to floor 2 and out to the balcony."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
           "about": "A smaller, easy-to-miss spot near the Union. If it’s taken, the Union is the backup.",
           "tags": [],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "Usually stays open a couple of hours past 5." }]
+          "takes": []
         }
       ]
     },
@@ -374,6 +568,8 @@
       "name": "Angell, Mason and Haven Halls",
       "area": "central",
       "address": "435 S State St",
+      "calendar": ["1", "1000197", "1000175"],
+      "elevators": "From Haven Hall’s Diag side, go diagonally to the left.",
       "pin": [42.27681, -83.73991],
       "doorNote": "At night and on weekends, use the Haven Hall door on the Diag with your MCard.",
       "doors": {
@@ -390,6 +586,9 @@
           "name": "The Fishbowl",
           "where": "Angell Hall courtyard, between Angell, Mason and Haven. It’s the glass-walled computer lab.",
           "about": "Rows of Macs and PCs plus color printers. Good when you need a big screen or a late night near the Diag.",
+          "setup": "Rows of Macs and PCs, plus color printers.",
+          "rooms": ["Fishbowl"],
+          "photoPage": "https://tour.umich.edu/text-based/locations/angell-hall",
           "hours": {
             "regular": [
               { "days": "Sun", "open": "10:00", "close": "23:30", "closeDaysLater": 5 },
@@ -399,7 +598,7 @@
           "hoursNote": "Weekend opening is from a 2024 student guide. The rest matches the building’s door hours.",
           "busy": "Popular and noisy during the day.",
           "tags": ["talk"],
-          "ratings": { "seats": [3, "themich24"], "quiet": [2, "themich24"], "outlets": [4, "themich24"] },
+          "ratings": { "themich24": { "seats": 3, "quiet": 2, "outlets": 4 } },
           "takes": [
             { "by": "themich24", "text": "Loud and sometimes busy, with partitioned desks, tables and couches." }
           ]
@@ -413,6 +612,7 @@
       "aka": "CCCB",
       "area": "central",
       "address": "1225 Geddes Ave",
+      "calendar": ["1005451"],
       "pin": [42.27801, -83.73396],
       "doors": {
         "regular": [
@@ -429,9 +629,10 @@
           "name": "Third floor and up",
           "where": "Seating is on every floor. The third floor looks out over the east side of campus.",
           "about": "New building with big windows, booths, tables and single desk-chairs. Best in the evening or between class changes.",
+          "setup": "Booths, tables and single desk-chairs.",
           "busy": "Noisy when lectures let out.",
           "tags": ["talk"],
-          "ratings": { "vibe": [4, "mrads25"], "light": [4, "gems26"], "quiet": [3, "mrads25"] },
+          "ratings": { "mrads25": { "vibe": 4, "quiet": 3 }, "gems26": { "light": 4 } },
           "takes": [
             { "by": "gems26", "text": "Study seating with windows on every floor. Good in the evening and between lectures." },
             { "by": "mrads25", "text": "The third floor is the favorite. Noise depends on the floor." }
@@ -445,7 +646,11 @@
       "name": "Palmer Commons",
       "area": "central",
       "address": "100 Washtenaw Ave",
+      "calendar": ["1005047"],
+      "elevators": "From the South entrance, turn left through the door. It’s on the right.",
+      "limits": ["The third-floor Windows Lounge is closed for renovation until May 2027."],
       "pin": [42.28081, -83.73388],
+      "doorNote": "The Welcome Desk is on the third floor, and its staff can point you to open seating.",
       "doors": {
         "regular": [
           { "days": "Mon-Fri", "open": "07:00", "close": "22:00" },
@@ -454,20 +659,73 @@
       },
       "sources": [
         { "label": "Palmer Commons hours", "url": "https://palmercommons.umich.edu/" },
-        { "label": "Places to study", "url": "https://palmercommons.umich.edu/article/places-study" }
+        { "label": "Places to study", "url": "https://palmercommons.umich.edu/article/places-study" },
+        { "label": "Windows Lounge renovation", "url": "https://palmercommons.umich.edu/article/attention-windows-lounge-renovation" }
       ],
       "spots": [
         {
           "id": "palmer-nooks",
-          "name": "Third floor and upper nooks",
-          "where": "The big open study area is on the third floor, with smaller nooks on 4, 5 and 6. The 6th-floor boardrooms are first come, first served when there’s no event. Ask at the third-floor Welcome Desk.",
-          "about": "A conference center that stays calm between events. Lots of daylight, booths and tables, right by the Museum of Natural History.",
+          "name": "Upper-floor nooks",
+          "where": "Small study nooks on floors 4, 5 and 6.",
+          "inside": {
+            "ways": [
+              { "door": "South entrance", "steps": ["Turn left through the door. The elevator is on your right.", "Take it to floor 4, 5 or 6 for the nooks.", "Stuck? The Welcome Desk on floor 3 can point you to open seats."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" },
+              { "label": "Palmer Commons", "url": "https://palmercommons.umich.edu/article/places-study" }
+            ]
+          },
+          "about": "A conference center that stays calm between events, with lots of windows. Right by the Museum of Natural History.",
+          "setup": "Small nooks rather than big tables.",
+          "limits": ["It’s a conference center, so events share the building."],
+          "photoPage": "https://palmercommons.umich.edu/article/places-study",
           "tags": ["quiet", "talk"],
-          "ratings": { "seats": [4, "hcunder"], "vibe": [4, "hcunder"], "light": [5, "hcunder"], "quiet": [3, "gems26"] },
+          "ratings": { "hcunder": { "light": 5 }, "gems26": { "quiet": 3 } },
           "takes": [
-            { "by": "hcunder", "text": "Lots of daylight, with booths and high-tops that are rarely busy." },
+            { "by": "hcunder", "text": "Plenty of daylight, and tables that are rarely busy. Written before the third-floor lounge closed." },
             { "by": "gems26", "text": "Works for talking, quiet study or meeting a group." }
           ]
+        },
+        {
+          "id": "palmer-first",
+          "name": "First-floor study lounge",
+          "where": "First floor, two levels below the Welcome Desk.",
+          "inside": {
+            "ways": [
+              { "door": "South entrance", "steps": ["Turn left through the door. The elevator is on your right.", "Take it to floor 1, two levels below the Welcome Desk."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" },
+              { "label": "Palmer Commons", "url": "https://palmercommons.umich.edu/article/places-study" }
+            ]
+          },
+          "about": "A large lounge for studying alone or with a group.",
+          "tags": ["quiet", "talk"],
+          "ratings": { "gems26": { "quiet": 3 } },
+          "takes": [
+            { "by": "gems26", "text": "Lists the first floor as one of the places to study here." }
+          ]
+        },
+        {
+          "id": "palmer-boardrooms",
+          "name": "Boardrooms 1 to 4",
+          "where": "Sixth floor.",
+          "inside": {
+            "ways": [
+              { "door": "South entrance", "steps": ["Turn left through the door. The elevator is on your right.", "Take it to floor 6 for Boardrooms 1 to 4."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "Real meeting rooms you can use for free when nothing’s on.",
+          "setup": "Meeting rooms. Rooms 1 to 3 seat 14 to 16.",
+          "limits": ["You can’t use a room that has an event in it. Ask at the third-floor Welcome Desk first.", "First come, first served, so you can’t hold one."],
+          "rooms": ["Boardroom"],
+          "tags": ["talk"],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -477,6 +735,8 @@
       "name": "Ross School of Business",
       "area": "central",
       "address": "701 Tappan Ave",
+      "calendar": ["1005188"],
+      "elevators": "From the Tappan Avenue entrance, follow the hall straight, then right. From the East entrance, it’s an immediate left.",
       "pin": [42.27257, -83.73765],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "07:00", "close": "22:00", "entry": "mcard" }] },
       "sources": [{ "label": "Ross building hours", "url": "https://michiganross.umich.edu/about/building-hours" }],
@@ -488,10 +748,11 @@
           "about": "Bright, busy and energetic. Good people-watching, less good for silence. Same hours every day, weekends included.",
           "busy": "Packed at peak class times.",
           "tags": ["talk", "food"],
-          "ratings": { "seats": [2, "hcguide+themich24"], "vibe": [4, "hcguide"], "light": [4, "themich24"], "quiet": [2, "hcguide"], "outlets": [4, "themich24"] },
+          "ratings": { "hcguide": { "seats": 2, "vibe": 4, "quiet": 2 }, "themich24": { "seats": 2, "outlets": 4, "light": 4 } },
           "takes": [
             { "by": "hcguide", "text": "Energetic, and very busy at peak class hours. 5 out of 10 for finding a seat." },
-            { "by": "themich24", "text": "Modern and sunny, but seats are hard to come by." }
+            { "by": "themich24", "text": "Modern and sunny, but seats are hard to come by." },
+            { "by": "iss25", "text": "Ross as a whole has clean, modern spaces and lots of seats with outlets, plus a Starbucks on the first floor." }
           ]
         }
       ]
@@ -502,8 +763,8 @@
       "name": "Trotter Multicultural Center",
       "area": "central",
       "address": "428 S State St",
-      "pin": [42.2771, -83.74109],
-      "routeByAddress": true,
+      "calendar": ["1005413"],
+      "pin": [42.27707, -83.74109],
       "doors": {
         "regular": [
           { "days": "Mon-Fri", "open": "08:00", "close": "24:00" },
@@ -516,7 +777,9 @@
           "id": "trotter-lounges",
           "name": "Lounge areas",
           "where": "Off State Street, across from Angell Hall.",
-          "about": "Community lounges for studying, meeting and eating, open to midnight all week. Events can take over the space.",
+          "about": "Community lounges for studying, meeting and eating, open to midnight all week.",
+          "limits": ["Events can take over the lounges."],
+          "rooms": ["Sankofa", "Lounge"],
           "tags": ["talk"],
           "ratings": {},
           "takes": []
@@ -530,6 +793,7 @@
       "aka": "BSB",
       "area": "central",
       "address": "1105 N University Ave",
+      "calendar": ["1005169"],
       "pin": [42.27892, -83.7345],
       "doors": {
         "regular": [
@@ -545,9 +809,12 @@
           "id": "bsb-atrium",
           "name": "Atrium tables by Darwin’s",
           "where": "Ground-floor atrium, next to Darwin’s café.",
-          "about": "Study next to dinosaur bones. Darwin’s serves weekdays 8am to 3:30pm. Expect museum visitors on weekends.",
+          "about": "Study next to dinosaur bones. Darwin’s serves weekdays 8am to 3:30pm.",
+          "setup": "Café and atrium tables.",
+          "limits": ["Expect museum visitors on weekends."],
+          "rooms": ["Atrium", "Darwin’s", "Darwin's"],
           "tags": ["talk", "food"],
-          "ratings": { "vibe": [4, "mrads25"] },
+          "ratings": { "mrads25": { "vibe": 4 } },
           "takes": [{ "by": "mrads25", "text": "Tables look out at the dinosaur bones, with snacks right there." }]
         }
       ]
@@ -557,9 +824,12 @@
       "reddit": "Kines OR Kinesiology",
       "name": "School of Kinesiology",
       "area": "central",
+      "plan": "https://www.kines.umich.edu/sites/default/files/2026-04/Kinesiology%20Building%20Interior%20Floor%20Maps_Revised.pdf",
       "address": "830 N University Ave",
+      "calendar": ["1000211"],
+      "elevators": "From the Main entrance, it’s down the second hallway on the left.",
       "pin": [42.27793, -83.73901],
-      "doorNote": "Entrances are on the west side by the small lot and the south side by the Diag.",
+      "doorNote": "The west entrance is for research participants, so use the main one by the Diag.",
       "doors": {
         "regular": [
           { "days": "Mon-Fri", "open": "07:30", "close": "17:00" },
@@ -574,10 +844,22 @@
           "id": "kines-second",
           "name": "Second floor",
           "where": "Second floor, up from the main atrium.",
+          "inside": {
+            "ways": [
+              { "door": "Main entrance", "steps": ["The elevators are down the second hallway on the left.", "Go up to floor 2, which looks out over the main atrium."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" },
+              { "label": "Kinesiology’s floor maps", "url": "https://www.kines.umich.edu/sites/default/files/2026-04/Kinesiology%20Building%20Interior%20Floor%20Maps_Revised.pdf" }
+            ]
+          },
           "about": "Renovated in 2021, with booths, shared tables and a lot of natural light. The main atrium is the loud part.",
+          "setup": "Booths and shared tables.",
+          "rooms": ["2nd floor", "Second floor"],
+          "photoPage": "https://tour.umich.edu/text-based/locations/school-of-kinesiology",
           "busy": "The atrium gets loud, and tables there are hard to get.",
           "tags": ["talk"],
-          "ratings": { "seats": [2, "current25+themich24"], "vibe": [4, "current25"], "light": [4, "current25+themich24"], "quiet": [2, "current25+themich24"], "outlets": [4, "themich24"] },
+          "ratings": { "current25": { "seats": 2, "vibe": 4, "quiet": 2, "light": 4 }, "themich24": { "seats": 2, "quiet": 2, "outlets": 4, "light": 4 } },
           "takes": [
             { "by": "current25", "text": "Mostly natural light. The atrium can be noisy and hard to get a table in." },
             { "by": "themich24", "text": "Always busy and loud, with seats that look out over the atrium." }
@@ -591,6 +873,8 @@
       "name": "Weiser Hall",
       "area": "central",
       "address": "500 Church St",
+      "calendar": ["1000165"],
+      "elevators": "From the North entrance, turn left at the end of the hallway, then left again.",
       "pin": [42.27646, -83.73508],
       "doors": {
         "regular": [
@@ -604,10 +888,21 @@
           "id": "weiser-upper",
           "name": "Common areas above floor 2",
           "where": "Take the elevator up. Anywhere above the second floor.",
+          "inside": {
+            "ways": [
+              { "door": "North entrance", "steps": ["Turn left at the end of the hallway, then left again for the elevator.", "Take it to floor 3 or higher. The common areas are on every floor above 2."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
           "about": "Open common areas stacked up a tower on the east edge of the Diag. Keep going up until you find a free one.",
+          "setup": "Open common areas on several floors.",
+          "limits": ["Talks and events often use the 10th floor."],
+          "photoPage": "https://tour.umich.edu/text-based/locations/weiser-hall",
           "tags": [],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "Anywhere above the 2nd floor." }]
+          "takes": []
         }
       ]
     },
@@ -617,6 +912,8 @@
       "name": "East Hall",
       "area": "central",
       "address": "530 Church St",
+      "calendar": ["1000166"],
+      "elevators": "It’s right by the doors at the Northeast entrance.",
       "pin": [42.27571, -83.73531],
       "doors": {
         "regular": [
@@ -631,7 +928,16 @@
           "id": "east-hall-fourth",
           "name": "Fourth-floor common area",
           "where": "Fourth floor common area.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is right by the doors.", "Take it to floor 4 for the common area."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
           "about": "One of the few Central buildings open at 7am on weekends, so it’s a strong early Saturday option.",
+          "limits": ["Seminars often meet in rooms 4088 and 4096 on this floor."],
           "tags": [],
           "ratings": {},
           "takes": []
@@ -644,6 +950,7 @@
       "name": "Thayer Building",
       "area": "central",
       "address": "202 S Thayer St",
+      "calendar": ["1005179"],
       "pin": [42.28009, -83.74005],
       "doors": {
         "regular": [
@@ -658,9 +965,10 @@
           "name": "Third-floor tables",
           "where": "Third floor, in the open area.",
           "about": "Open-area tables just down the street from North Quad. A quick weekday stop, not a late-night one.",
+          "setup": "Open-area tables.",
           "tags": [],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "Tables in the 3rd-floor open area." }]
+          "takes": []
         }
       ]
     },
@@ -670,6 +978,9 @@
       "name": "Marsal School of Education",
       "area": "central",
       "address": "610 E University Ave",
+      "calendar": ["1000221"],
+      "elevators": "It’s on your left inside the Northeast entrance.",
+      "plan": "https://marsal.umich.edu/rooms-floor-plans",
       "pin": [42.27397, -83.7364],
       "doors": {
         "regular": [
@@ -679,18 +990,119 @@
       },
       "perks": ["There may be a free soda machine."],
       "sources": [
-        { "label": "Marsal building hours", "url": "https://marsal.umich.edu/faq/frequently-asked-questions/general-questions/what-are-building-hours-marsal-family-school" },
-        { "label": "Floor plans", "url": "https://marsal.umich.edu/rooms-floor-plans" }
+        { "label": "Marsal building hours", "url": "https://marsal.umich.edu/faq/frequently-asked-questions/general-questions/what-are-building-hours-marsal-family-school" }
       ],
       "spots": [
         {
           "id": "marsal-second",
           "name": "Second-floor lounge",
-          "where": "Second floor, where the hallways meet. There’s another student lounge on the first floor, room 1330.",
-          "about": "A large study lounge. You need an MCard to get in, even during the day.",
+          "where": "Second floor, where the hallways meet.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is on your left once you’re inside.", "Take it to floor 2. The lounge is where the hallways meet."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "A large study lounge where the hallways cross.",
+          "setup": "A large lounge, plus a free soda machine.",
+          "limits": ["You need an MCard to get in, even during the day."],
           "tags": [],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "Large study lounge at the intersection of the halls, plus a free soda machine." }]
+          "takes": []
+        },
+        {
+          "id": "marsal-brandon",
+          "name": "Brandon Center",
+          "where": "Second floor, room 2007.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is on your left once you’re inside.", "Take it to floor 2 and look for room 2007, the Brandon Center."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "Part café, part living room, all built for studying. Open seating is first come, first served.",
+          "setup": "Café tables for 2, a counter for 6, booths for 6, a living-room setup for 7, four computers and a scanner. Power nearly everywhere.",
+          "limits": ["A planned event can close the open seating.", "The private rooms are for Marsal people."],
+          "rooms": ["2007", "Brandon"],
+          "photoPage": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2007-brandon-center",
+          "hours": {
+            "regular": [
+              { "days": "Mon-Thu", "open": "08:00", "close": "21:00" },
+              { "days": "Fri", "open": "08:00", "close": "17:00" }
+            ]
+          },
+          "tags": ["talk"],
+          "ratings": { "iss25": { "vibe": 5 }, "official": { "outlets": 4 } },
+          "takes": [
+            { "by": "iss25", "text": "A hidden gem: computers, big monitors, comfy furniture and tech help. You can borrow a laptop charger, and there’s a soda machine and a microwave." }
+          ],
+          "sources": [{ "label": "Brandon Center", "url": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2007-brandon-center" }]
+        },
+        {
+          "id": "marsal-lounge",
+          "name": "Student Lounge",
+          "where": "First floor. The school’s floor plan has it as room 1330.",
+          "about": "It used to be a library, and it still has the old limestone fireplace.",
+          "setup": "Four square tables, two booths and a sofa, plus a soda machine.",
+          "rooms": ["1330"],
+          "photoPage": "https://marsal.umich.edu/visit",
+          "hoursStatus": "unconfirmed",
+          "tags": [],
+          "ratings": { "mich24week": { "seats": 5 } },
+          "takes": [
+            { "by": "mich24week", "text": "Rarely busy, so there’s always a seat. Directly across from East Quad." }
+          ]
+        },
+        {
+          "id": "marsal-prechter",
+          "name": "Prechter Lab",
+          "where": "Second floor, room 2202.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is on your left once you’re inside.", "Take it to floor 2 and look for room 2202."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "A former library with big windows and a high ceiling.",
+          "setup": "A lounge and study room with big displays for events.",
+          "limits": ["The school describes it as being for its own community, so others shouldn’t count on it.", "It’s also used for classes and events."],
+          "rooms": ["2202", "Prechter"],
+          "photoPage": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2202-prechter-lab",
+          "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "education" }] },
+          "hoursStatus": "unconfirmed",
+          "tags": [],
+          "ratings": {},
+          "takes": [],
+          "sources": [{ "label": "Prechter Lab", "url": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2202-prechter-lab" }]
+        },
+        {
+          "id": "marsal-labs",
+          "name": "Computer labs",
+          "where": "Second floor, rooms 2232 and 2302.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is on your left once you’re inside.", "Take it to floor 2. The labs are rooms 2232 and 2302."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "Any Ann Arbor student can use them when no class has the room.",
+          "setup": "Room 2232 has 18 Macs. Room 2302 has 24 PCs.",
+          "limits": ["Classes can reserve these rooms, so have a backup."],
+          "rooms": ["2232", "2302"],
+          "photoPage": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2232-mac-computer-lab",
+          "hoursStatus": "unconfirmed",
+          "tags": [],
+          "ratings": {},
+          "takes": [],
+          "sources": [{ "label": "Campus computing", "url": "https://its.umich.edu/computing/computers-software/campus-computing-sites/software-access" }]
         }
       ]
     },
@@ -701,6 +1113,8 @@
       "aka": "UMMA",
       "area": "central",
       "address": "525 S State St",
+      "calendar": ["1000151"],
+      "elevators": "From the West entrance, go straight past the stairs and turn right.",
       "pin": [42.2755, -83.73974],
       "doors": {
         "regular": [
@@ -719,7 +1133,16 @@
           "id": "umma-second",
           "name": "Second-floor seating",
           "where": "Second floor, in and around the galleries.",
-          "about": "A change of scenery for reading or lighter work. It’s a museum first, so don’t expect desks.",
+          "inside": {
+            "ways": [
+              { "door": "West entrance", "steps": ["Go straight past the stairs and turn right for the elevator.", "Take it to floor 2. The seats are in and around the galleries."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "A change of scenery for reading or lighter work.",
+          "limits": ["It’s a museum first, so don’t expect desks.", "Snacks and drinks are only allowed on the first floor."],
           "tags": ["quiet"],
           "ratings": {},
           "takes": []
@@ -728,7 +1151,10 @@
           "id": "umma-cafe",
           "name": "UMMA Café",
           "where": "First floor.",
-          "about": "The museum itself lists the café as a study spot. It’s open Mondays, when the galleries aren’t.",
+          "about": "Lively but soft-spoken, and the museum itself calls it a good place to study. It’s open Mondays, when the galleries aren’t.",
+          "setup": "Café tables. You can take food and drinks through most of the first floor.",
+          "limits": [],
+          "rooms": ["Café", "Cafe"],
           "doors": {
             "regular": [
               { "days": "Mon-Fri", "open": "08:00", "close": "17:00" },
@@ -747,6 +1173,8 @@
       "name": "North Quad",
       "area": "central",
       "address": "105 S State St",
+      "calendar": ["1005177"],
+      "elevators": "For the academic tower, enter from the courtyard just west of the dining hall. It’s on the left in the lobby.",
       "pin": [42.28055, -83.74019],
       "doorNote": "Academic side only. On weekends, use the Washington Street entrance.",
       "doors": {
@@ -766,8 +1194,10 @@
           "name": "Academic side and Language Center",
           "where": "Main floor and basement of the academic tower.",
           "about": "Couches and armchairs, plus some four-person tables. The basement Language Center swings from lively to silent.",
+          "setup": "Couches, armchairs and some four-person tables.",
+          "rooms": ["Language"],
           "tags": ["quiet"],
-          "ratings": { "vibe": [4, "current25"], "quiet": [4, "current25"] },
+          "ratings": { "current25": { "vibe": 4, "quiet": 4 } },
           "takes": [{ "by": "current25", "text": "Very quiet, with comfortable couches and armchairs on the main and basement floors." }]
         },
         {
@@ -775,11 +1205,14 @@
           "name": "First-floor study rooms",
           "where": "First floor, next to the Edward Said Lounge. The lounge has its own State Street entrance.",
           "about": "Small study rooms with a lounge next door as the fallback. For North Quad residents.",
+          "setup": "Small study rooms, with a lounge next door.",
+          "limits": ["Classes, workshops and events use the lounge too.", "The lounge closes during U-M breaks."],
+          "rooms": ["Said"],
           "doors": { "regular": [{ "days": "Sun-Sat", "open": "10:00", "close": "24:00", "entry": "north-quad" }] },
           "hoursNote": "These are the lounge’s posted hours. The study rooms may differ.",
           "tags": ["quiet"],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "Study rooms next to the lounge." }]
+          "takes": []
         }
       ]
     },
@@ -789,6 +1222,8 @@
       "name": "Taubman Health Sciences Library",
       "area": "hill",
       "address": "1135 Catherine St",
+      "calendar": ["1000209"],
+      "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/taubman-health-sciences-library-layout",
       "pin": [42.2836, -83.73449],
       "doorNote": "Use the Catherine Street entrance. Extended hours are for health sciences students.",
       "doors": { "regular": [{ "days": "Mon-Fri", "open": "09:00", "close": "17:00" }] },
@@ -796,12 +1231,16 @@
       "spots": [
         {
           "id": "taubman-fourth",
+          "photoPage": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/taubman-health-sciences-library-study-space/",
           "name": "Fourth floor",
           "where": "Floor 4, which is street level from Catherine Street.",
-          "about": "The public floor of the medical campus library. A weekday daytime pick if you’re already near the hospital or the Hill.",
+          "about": "The public floor of the medical campus library, with floor-to-ceiling south windows. A weekday daytime pick if you’re already near the hospital or the Hill.",
+          "setup": "Pod chairs, adjustable desks, booths, counter seats and tables, with monitors to plug into. Couches by the entrance.",
+          "limits": ["Only medical students and some health sciences grad students get the extended hours."],
           "tags": ["quiet"],
-          "ratings": {},
-          "takes": []
+          "ratings": { "official": { "quiet": 4, "light": 5 } },
+          "takes": [],
+          "sources": [{ "label": "Taubman study space", "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/taubman-health-sciences-library-study-space/" }]
         }
       ]
     },
@@ -811,6 +1250,7 @@
       "name": "East Quad",
       "area": "central",
       "address": "701 E University Ave",
+      "calendar": ["1000054"],
       "pin": [42.27274, -83.73519],
       "doors": {
         "regular": [
@@ -829,6 +1269,9 @@
           "name": "Blue Café seating",
           "where": "Main floor, right as you walk in.",
           "about": "Easy tables by the entrance with coffee next to them. Weekdays are the safe bet if you don’t live here.",
+          "setup": "Easy tables by the entrance.",
+          "rooms": ["Blue Café", "Blue Cafe"],
+          "photoPage": "https://tour.umich.edu/text-based/locations/east-quad",
           "hours": {
             "regular": [
               { "days": "Mon-Fri", "open": "10:00", "close": "22:00" },
@@ -845,10 +1288,12 @@
           "name": "Basement lounges",
           "where": "Basement level. Some rooms are on the academic side and some are residents only.",
           "about": "Lots of lounges, study rooms and tables in one building, so there’s usually another room to try.",
+          "setup": "Lounges, study rooms and tables.",
+          "limits": ["Some rooms are for residents only, and the Residential College books others."],
           "hoursStatus": "unconfirmed",
           "tags": ["quiet", "talk"],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "Many lounges, study rooms and tables." }]
+          "takes": []
         }
       ]
     },
@@ -858,23 +1303,122 @@
       "name": "Law Library",
       "area": "central",
       "address": "801 Monroe St",
+      "calendar": ["1000184", "Law Library"],
+      "limits": ["On home football Saturdays, only law students can get in, all day."],
       "pin": [42.27378, -83.73926],
-      "doorNote": "Non-law access changes day to day. For December 11 to 19, only Friday the 18th (8am to 6pm) was open to everyone else.",
-      "sources": [{ "label": "Non-law calendar", "url": "https://reservations.law.umich.edu/hours" }],
+      "doorNote": "These are the hours for non-law students. Law students get longer ones. During finals only Friday the 18th is open to everyone, then December 21 to 23 from 8am to 6pm and the 24th until noon.",
+      "doors": {
+        "regular": [{ "days": "Sun-Sat", "open": "08:00", "close": "18:00" }],
+        "finals": [{ "days": "Fri", "open": "08:00", "close": "18:00" }]
+      },
+      "stay": {
+        "minutes": 120,
+        "note": "After 6pm, only law school MCards open the doors. On days with posted hours until 8pm, you can stay if you’re already inside."
+      },
+      "sources": [{ "label": "Law School hours", "url": "https://reservations.law.umich.edu/hours" }],
       "spots": [
         {
           "id": "law-reading-room",
           "name": "Reading Room",
-          "where": "The cathedral-looking hall in the Law Quad. Non-law students get about half of it.",
-          "about": "A gorgeous old reading room, and silent. Check the calendar first, because it closes to non-law students around exams.",
+          "where": "The cathedral-looking hall in the Law Quad.",
+          "about": "A gorgeous old reading room, and silent.",
+          "setup": "Long shared tables in one big hall.",
+          "limits": ["Non-law students only get about half the room.", "It closes to non-law students around exams, so check the calendar first."],
+          "rooms": ["Reading Room"],
           "busy": "Get there early. Seats go fast.",
+          "hours": {
+            "regular": [{ "days": "Sun-Sat", "open": "08:00", "close": "20:00" }],
+            "finals": [{ "days": "Fri", "open": "08:00", "close": "18:00" }]
+          },
           "tags": ["quiet"],
-          "ratings": { "seats": [3, "hcguide+mrads25+blog24"], "vibe": [5, "hcguide+blog24"], "quiet": [5, "hcguide+blog24"], "light": [4, "blog24"] },
+          "ratings": { "hcguide": { "seats": 3, "vibe": 5, "quiet": 5 }, "mrads25": { "seats": 3 }, "blog24": { "seats": 3, "vibe": 5, "quiet": 5, "light": 4 }, "daily26": { "seats": 2, "vibe": 5, "quiet": 5 } },
           "takes": [
             { "by": "hcguide", "text": "Maybe the most beautiful place on campus, and silent. 7 out of 10 for finding a seat." },
             { "by": "mrads25", "text": "Very popular and hard to find a seat. About half is open to non-law students." },
-            { "by": "blog24", "text": "Arrive early around exams." }
+            { "by": "blog24", "text": "Arrive early around exams." },
+            { "by": "daily26", "text": "Chandeliers, dark wood and soft lighting. Seats for non-law students are limited, so it’s worth coming early." }
           ]
+        },
+        {
+          "id": "law-underground",
+          "name": "Underground library",
+          "where": "Below ground in the Law Quad, over several levels. The librarian desk is on Sub-1.",
+          "about": "The modern half of the law library. It’s underground, but a huge slanted window lets daylight down through the floors.",
+          "limits": ["It closes to non-law students around exams, so check the calendar first."],
+          "hours": {
+            "regular": [{ "days": "Sun-Sat", "open": "08:00", "close": "20:00" }],
+            "finals": [{ "days": "Fri", "open": "08:00", "close": "18:00" }]
+          },
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ]
+    },
+    {
+      "id": "rackham",
+      "reddit": "Rackham",
+      "name": "Rackham Graduate Building",
+      "aka": "Rackham",
+      "area": "central",
+      "address": "915 E Washington St",
+      "calendar": ["1000172"],
+      "elevators": "They’re on both sides of the lobby.",
+      "pin": [42.28088, -83.73827],
+      "doorNote": "The front doors lock at 9pm. After that, Rackham students get in with an MCard. No weekend or finals hours are posted.",
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "08:00", "close": "21:00" },
+          { "days": "Mon-Fri", "open": "08:00", "close": "23:45", "entry": "rackham" }
+        ]
+      },
+      "sources": [{ "label": "Rackham study spaces", "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/" }],
+      "spots": [
+        {
+          "id": "rackham-reading",
+          "name": "Reading Room",
+          "where": "Center of the second floor.",
+          "inside": {
+            "ways": [
+              { "steps": ["There are elevators on both sides of the lobby. Take one, or the stairs, up to floor 2.", "The Reading Room is in the center of floor 2, overlooking Ingalls Mall."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" },
+              { "label": "Rackham", "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/" }
+            ]
+          },
+          "about": "A grand, silent room with lamps and tall windows looking out on Ingalls Mall.",
+          "setup": "Large tables with outlets underneath, and overstuffed armchairs.",
+          "limits": ["Current Rackham grad students only.", "No talking, calls, food or drinks. Water is fine."],
+          "rooms": ["Reading Room"],
+          "photoPage": "https://rackham.umich.edu/about/rackham-building/study-spaces/",
+          "doors": { "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "23:45", "entry": "rackham" }] },
+          "tags": ["quiet"],
+          "ratings": { "official": { "quiet": 5, "outlets": 4 } },
+          "takes": []
+        },
+        {
+          "id": "rackham-lounges",
+          "name": "East Lounge and West Study Hall",
+          "where": "Second floor, on either side of the Reading Room.",
+          "inside": {
+            "ways": [
+              { "steps": ["There are elevators on both sides of the lobby. Take one, or the stairs, up to floor 2.", "The East Lounge is on the east end, by the vending room. The West Study Hall is on the other side of the Reading Room."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" },
+              { "label": "Rackham", "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/" }
+            ]
+          },
+          "about": "Where Rackham grad students can talk. The East Lounge allows group work, calls and food. The West Study Hall is for quiet conversation and light snacks.",
+          "setup": "Comfortable furniture in both, plus two alcoves in the West Study Hall for up to 16 people each.",
+          "limits": ["Current Rackham grad students only.", "Groups of 4 or more can reserve the alcoves, so one may be taken."],
+          "rooms": ["East Lounge", "Study Hall"],
+          "photoPage": "https://rackham.umich.edu/about/rackham-building/study-spaces/",
+          "doors": { "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "23:45", "entry": "rackham" }] },
+          "tags": ["talk"],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -884,17 +1428,25 @@
       "name": "Alumni Center",
       "area": "central",
       "address": "200 Fletcher St",
+      "calendar": ["1000192"],
       "pin": [42.2801, -83.73764],
-      "doorNote": "No posted hours found yet.",
-      "sources": [],
+      "doorNote": "Closed for the holidays from December 21, 2026, through January 1, 2027.",
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "09:00", "close": "17:00" }
+        ]
+      },
+      "sources": [{ "label": "Alumni Center hours", "url": "https://alumni.umich.edu/about/alumni-center/" }],
       "spots": [
         {
           "id": "alumni-basement",
           "name": "Basement",
           "where": "Next to the League. Take the spiral staircase down.",
-          "about": "A few tables, a big couch and a kitchen. A decent backup when the League is full.",
+          "about": "A decent backup when the League is full.",
+          "setup": "A few tables, a big couch and a kitchen.",
+          "photoPage": "https://alumni.umich.edu/about/alumni-center/",
           "tags": ["food"],
-          "ratings": { "seats": [3, "gems26"] },
+          "ratings": { "gems26": { "seats": 3 } },
           "takes": [{ "by": "gems26", "text": "A few tables are usually free." }]
         }
       ]
@@ -905,20 +1457,99 @@
       "name": "School of Social Work",
       "area": "central",
       "address": "1080 S University Ave",
+      "calendar": ["1000219"],
+      "elevators": "It’s straight ahead from the Northeast entrance.",
+      "plan": "https://ssw.umich.edu/about/contact",
       "pin": [42.27456, -83.73649],
-      "doorNote": "No posted hours found yet.",
-      "sources": [],
+      "doorNote": "Hours can change around holidays.",
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "22:00" },
+          { "days": "Sat", "open": "08:00", "close": "17:00" },
+          { "days": "Sun", "open": "08:00", "close": "22:00" }
+        ]
+      },
+      "sources": [
+        { "label": "Social Work hours", "url": "https://ssw.umich.edu/about/contact" },
+        { "label": "Student spaces", "url": "https://ssw.umich.edu/student-life/student-resources/student-spaces" }
+      ],
       "spots": [
         {
           "id": "ssw-atrium",
-          "name": "Lower-level atrium",
+          "name": "Lower-level atrium and basement",
           "where": "One level down from the entrance, with more seating on the first floor.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is straight ahead.", "Take it one level down to the atrium."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" },
+              { "label": "Social Work", "url": "https://ssw.umich.edu/student-life/student-resources/student-spaces" }
+            ]
+          },
           "about": "Comfortable chairs and tables in a low-traffic building, steps from the Diag.",
+          "setup": "Comfortable chairs and tables.",
+          "rooms": ["Atrium"],
+          "hours": {
+            "regular": [
+              { "days": "Sun-Fri", "open": "08:00", "close": "22:00" },
+              { "days": "Sat", "open": "08:00", "close": "17:00" }
+            ]
+          },
           "tags": ["quiet"],
-          "ratings": { "seats": [4, "hcunder"], "vibe": [4, "hcunder"] },
+          "ratings": { "hcunder": { "seats": 4, "vibe": 4 } },
           "takes": [
-            { "by": "hcunder", "text": "Usually not too busy, with plenty of tables and comfy chairs." }
+            { "by": "hcunder", "text": "Usually not too busy, with plenty of tables and comfy chairs." },
+            { "by": "gems26", "text": "The basement is on their short list of other hidden gems." }
           ]
+        },
+        {
+          "id": "ssw-lounge",
+          "name": "MSW Student Lounge",
+          "where": "First floor, room 1644.",
+          "about": "The break room for MSW students.",
+          "setup": "Shared seating, microwaves and a fridge.",
+          "limits": ["Only enrolled MSW students’ MCards open it."],
+          "rooms": ["1644"],
+          "photoPage": "https://ssw.umich.edu/student-life/student-resources/student-spaces",
+          "doors": {
+            "regular": [
+              { "days": "Mon-Fri", "open": "07:00", "close": "22:00", "entry": "social-work" },
+              { "days": "Sat", "open": "08:00", "close": "17:00", "entry": "social-work" },
+              { "days": "Sun", "open": "08:00", "close": "22:00", "entry": "social-work" }
+            ]
+          },
+          "hoursStatus": "unconfirmed",
+          "tags": ["food"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "ssw-study-rooms",
+          "name": "Class study rooms",
+          "where": "Lower level, rooms B742, B710 and B696.",
+          "inside": {
+            "ways": [
+              { "door": "Northeast entrance", "steps": ["The elevator is straight ahead.", "Take it one level down. The rooms are B742, B710 and B696."] }
+            ],
+            "sources": [
+              { "label": "MGuide", "url": "https://mguide.app/about/" }
+            ]
+          },
+          "about": "Book at least a week ahead, or ask the atrium-level desk for a free one, up to 3 hours.",
+          "setup": "Three group rooms.",
+          "limits": ["Only for MSW and CASC minor students doing class work.", "Bookings win. Without one, ask the atrium-level desk, and expect to leave if someone has it reserved."],
+          "rooms": ["B742", "B710", "B696"],
+          "photoPage": "https://ssw.umich.edu/student-life/student-resources/student-spaces",
+          "doors": {
+            "regular": [
+              { "days": "Sun-Fri", "open": "08:00", "close": "22:00", "entry": "social-work" },
+              { "days": "Sat", "open": "08:00", "close": "17:00", "entry": "social-work" }
+            ]
+          },
+          "tags": ["talk"],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -928,6 +1559,7 @@
       "name": "South Quad",
       "area": "central",
       "address": "600 E Madison St",
+      "calendar": ["1000063"],
       "pin": [42.27372, -83.74203],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "south-quad" }] },
       "sources": [{ "label": "South Quad", "url": "https://housing.umich.edu/residence-hall/south-quadrangle/" }],
@@ -937,9 +1569,10 @@
           "name": "Lounge",
           "where": "Try the basement, under the dining hall.",
           "about": "Useful when you live here or you’re visiting someone who does.",
+          "limits": ["You need to live here or be someone’s guest."],
           "hoursStatus": "unconfirmed",
           "tags": ["talk"],
-          "ratings": { "seats": [4, "themich24"], "quiet": [4, "themich24"], "outlets": [4, "themich24"] },
+          "ratings": { "themich24": { "seats": 4, "quiet": 4, "outlets": 4 } },
           "takes": [
             { "by": "themich24", "text": "The basement under the dining hall is quiet and private, with outlets and plenty of seats." }
           ]
@@ -952,6 +1585,7 @@
       "name": "Alice Lloyd",
       "area": "hill",
       "address": "100 Observatory St",
+      "calendar": ["1000059"],
       "pin": [42.28127, -83.73158],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "alice-lloyd" }] },
       "sources": [{ "label": "Alice Lloyd", "url": "https://housing.umich.edu/residence-hall/alice-lloyd-hall/" }],
@@ -961,6 +1595,8 @@
           "name": "Study rooms",
           "where": "Ask your host which floor.",
           "about": "Student lounges and group rooms, for residents and their guests.",
+          "setup": "Student lounges and group rooms.",
+          "limits": ["You need to live here or be someone’s guest."],
           "hoursStatus": "unconfirmed",
           "tags": ["quiet"],
           "ratings": {},
@@ -974,6 +1610,7 @@
       "name": "Mary Markley",
       "area": "hill",
       "address": "1503 Washington Heights",
+      "calendar": ["1000060"],
       "pin": [42.28086, -83.72888],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "markley" }] },
       "sources": [{ "label": "Markley", "url": "https://housing.umich.edu/residence-hall/mary-markley-hall/" }],
@@ -982,7 +1619,8 @@
           "id": "markley-basement",
           "name": "Basement",
           "where": "Basement level.",
-          "about": "For residents, or when you’re already visiting.",
+          "about": "Handy when you’re already visiting.",
+          "limits": ["You need to live here or be someone’s guest."],
           "hoursStatus": "unconfirmed",
           "tags": [],
           "ratings": {},
@@ -996,6 +1634,7 @@
       "name": "Munger Graduate Residences",
       "area": "central",
       "address": "540 Thompson St",
+      "calendar": ["1005369"],
       "pin": [42.27457, -83.74375],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "munger" }] },
       "sources": [{ "label": "Munger", "url": "https://housing.umich.edu/residence-hall/munger/" }],
@@ -1004,7 +1643,10 @@
           "id": "munger-rooftop",
           "name": "Rooftop",
           "where": "Top of the building, by the running track.",
-          "about": "A warm-weather option for residents and guests. Skip it in winter.",
+          "about": "A warm-weather option by the running track.",
+          "limits": ["You need to live here or be someone’s guest.", "It’s outdoors, so skip it in winter."],
+          "rooms": ["Rooftop"],
+          "photoPage": "https://tour.umich.edu/text-based/locations/munger-graduate-residences",
           "hoursStatus": "unconfirmed",
           "outdoors": true,
           "tags": [],
@@ -1020,6 +1662,8 @@
       "aka": "The Dude",
       "area": "north",
       "address": "2281 Bonisteel Blvd",
+      "calendar": ["1000396"],
+      "elevators": "They’re in the center of the building, by the café.",
       "pin": [42.29111, -83.71589],
       "doorNote": "Outside doors need an MCard from 8pm to 8am. Closed for winter break from 5pm on December 24 to 8am on January 4.",
       "doors": {
@@ -1039,8 +1683,19 @@
           "id": "dude-solo",
           "name": "Solo study rooms",
           "where": "Second floor, rooms 2340 to 2388. Book under North Campus, Duderstadt Center, Interview Rooms.",
+          "inside": {
+            "ways": [
+              { "steps": ["The library starts on the ground floor (floor 1), near Mujo Café.", "Take the elevator by the café to floor 2.", "The solo rooms are rooms 2340 to 2388."] }
+            ],
+            "sources": [
+              { "label": "the Dude’s library", "url": "https://lib.umich.edu/locations-and-hours/art-architecture-and-engineering-library/navigating-library" }
+            ]
+          },
           "about": "Twelve small rooms with a door that closes. Book up to 3 days ahead, 4 hours a day at most.",
-          "hoursNote": "Closed for cleaning on weekdays from 4:30 to 7am. Job interviews can bump bookings.",
+          "setup": "A table, movable chairs and a wall whiteboard in each, for one or two people.",
+          "limits": ["Engineering uses these rooms for job interviews, which can bump your booking."],
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/art-architecture-and-engineering-library-floors/floor-2",
+          "hoursNote": "Closed for cleaning on weekdays from 4:30 to 7am.",
           "hours": {
             "regular": [
               { "days": "Mon-Fri", "open": "00:00", "close": "04:30" },
@@ -1050,19 +1705,34 @@
           },
           "bookable": true,
           "tags": ["quiet", "food"],
-          "ratings": { "quiet": [5, "official"] },
-          "takes": []
+          "ratings": { "hcnorth24": { "seats": 4 }, "official": { "quiet": 5 } },
+          "takes": [
+            { "by": "hcnorth24", "text": "Booking a private study room is pretty easy." }
+          ]
         },
         {
           "id": "dude-open",
+          "photoPage": "https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/art-architecture-and-engineering-library-floor-3/",
           "name": "Open floors",
-          "where": "Third floor for the most seats, basement for the most quiet. The café is on the second floor.",
+          "where": "Third floor for the most seats, basement for the most quiet. Mujo Café is on the ground floor.",
+          "inside": {
+            "ways": [
+              { "steps": ["The library starts on the ground floor (floor 1), near Mujo Café.", "The elevator by the café doesn’t go to floor 3. Use the elevators on the library’s east or west side.", "Floor 3 has the most seats, and the basement is the quietest."] }
+            ],
+            "sources": [
+              { "label": "the Dude’s library", "url": "https://lib.umich.edu/locations-and-hours/art-architecture-and-engineering-library/navigating-library" }
+            ]
+          },
           "about": "Open around the clock during term, with room for both social and silent studying and a café inside.",
+          "setup": "Floor 3 has large tables, single desks, couches, counters, pods with their own lamps, and computers with extra screens.",
+          "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/art-architecture-and-engineering-library-floors/floor-3",
           "tags": ["quiet", "talk", "food"],
-          "ratings": { "quiet": [4, "blog24+north24"] },
+          "ratings": { "blog24": { "quiet": 4 }, "north24": { "quiet": 4 }, "hcnorth24": { "seats": 5 }, "hcfinals26": { "overall": 5, "seats": 4, "quiet": 4 } },
           "takes": [
             { "by": "north24", "text": "The basement is the quietest but has no windows. The third floor is the biggest, with both open and tucked-away seats." },
-            { "by": "blog24", "text": "Many floors, each with a different feel from social to quiet." }
+            { "by": "blog24", "text": "Many floors, each with a different feel from social to quiet." },
+            { "by": "hcfinals26", "text": "The writer’s number one spot for finals: you can usually find a seat, and it’s quiet but not too quiet." },
+            { "by": "hcnorth24", "text": "Huge and open all night, and unlike Central Campus, finding a seat isn’t a struggle." }
           ]
         }
       ]
@@ -1073,6 +1743,8 @@
       "name": "Pierpont Commons",
       "area": "north",
       "address": "2101 Bonisteel Blvd",
+      "calendar": ["1000442"],
+      "plan": "https://uunions.umich.edu/pierpont/",
       "pin": [42.2912, -83.71751],
       "doors": {
         "regular": [
@@ -1090,11 +1762,14 @@
           "name": "Fireside Café seating",
           "where": "Inside Pierpont, around Fireside Café.",
           "about": "Cozy and bright, with a fireplace, big windows, and booths that have outlets. Food is only served weekdays 11am to 2pm, so evenings are calm.",
+          "setup": "Booths with outlets, by a fireplace.",
+          "limits": ["Food is only served weekdays 11am to 2pm."],
+          "rooms": ["Fireside"],
           "hoursStatus": "unconfirmed",
           "hoursNote": "Seating is assumed to follow the building. The café counter closes at 2pm.",
           "busy": "Busy at weekday lunch.",
           "tags": ["food"],
-          "ratings": { "seats": [4, "hcunder"], "vibe": [5, "hcunder"], "outlets": [4, "hcunder"], "light": [4, "hcunder"] },
+          "ratings": { "hcunder": { "overall": 5, "seats": 4, "vibe": 5, "outlets": 4, "light": 4 } },
           "takes": [
             { "by": "hcunder", "text": "The writer’s favorite place to study on campus. In the evening you can almost always get a booth with outlets." }
           ]
@@ -1104,8 +1779,11 @@
           "name": "Piano Lounge and Atrium",
           "where": "First floor. Commons Corner, with comfy seats and a pool table, is the overflow.",
           "about": "Study tables, soft chairs and daylight, right where the buses stop. The easiest North Campus landing spot.",
+          "setup": "Study tables and soft chairs, plus a grand piano and a pool table.",
+          "limits": ["Anyone can play the piano, so don’t count on quiet."],
+          "rooms": ["Atrium", "Piano Lounge"],
           "tags": ["talk", "food"],
-          "ratings": { "light": [4, "official"] },
+          "ratings": { "official": { "light": 4 } },
           "takes": []
         }
       ]
@@ -1117,6 +1795,8 @@
       "aka": "Taubman College, Stamps",
       "area": "north",
       "address": "2000 Bonisteel Blvd",
+      "calendar": ["1000432"],
+      "elevators": "From the Southeast entrance, it’s on the right past the first corridor.",
       "pin": [42.28963, -83.71692],
       "doors": {
         "regular": [
@@ -1131,8 +1811,11 @@
           "name": "Taubman Commons and lounges",
           "where": "The big white room, plus student lounges on floors 2 and 3.",
           "about": "Full of windows and daylight, with long tables and benches. The opposite of a basement.",
+          "setup": "Long tables and benches.",
+          "limits": ["On building closure days, MCards don’t work at all."],
+          "rooms": ["Commons"],
           "tags": ["quiet"],
-          "ratings": { "vibe": [4, "blog24+north24"], "light": [5, "blog24+north24"], "quiet": [4, "blog24+north24"] },
+          "ratings": { "blog24": { "vibe": 4, "quiet": 4, "light": 5 }, "north24": { "vibe": 4, "quiet": 4, "light": 5 } },
           "takes": [
             { "by": "blog24", "text": "Bright and quiet, especially in the morning." },
             { "by": "north24", "text": "Lots of places to sit all over the building, with good natural light." }
@@ -1147,6 +1830,8 @@
       "aka": "BBB",
       "area": "north",
       "address": "2260 Hayward St",
+      "calendar": ["1005092"],
+      "elevators": "From the Southwest entrance, it’s along the back right wall.",
       "pin": [42.29297, -83.71611],
       "doors": {
         "regular": [
@@ -1165,8 +1850,108 @@
           "name": "Atrium lounges",
           "where": "Lounge seating around the four-story atrium and spiral stair.",
           "about": "The computer science building, open and bright around the middle. Late hours on weeknights with any MCard.",
+          "setup": "Small lounge areas on each floor, off the spiral stair.",
+          "limits": ["The building hosts events and gatherings, often in the atrium."],
+          "rooms": ["Atrium", "Tishman"],
+          "photoPage": "https://tour.umich.edu/text-based/locations/bob-and-betty-beyster-building",
           "tags": ["talk"],
-          "ratings": { "light": [4, "official"] },
+          "ratings": { "official": { "light": 4 } },
+          "takes": []
+        }
+      ]
+    },
+    {
+      "id": "leinweber",
+      "reddit": "Leinweber OR LCSIB",
+      "name": "Leinweber Computer Science and Information Building",
+      "aka": "LCSIB",
+      "area": "north",
+      "address": "2200 Hayward St",
+      "calendar": ["1005504", "Leinweber LCSIB"],
+      "pin": [42.29293, -83.7172],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "information" }
+        ]
+      },
+      "sources": [
+        { "label": "Leinweber building guide", "url": "https://leinweber.bldg.umich.edu/building-resources/umsi-building-use-guide-leinweber/" },
+        { "label": "About the lounge", "url": "https://giving.umich.edu/um/w/a-room-of-their-own" }
+      ],
+      "spots": [
+        {
+          "id": "leinweber-lounge",
+          "name": "Ray and Quackenbush Student Lounge",
+          "where": "Second floor, room 2511.",
+          "about": "The School of Information’s sunny student lounge, named for Kenlee Ray and Susan Quackenbush. Be a good guest.",
+          "setup": "Shared tables, cushioned benches, a kitchen with microwaves, and day-use lockers.",
+          "limits": ["It’s meant for UMSI students first."],
+          "rooms": ["2511"],
+          "photoPage": "https://si.umich.edu/kenlee-ray-and-susan-quackenbush-student-lounge",
+          "doors": {
+            "regular": [
+              { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+              { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "information" }
+            ]
+          },
+          "hoursStatus": "unconfirmed",
+          "hoursNote": "School of Information spaces are UMSI only from 7pm to 7am and on weekends. Nothing official says whether others can use the lounge during the day.",
+          "tags": ["talk", "food"],
+          "ratings": { "official": { "light": 4 } },
+          "takes": []
+        }
+      ]
+    },
+    {
+      "id": "gg-brown",
+      "reddit": "\"GG Brown\" OR GGBL",
+      "name": "G.G. Brown Laboratory",
+      "aka": "GGBL",
+      "area": "north",
+      "address": "2350 Hayward St",
+      "calendar": ["1000407"],
+      "elevators": "From the Southwest entrance, it’s on the left after the restrooms.",
+      "pin": [42.29328, -83.71408],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "sources": [
+        { "label": "Study spaces", "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/" },
+        { "label": "Engineering door policy", "url": "https://ece.engin.umich.edu/eecs-building-access/" }
+      ],
+      "spots": [
+        {
+          "id": "ggb-seating",
+          "name": "First- and second-floor seating",
+          "where": "The BorgWarner Galleria on the first floor, plus smaller seating areas on the second and third.",
+          "about": "Open tables in the mechanical and civil engineering building. Civil engineering says to drop in anytime and stay as long as you like.",
+          "limits": ["It may not be available during special events."],
+          "rooms": ["Galleria", "BorgWarner"],
+          "photoPage": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/",
+          "hoursStatus": "unconfirmed",
+          "tags": ["talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "ggb-blue-lounge",
+          "name": "Blue Lounge",
+          "where": "First floor, room 1280.",
+          "about": "A drop-in lounge run by civil engineering, with no reservation needed.",
+          "limits": ["It’s mainly for civil engineering students.", "It may not be available during special events."],
+          "rooms": ["1280", "Blue Lounge"],
+          "photoPage": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/",
+          "hoursStatus": "unconfirmed",
+          "tags": ["talk"],
+          "ratings": {},
           "takes": []
         }
       ]
@@ -1178,6 +1963,8 @@
       "aka": "FXB",
       "area": "north",
       "address": "1320 Beal Ave",
+      "calendar": ["1000395"],
+      "elevators": "From the West Atrium entrance, it’s about 30 feet up the hallway.",
       "pin": [42.29341, -83.71194],
       "doors": {
         "regular": [
@@ -1199,7 +1986,7 @@
           "hoursStatus": "unconfirmed",
           "tags": [],
           "ratings": {},
-          "takes": [{ "by": "founder", "text": "In the right hallway upon entering." }]
+          "takes": []
         }
       ]
     },
@@ -1210,6 +1997,7 @@
       "aka": "ERB 1",
       "area": "north",
       "address": "2200 Bonisteel Blvd",
+      "calendar": ["1000435"],
       "pin": [42.2895, -83.71493],
       "doors": {
         "regular": [

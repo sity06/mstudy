@@ -1,0 +1,110 @@
+{
+  "hatcher-reference.webp": {
+    "shows": "The long tables under the big windows",
+    "by": "U-M Library",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-reference-reading-room/"
+  },
+  "hatcher-international.webp": {
+    "shows": "Movable tables and a few armchairs",
+    "by": "U-M Library",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/international-studies-reading-room/"
+  },
+  "hatcher-stacks-1.webp": {
+    "shows": "A carrel on floor 3 of Hatcher South",
+    "by": "U-M Library",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/hatcher-south-bookable-daily-carrels/"
+  },
+  "hatcher-stacks-2.webp": {
+    "shows": "The carrels with doors, booked by the week",
+    "by": "U-M Library",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/hatcher-south-bookable-weekly-carrels/"
+  },
+  "law-reading-room.jpg": {
+    "shows": "Inside the Reading Room",
+    "year": 2018,
+    "by": "Cadop",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Law_library_at_Umich.jpg"
+  },
+  "ross-winter-garden.jpg": {
+    "shows": "The Winter Garden from an upstairs walkway",
+    "year": 2009,
+    "by": "cseeman",
+    "license": "CC BY-NC-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "page": "https://www.flickr.com/photos/7702423@N04/3416712374"
+  },
+  "law-underground.jpg": {
+    "shows": "The window and stairs running down through the levels",
+    "year": 2009,
+    "by": "Jshecket",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Michigan_Law_Library_Extension.JPG"
+  },
+  "rackham-reading.jpg": {
+    "shows": "Inside the Reading Room",
+    "year": 2013,
+    "by": "Arbitrarily0",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Rackham_Reading_Room.png"
+  },
+  "dude-open.jpg": {
+    "shows": "Tables by Mujo Café",
+    "year": 2021,
+    "by": "Chris Rycroft",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/193316968@N06/51707266572/"
+  },
+  "shapiro-berts.jpg": {
+    "shows": "Bert’s Study Lounge, across from the café",
+    "year": 2011,
+    "by": "U-M Medical School Information Services",
+    "edit": "cropped",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/umich-msis/6443296953/"
+  },
+  "beyster-lounges.jpg": {
+    "shows": "The atrium and spiral stair",
+    "year": 2006,
+    "by": "Andrew Hart",
+    "edit": "cropped",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://www.flickr.com/photos/andrewfhart/9487793404/"
+  },
+  "shapiro-fourth.jpg": {
+    "shows": "Round tables split into individual desks",
+    "by": "U-M Library",
+    "edit": "cropped",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/shapiro-floor-4/"
+  },
+  "shapiro-lower.webp": {
+    "shows": "The group study rooms on floor 2",
+    "by": "U-M Library",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/shapiro-bookable-study-rooms/"
+  },
+  "dude-solo.webp": {
+    "shows": "One of the interview rooms",
+    "by": "U-M Library",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/duderstadt-center-interview-rooms/"
+  }
+}

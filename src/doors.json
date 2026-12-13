@@ -1,0 +1,185 @@
+{
+  "about": "Doors for each building. Includes information from OpenStreetMap, so this file is available under the Open Database License (ODbL): https://opendatacommons.org/licenses/odbl/1-0/",
+  "checked": "2026-12-12",
+  "sources": {
+    "osm": { "label": "OpenStreetMap", "url": "https://www.openstreetmap.org/copyright" },
+    "mguide": { "label": "MGuide", "url": "https://mguide.app/about/" },
+    "unions": { "label": "University Unions", "url": "https://uunions.umich.edu/plan-your-trip/" },
+    "hatcher": { "label": "Hatcher Library", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/navigating-building" },
+    "shapiro": { "label": "Shapiro Library", "url": "https://www.lib.umich.edu/locations-and-hours/shapiro-library/navigating-building" },
+    "taubman": { "label": "Taubman Library", "url": "https://www.lib.umich.edu/locations-and-hours/taubman-health-sciences-library/navigating-library" },
+    "dude": { "label": "the Dude’s library", "url": "https://lib.umich.edu/locations-and-hours/art-architecture-and-engineering-library/navigating-library" },
+    "alumni": { "label": "the Alumni Center", "url": "https://alumni.umich.edu/about/alumni-center/" },
+    "kinesiology": { "label": "Kinesiology’s map", "url": "https://www.kines.umich.edu/sites/default/files/2026-04/Kinesiology%20Building%20Exterior%20Map%20Revised_0.pdf" },
+    "techcom": { "label": "Technical Communication", "url": "https://techcom.engin.umich.edu/maps" }
+  },
+  "buildings": {
+    "league": [
+      { "name": "South entrance", "at": [42.27895, -83.73768], "osm": 9467542317, "wheelchair": "unions", "note": "Off the circle drive on North University." },
+      { "name": "North entrance", "at": [42.27971, -83.7377], "osm": 9431706714, "wheelchair": "osm" },
+      { "name": "West entrance", "at": [42.27931, -83.73786], "osm": 5577776248, "wheelchair": false }
+    ],
+    "hatcher": [
+      { "name": "North entrance", "at": [42.27655, -83.7382], "osm": 5644413388, "wheelchair": "hatcher", "note": "On the Diag. Use the east ramp, on your left as you face the library. The west one doesn’t meet ADA standards.", "for": ["hatcher-asia", "hatcher-reference", "hatcher-international", "hatcher-lobby"] },
+      { "name": "South entrance", "at": [42.27589, -83.73828], "osm": 6787303996, "wheelchair": "hatcher", "note": "Behind the Clements Library, with no steps. Needs an MCard after 6pm.", "for": ["hatcher-stacks"] }
+    ],
+    "shapiro": [
+      { "name": "Main entrance", "at": [42.27596, -83.73723], "osm": 5577776282, "wheelchair": "mguide", "note": "The left door opens with a push button. The right one, by the driveway, opens by itself.", "source": "shapiro" }
+    ],
+    "union": [
+      { "name": "State Street entrance", "at": [42.27522, -83.74107], "osm": 9423643468, "steps": true },
+      { "name": "North entrance", "at": [42.27552, -83.74138], "osm": 9423643470, "wheelchair": "unions" }
+    ],
+    "public-health": [
+      { "name": "Washington Heights entrance", "at": [42.28061, -83.73046], "approx": true, "wheelchair": "mguide" },
+      { "name": "Courtyard, north door", "at": [42.28107, -83.7305], "approx": true, "wheelchair": "mguide" },
+      { "name": "Courtyard, south door", "at": [42.28083, -83.7306], "approx": true, "wheelchair": "mguide" }
+    ],
+    "sab": [
+      { "name": "Maynard Street entrance", "at": [42.27659, -83.74227], "osm": 10270328344, "wheelchair": "mguide" },
+      { "name": "South entrance", "at": [42.27636, -83.74247], "osm": 10270328343 }
+    ],
+    "angell-mason": [
+      { "name": "Haven Hall, Diag side", "at": [42.27667, -83.73912], "osm": 5577776247, "wheelchair": "mguide" },
+      { "name": "Haven Hall, south side", "at": [42.27611, -83.73916], "osm": 5610007271, "wheelchair": "mguide" },
+      { "name": "Mason Hall, northeast", "at": [42.27737, -83.73926], "osm": 5610007312, "wheelchair": "mguide" },
+      { "name": "Mason Hall, northwest", "at": [42.27728, -83.73985], "osm": 5644413315, "wheelchair": "osm" },
+      { "name": "Tisch Hall", "at": [42.27617, -83.73936], "osm": 5610007273, "wheelchair": "mguide" },
+      { "name": "Angell Hall, State Street", "at": [42.27678, -83.74018], "osm": 5584901693, "note": "MGuide lists a ramp on this side." }
+    ],
+    "cccb": [
+      { "name": "Southwest entrance", "at": [42.27763, -83.73413], "osm": 9416437908, "wheelchair": "osm" },
+      { "name": "North entrance", "at": [42.27828, -83.73382], "osm": 9416437911 }
+    ],
+    "palmer": [
+      { "name": "South entrance", "at": [42.28037, -83.73377], "osm": 9423648706, "wheelchair": "mguide" },
+      { "name": "East entrance", "at": [42.28084, -83.73376], "osm": 9423648707 },
+      { "name": "West entrance", "at": [42.28044, -83.73397], "osm": 12401295178 }
+    ],
+    "ross": [
+      { "name": "Northwest entrance", "at": [42.27296, -83.73794], "osm": 13890142197, "wheelchair": "mguide" },
+      { "name": "Tappan Avenue entrance", "at": [42.27236, -83.73799], "osm": 13890142199, "wheelchair": "mguide" },
+      { "name": "East entrance", "at": [42.27256, -83.73735], "osm": 6787305730, "wheelchair": "mguide", "note": "By the Hill Street parking structure." },
+      { "name": "Northeast entrance", "at": [42.27297, -83.73719], "osm": 6787305734, "wheelchair": "mguide" },
+      { "name": "Hill Street entrance", "at": [42.27214, -83.73764], "osm": 6787305746 }
+    ],
+    "trotter": [
+      { "name": "Main entrance", "at": [42.27719, -83.74101], "osm": 8917652421 }
+    ],
+    "bsb": [
+      { "name": "West Atrium, south side", "at": [42.27879, -83.73482], "osm": 9429603566, "wheelchair": "mguide" },
+      { "name": "West Atrium, north side", "at": [42.27908, -83.73473], "osm": 9429603573, "wheelchair": "mguide" },
+      { "name": "East Atrium, south side", "at": [42.2788, -83.73419], "osm": 5633756767, "wheelchair": "mguide", "note": "There’s also an accessible group entrance on Washtenaw, one level down." },
+      { "name": "East Atrium, north side", "at": [42.27909, -83.7343], "osm": 9429603569, "wheelchair": "mguide" }
+    ],
+    "kinesiology": [
+      { "name": "Main entrance", "at": [42.27767, -83.73861], "osm": 9095824899, "wheelchair": "kinesiology", "note": "Southeast corner, facing the Diag." },
+      { "name": "North entrance", "at": [42.27839, -83.73897], "osm": 5644413285, "steps": true },
+      { "name": "East entrance", "at": [42.27806, -83.73851], "osm": 9429629838, "steps": true }
+    ],
+    "weiser": [
+      { "name": "North entrance", "at": [42.27689, -83.73525], "osm": 5614353400 },
+      { "name": "South entrance", "at": [42.27673, -83.73566], "osm": 9423635220 },
+      { "name": "West entrance", "at": [42.27684, -83.73565], "osm": 5614353392 }
+    ],
+    "east-hall": [
+      { "name": "Northeast entrance", "at": [42.27616, -83.7348], "approx": true, "wheelchair": "mguide" },
+      { "name": "East entrance", "at": [42.27559, -83.73479], "osm": 9071728051 },
+      { "name": "Northwest entrance", "at": [42.27591, -83.73562], "osm": 2595758407, "note": "MGuide lists a ramp and a power lift here, but the map shows steps." },
+      { "name": "West entrance", "at": [42.27546, -83.7356], "osm": 2595758402, "steps": true },
+      { "name": "Southwest entrance", "at": [42.27534, -83.7356], "osm": 5614353460 }
+    ],
+    "thayer": [
+      { "name": "Thayer Street entrance", "at": [42.28011, -83.73976], "approx": true, "wheelchair": "mguide" }
+    ],
+    "marsal": [
+      { "name": "Main entrance", "at": [42.27346, -83.73639], "osm": 6787305748 },
+      { "name": "Northeast entrance", "at": [42.27428, -83.73597], "approx": true, "wheelchair": "mguide" }
+    ],
+    "umma": [
+      { "name": "West entrance", "at": [42.27564, -83.73992], "osm": 13287878029, "wheelchair": "osm" },
+      { "name": "Northeast entrance", "at": [42.27592, -83.73945], "osm": 13287934770, "wheelchair": "osm" }
+    ],
+    "north-quad": [
+      { "name": "Courtyard entrance", "at": [42.28069, -83.73994], "osm": 11982486334 },
+      { "name": "State Street entrance", "at": [42.28081, -83.74066], "approx": true, "wheelchair": "mguide" },
+      { "name": "Washington Street entrance", "at": [42.28063, -83.73964], "osm": 11982486333, "wheelchair": "mguide" }
+    ],
+    "taubman-library": [
+      { "name": "Catherine Street entrance", "at": [42.28335, -83.73455], "approx": true, "note": "Street level, with an automatic door.", "source": "taubman" }
+    ],
+    "east-quad": [
+      { "name": "Main entrance", "at": [42.27276, -83.73554], "osm": 5601057591 }
+    ],
+    "law": [
+      { "name": "Law Quad entrance", "at": [42.27398, -83.73938], "osm": 5631297427, "steps": true }
+    ],
+    "rackham": [
+      { "name": "Main entrance", "at": [42.28062, -83.73829], "osm": 5584735839, "wheelchair": "mguide", "note": "The ramp is left of the stairs." }
+    ],
+    "alumni-center": [
+      { "name": "Ingalls Mall entrance", "at": [42.28008, -83.73787], "approx": true, "wheelchair": "alumni", "note": "The elevator goes down to the garden level." }
+    ],
+    "social-work": [
+      { "name": "Northeast entrance", "at": [42.27463, -83.73624], "approx": true, "wheelchair": "mguide" },
+      { "name": "Southwest entrance", "at": [42.27437, -83.73685], "approx": true, "wheelchair": "mguide" }
+    ],
+    "south-quad": [
+      { "name": "North entrance", "at": [42.27393, -83.74238], "osm": 9051456614 },
+      { "name": "Northeast entrance", "at": [42.27404, -83.74173], "osm": 6789572551 }
+    ],
+    "alice-lloyd": [
+      { "name": "Observatory Street side", "at": [42.28114, -83.73131], "approx": true, "who": "residents" }
+    ],
+    "markley": [
+      { "name": "Washington Heights side", "at": [42.28056, -83.72883], "approx": true, "who": "residents" }
+    ],
+    "munger": [
+      { "name": "East entrance", "at": [42.27474, -83.74341], "osm": 14285486122, "who": "residents", "wheelchair": "osm" },
+      { "name": "West entrance", "at": [42.27475, -83.74401], "osm": 14285486124, "who": "residents", "wheelchair": "osm" }
+    ],
+    "dude": [
+      { "name": "Northwest entrance", "at": [42.29146, -83.71606], "osm": 11942750906, "wheelchair": "dude" },
+      { "name": "Southwest entrance", "at": [42.29091, -83.71608], "osm": 11942750908, "wheelchair": "dude" },
+      { "name": "Northeast entrance", "at": [42.29142, -83.71538], "osm": 11942750905, "wheelchair": "dude" }
+    ],
+    "pierpont": [
+      { "name": "Main entrance", "at": [42.29129, -83.71769], "osm": 6787313482, "wheelchair": "unions", "note": "Off the circle drive. MGuide lists another accessible one off Bonisteel, by Panda Express." },
+      { "name": "Northeast entrance", "at": [42.29154, -83.71714], "osm": 6787323486, "wheelchair": "osm" },
+      { "name": "North entrance", "at": [42.29156, -83.71758], "osm": 11948375601 }
+    ],
+    "art-arch": [
+      { "name": "Main entrance", "at": [42.29004, -83.71631], "osm": 13296002951, "wheelchair": "osm" },
+      { "name": "Northwest entrance", "at": [42.29006, -83.71756], "osm": 6431771513, "wheelchair": "mguide" },
+      { "name": "North entrance", "at": [42.29006, -83.71676], "osm": 6431771515 },
+      { "name": "Southeast entrance", "at": [42.28904, -83.71679], "osm": 6784131331, "wheelchair": "mguide", "note": "By the parking lot." },
+      { "name": "Southwest entrance", "at": [42.28904, -83.71755], "osm": 6784131329 }
+    ],
+    "beyster": [
+      { "name": "Southwest entrance", "at": [42.29267, -83.71626], "osm": 6431771497, "wheelchair": "mguide" },
+      { "name": "North entrance", "at": [42.29319, -83.71622], "osm": 6431757218 }
+    ],
+    "leinweber": [
+      { "name": "Main entrance", "at": [42.29273, -83.71684], "osm": 13295425548, "wheelchair": "osm" },
+      { "name": "East entrance", "at": [42.2928, -83.71679], "osm": 13071440773 },
+      { "name": "Northeast entrance", "at": [42.29305, -83.71679], "osm": 13071440771 }
+    ],
+    "gg-brown": [
+      { "name": "Southeast entrance", "at": [42.29292, -83.71377], "osm": 6431771506, "wheelchair": "mguide" },
+      { "name": "Southwest entrance", "at": [42.29311, -83.71501], "osm": 6190364437 },
+      { "name": "South entrance", "at": [42.29311, -83.71481], "osm": 6190364436 },
+      { "name": "West entrance", "at": [42.29331, -83.71505], "osm": 2037452735 },
+      { "name": "Northwest entrance", "at": [42.29361, -83.71474], "osm": 4026794297 },
+      { "name": "East entrance", "at": [42.29335, -83.71408], "osm": 6431757257 },
+      { "name": "Northeast entrance", "at": [42.29367, -83.71324], "osm": 9848568698 }
+    ],
+    "fxb": [
+      { "name": "West Atrium entrance", "at": [42.29361, -83.71222], "osm": 6787313454, "wheelchair": "mguide" },
+      { "name": "East Atrium entrance", "at": [42.2936, -83.71159], "osm": 6787313451, "wheelchair": "mguide" },
+      { "name": "South entrance", "at": [42.2931, -83.71212], "osm": 5643241258 }
+    ],
+    "erb": [
+      { "name": "Main entrance", "at": [42.28945, -83.71482], "approx": true, "note": "Through the courtyard off Bonisteel.", "source": "techcom" }
+    ]
+  }
+}

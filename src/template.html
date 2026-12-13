@@ -1,14 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="waiting">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Find a good place to study at U-M right now, by how long it’s open, how far it is, and what it’s actually like.">
+  <meta name="description" content="A student-made guide to study spaces on U-M’s Central and North Campus. Not an official University of Michigan site.">
   <meta name="theme-color" content="#0f1724">
+  <script>
+    // Pick the theme before anything draws, so the page doesn't flash: what they chose, or their device's.
+    try { var theme = (JSON.parse(localStorage.getItem("mstudy")) || {}).theme; } catch (error) {}
+    if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    if (theme === "light") document.querySelector("meta[name=theme-color]").content = "#f5f6f9";
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Trynna Study?">
+  <meta name="apple-mobile-web-app-title" content="MStudy">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Trynna Study?</title>
+  <title>MStudy</title>
   <style>
 @@STYLES@@
   </style>
@@ -16,7 +23,9 @@
 <body>
   <header class="bar">
     <div class="shell bar-inner">
-      <a class="wordmark" href="#find">Trynna Study<span>?</span></a>
+      <a class="brand" href="#" data-view="home">
+        <span class="wordmark"><span>M</span>Study</span>
+      </a>
       <nav aria-label="Main">
         <a href="#find" data-view="find">Find</a>
         <a href="#all" data-view="all">All spots</a>
@@ -24,11 +33,16 @@
     </div>
   </header>
 
-  <noscript><p class="shell">This page needs JavaScript to check hours and rank spots.</p></noscript>
+  <!-- Only shows if the scripts below can't run, like in a file preview. -->
+  <div id="cant-run" class="shell">
+    <h1>MStudy can’t run in this view</h1>
+    <p>It looks like a file preview, or JavaScript is turned off. Open it in a browser like Chrome, Safari or Edge.</p>
+  </div>
 
   <main class="shell">
-    <section id="view-find" class="find" aria-labelledby="find-title">
-      <form id="search" class="search">
+    <!-- "front" shows only the search. The results join it once you ask for them. -->
+    <section id="view-find" class="find front" aria-labelledby="find-title">
+      <form id="search" class="search" novalidate>
         <h1 id="find-title" class="sr-only">Find a study spot</h1>
         <p class="ask">
           I’m leaving
@@ -39,15 +53,30 @@
           from
           <select id="from" aria-label="Where you’re starting from"></select>
           to study for
-          <select id="need" aria-label="How long you want to study">
-            <option value="60">1 hour</option>
-            <option value="120">2 hours</option>
-            <option value="180">3 hours</option>
-            <option value="240">4 hours</option>
-            <option value="360">6 hours</option>
-            <option value="open">who knows how long</option>
-          </select>
+          <input id="need" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false"
+            aria-label="How long you want to study" aria-describedby="need-help" value="3 hours"><span id="need-ruler" class="ruler" aria-hidden="true"></span>
         </p>
+        <!-- Shows when they pick "manually search instead" from the starting points. -->
+        <div id="place-search" class="place-search" hidden>
+          <input id="place" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-results"
+            aria-label="Search for where you’re starting from" aria-describedby="place-note" autocomplete="off" spellcheck="false"
+            enterkeyhint="search" placeholder="A building, like IOE, or an address">
+          <ul id="place-results" class="place-results" role="listbox" aria-label="Places"></ul>
+          <p id="place-note" class="hint" role="status">Campus buildings by name or initials, or any address in Ann Arbor.</p>
+        </div>
+        <!-- Shows while they're choosing how long. -->
+        <div id="need-picks" class="need-picks" hidden>
+          <div class="chips">
+            <button type="button" data-minutes="60">1 hour</button>
+            <button type="button" data-minutes="90">1.5 hours</button>
+            <button type="button" data-minutes="120">2 hours</button>
+            <button type="button" data-minutes="180">3 hours</button>
+            <button type="button" data-minutes="240">4 hours</button>
+            <button type="button" data-minutes="360">6 hours</button>
+            <button type="button" data-minutes="open">Who knows how long</button>
+          </div>
+          <p id="need-help" class="hint">Type hours, like 2.5, or minutes, like 45.<span class="with-mouse"> Scroll or use the arrow keys to change it 15 minutes at a time.</span></p>
+        </div>
         <div id="later" class="later" hidden>
           <label>Day <select id="day"></select></label>
           <label>Time <input id="time" type="time" value="19:00" required></label>
@@ -56,6 +85,7 @@
           <button id="locate" class="button primary" type="button">Use my location</button>
           <p id="location-status" class="hint" role="status"></p>
         </div>
+        <div id="place-tools" class="place-tools" hidden></div>
 
         <fieldset>
           <legend>What matters today?</legend>
@@ -73,7 +103,7 @@
 
         <details class="settings">
           <summary>My dorm, school and map app</summary>
-          <p class="hint">Check what your MCard opens, and those places join your results.</p>
+          <p class="hint">Pick your dorm and school, and places your MCard opens join your results.</p>
           <div id="access" class="access"></div>
           <label class="map-app">Open directions in
             <select id="maps-app">
@@ -82,18 +112,35 @@
             </select>
           </label>
         </details>
+
+        <button class="button primary go" type="submit">Find spots</button>
+        <p id="coverage" class="hint coverage"></p>
       </form>
 
       <div class="results">
         <p id="term-note" class="note" hidden></p>
-        <h2 id="results-title" aria-live="polite"></h2>
+        <div class="results-head">
+          <h2 id="results-title" aria-live="polite" tabindex="-1"></h2>
+          <div id="results-view" class="segments" role="radiogroup" aria-label="Show results as">
+            <label><input type="radio" name="results-view" value="list" checked><span>List</span></label>
+            <label><input type="radio" name="results-view" value="map"><span>Map</span></label>
+          </div>
+        </div>
         <div id="results"></div>
+        <div id="map-view" hidden>
+          <div id="map" class="map"></div>
+          <p id="map-status" class="hint" role="status"></p>
+          <div id="map-card"></div>
+        </div>
         <button id="more" class="button" type="button" hidden>Show more</button>
         <div id="unavailable"></div>
         <details class="how">
-          <summary>How scores work</summary>
-          <p>Each spot gets 0 to 100. Being open for your whole session counts the most, then the trip, your odds of a seat, the vibe, and warmth. Anything you pick under “What matters today?” counts extra, and places known to be bad at it drop.</p>
-          <p>Ratings come from student notes, published student reviews, and U-M’s own room descriptions. An overall rating from a student carries the most weight of any rating. If nobody has rated something yet, it counts as about average and says so. If you don’t know how long you’ll stay, places that stay open longer win. Trip times are estimates. Open a spot and tap “Show the route here” for the real one.</p>
+          <summary>How spots are sorted, sources and privacy</summary>
+          <p>The best picks come first. Being open for your whole session counts the most, then the trip, your odds of a seat, the vibe, and warmth. Anything you pick under “What matters today?” counts extra, and places known to be bad at it drop.</p>
+          <p>Ratings come from published student reviews, like articles in The Michigan Daily and Her Campus. Each review counts once, and the page shows the average. U-M’s own room descriptions only fill in what no student has rated. An overall rating from students carries the most weight of any rating. If nobody has rated something yet, it counts as about average and says so. If you don’t know how long you’ll stay, places that stay open longer win. Trip times are estimates. Open a spot and tap “Show me the way” for the real one.</p>
+          <p>Hours checked <span id="checked"></span>. Events are live from <a href="https://events.umich.edu" target="_blank" rel="noopener noreferrer">Happening @ Michigan</a>, run by Student Life at the University of Michigan. Most building pins, and the elevator notes (shortened), are from <a href="https://mguide.app/about/" target="_blank" rel="noopener noreferrer">MGuide</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Maps and walking routes are from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, through <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> and <a href="https://www.fossgis.de" target="_blank" rel="noopener noreferrer">FOSSGIS</a>.</p>
+          <p>We put the list of doors together from OpenStreetMap (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>), MGuide and the buildings’ own pages. A door has the wheelchair symbol when one of them says it’s accessible. We haven’t checked them all in person, and power doors and elevators break, so call ahead if you’re relying on one. Places to eat, campus buildings you can start from, and addresses (through Photon) are from OpenStreetMap too.</p>
+          <p>Your location stays on this page until you ask for the way somewhere. Then walking directions, including the walks to and from the bus, send it to OpenStreetMap’s route finder. Opening your maps app sends it to Google or Apple. If you search for a starting point, campus buildings are found on this page, but what you type is also sent to <a href="https://photon.komoot.io" target="_blank" rel="noopener noreferrer">Photon</a>, run by komoot, to look up addresses. Your 5 most recent places and up to 3 you save are kept in this browser, and nowhere else.</p>
         </details>
       </div>
     </section>
@@ -112,14 +159,38 @@
     <div id="detail-body"></div>
   </dialog>
 
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-count" role="status"></p>
+      <button id="viewer-close" class="close" type="button">Close</button>
+    </div>
+    <div id="viewer-strip" tabindex="0" aria-label="Photos, swipe or use the arrow keys"></div>
+    <button id="viewer-back" class="viewer-step" type="button" aria-label="Previous photo">‹</button>
+    <button id="viewer-next" class="viewer-step" type="button" aria-label="Next photo">›</button>
+  </dialog>
+
   <footer class="shell">
-    <p>Made by a student for students. Not affiliated with or endorsed by the University of Michigan.</p>
-    <p>Hours checked <span id="checked"></span>. Your location stays on this page unless you open a route, which shares it with Google or Apple. Most building pins are from <a href="https://mguide.app/about/" target="_blank" rel="noopener noreferrer">MGuide</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</p>
+    <div class="theme">
+      <span id="theme-label">Theme</span>
+      <div class="segments" role="radiogroup" aria-labelledby="theme-label">
+        <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </div>
+    </div>
+    <p class="disclaimer">MStudy is an independent project, made and run by students. It isn’t an official University of Michigan site, and the university doesn’t run, sponsor or endorse it.</p>
   </footer>
 
   <script id="spot-data" type="application/json">@@DATA@@</script>
   <script>
 @@ENGINE@@
+  </script>
+  <script>
+@@MAP@@
+  </script>
+  <script>
+@@EVENTS@@
   </script>
   <script>
 @@APP@@

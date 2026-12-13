@@ -4,6 +4,7 @@ Blank cells change nothing. A filled cell always beats what the site already had
 The .xlsx is read with the standard library, so there is nothing to install.
 """
 
+import json
 import re
 import zipfile
 from xml.etree import ElementTree
@@ -13,10 +14,8 @@ from times import clock_minutes, day_range, friendly_time, parse_typed_time
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 
-RATING_COLUMNS = {
-    "Overall": "overall", "Seats": "seats", "Vibe": "vibe", "Warmth": "warmth",
-    "Quiet": "quiet", "Outlets": "outlets", "Light": "light",
-}
+# The owner's own ratings and takes are off until MStudy has its own review system, so these columns are skipped.
+REVIEW_COLUMNS = ["Overall", "Seats", "Vibe", "Warmth", "Quiet", "Outlets", "Light", "Your take"]
 CAN_STAY = "Can stay if already inside"
 CLOSES = "Closes on time"
 STAY_NOTE = "The doors lock at closing, but you can stay if you’re already inside. Step out and you’re locked out. This is a student tip, not official policy."
@@ -75,22 +74,6 @@ def table(rows, first_header):
                 yield record
 
 
-def read_ratings(record, label, notices):
-    ratings = {}
-    for column, key in RATING_COLUMNS.items():
-        if column not in record:
-            continue
-        try:
-            score = round(float(record[column]))
-        except ValueError:
-            score = 0
-        if 1 <= score <= 5:
-            ratings[key] = [score, "sheet"]
-        else:
-            notices.append(f"{label}: {column} should be 1 to 5, not {record[column]!r}. Skipped.")
-    return ratings
-
-
 def usual_close(building, spot):
     """Find the Monday closing time that a 'stays open later' note is measured from."""
     hours = spot.get("doors") or building.get("doors")
@@ -105,15 +88,15 @@ def usual_close(building, spot):
 
 
 def apply_notes(record, building, spot, label, notices):
-    spot["ratings"].update(read_ratings(record, label, notices))
+    skipped = [column for column in REVIEW_COLUMNS if column in record]
+    if skipped:
+        notices.append(f"{label}: skipped {', '.join(skipped)}. Your own ratings and takes are off until MStudy has its own review system.")
     if "Best time to go" in record:
         spot["bestTime"] = record["Best time to go"]
     if "When it's packed" in record:
         spot["busy"] = record["When it's packed"]
     if "How to find it" in record:
         spot["where"] = record["How to find it"]
-    if "Your take" in record:
-        spot["takes"].insert(0, {"by": "sheet", "text": record["Your take"]})
 
     after = record.get("After closing")
     if after == CLOSES:
@@ -212,9 +195,9 @@ def apply_student_sheet(data, path):
             building["spots"].remove(spot)
             notices.append(f"Hidden: {building['name']}, {spot['name']}.")
             continue
-        before = (dict(spot["ratings"]), len(spot["takes"]), spot.get("where"), spot.get("busy"), spot.get("stay"))
+        before = (json.dumps(spot["ratings"], sort_keys=True), len(spot["takes"]), spot.get("where"), spot.get("busy"), spot.get("stay"))
         apply_notes(record, building, spot, spot["name"], notices)
-        after = (spot["ratings"], len(spot["takes"]), spot.get("where"), spot.get("busy"), spot.get("stay"))
+        after = (json.dumps(spot["ratings"], sort_keys=True), len(spot["takes"]), spot.get("where"), spot.get("busy"), spot.get("stay"))
         used += before != after or "bestTime" in spot
     for record in table(sheets.get("New spots", []), "Building"):
         if record.get("Spot", "").startswith("EXAMPLE"):

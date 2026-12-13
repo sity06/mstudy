@@ -1,0 +1,392 @@
+<!doctype html>
+<!-- The photo page. add_photos.py serves it on your own computer. It isn't part of the site. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add photos · MStudy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    main { padding-bottom: 120px; }
+    h1 { font-size: 1.8rem; }
+    .intro { display: grid; gap: 6px; max-width: 68ch; margin-top: 8px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 22px 8px; }
+    .tools input[type=search] { flex: 1 1 240px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .tools input[type=search] { max-width: 100%; }
+    .tools .segments span { padding-inline: 14px; white-space: nowrap; }
+    h2 { margin: 30px 0 10px; font-size: 1.2rem; }
+    h2 small { color: var(--muted); font-size: .85rem; font-weight: 400; letter-spacing: 0; }
+    .spot { padding: 16px; border: 2px solid transparent; border-radius: 18px; background: var(--surface); }
+    .spot + .spot { margin-top: 10px; }
+    .spot.chosen { border-color: var(--accent); background: var(--raised); }
+    .spot.over { border-color: var(--link); }
+    .spot-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; }
+    .spot h3 { font-size: 1.08rem; }
+    .spot-head p { max-width: 70ch; color: var(--muted); font-size: .9rem; }
+    .spot-links { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .88rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+    .photo { display: grid; align-content: start; gap: 6px; width: 200px; margin: 0; font-size: .88rem; }
+    .photo img { display: block; width: 200px; height: 140px; border-radius: 12px; object-fit: cover; background: var(--bg); }
+    .photo p { color: var(--muted); overflow-wrap: anywhere; }
+    .photo label { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+    .photo input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+    .photo input[type=url] { width: 100%; min-height: 36px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+    .photo .button { min-height: 34px; padding: 3px 14px; border-radius: 10px; font-size: .88rem; }
+    .drop { display: grid; align-content: center; justify-items: center; gap: 8px; width: 200px; min-height: 140px; padding: 12px; border: 2px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; font-size: .92rem; }
+    .chosen .drop { border-color: var(--accent); color: var(--ink); }
+    .drop .paste { padding: 4px; border: 0; background: none; font-weight: 600; }
+    .drop .pick { padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: .18em; }
+    .busy { opacity: .6; }
+    #removed { margin-top: 34px; }
+    #bar { position: fixed; inset: auto 0 0; z-index: 6; border-top: 1px solid var(--line); background: var(--raised); }
+    #bar > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; min-height: 58px; padding-block: 10px; }
+    #target { font-weight: 600; }
+    #message { display: flex; align-items: center; gap: 12px; }
+    #message.bad { color: var(--bad); }
+    #message .button { min-height: 34px; padding: 3px 14px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="shell bar-inner">
+      <p class="wordmark"><span>M</span>Study</p>
+      <nav aria-label="Main"><a href="/index.html" target="mstudy-site">See the site</a></nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1>Add photos</h1>
+    <div class="intro">
+      <p>Click a spot, then press Ctrl+V. You can also drag photos onto a spot, or choose files.</p>
+      <p class="hint">New photos only show on this computer. Check “I took this” on your own and they can be published too. Skip photos where you can tell who someone is.</p>
+    </div>
+    <div class="tools">
+      <input id="filter" type="search" placeholder="Search by spot or building" aria-label="Search spots" autocomplete="off">
+      <div id="show" class="segments" role="radiogroup" aria-label="Which spots to show">
+        <label><input type="radio" name="show" value="all" checked><span>All</span></label>
+        <label><input type="radio" name="show" value="none"><span>Need photos</span></label>
+        <label><input type="radio" name="show" value="some"><span>Have photos</span></label>
+      </div>
+    </div>
+    <p id="only" class="hint" hidden>Showing only the spots in this link. <a href="#">Show every spot</a></p>
+    <p id="count" class="hint" role="status"></p>
+    <div id="spots"></div>
+    <details id="removed" hidden>
+      <summary></summary>
+      <p class="hint">These are in photos/removed. Delete them from that folder to get rid of them for good.</p>
+      <div class="row"></div>
+    </details>
+  </main>
+
+  <div id="bar">
+    <div class="shell">
+      <p id="target"></p>
+      <div id="message" role="status"></div>
+    </div>
+  </div>
+  <input id="files" type="file" accept="image/*" multiple hidden>
+
+  <script>
+"use strict";
+(() => {
+  const TOKEN = "@@TOKEN@@";
+  const LONGEST = 1600;      // Pixels on the long side. Plenty for a phone or laptop.
+  const HEAVIEST = 550000;   // Bytes. The build warns above 600,000.
+  const SMALL = 500;         // Pixels. Smaller than this is usually a thumbnail.
+
+  const $ = id => document.getElementById(id);
+  const cards = new Map();   // Spot id -> { spot, card }
+  let data = { spots: [], removed: [] };
+  let chosen = null;
+
+  function h(tag, attributes = {}, ...children) {
+    const element = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) {
+      if (name.startsWith("on")) element.addEventListener(name.slice(2), value);
+      else if (typeof value === "boolean") element[name] = value;
+      else if (value != null) element.setAttribute(name, value);
+    }
+    element.append(...children.flat().filter(child => child != null));
+    return element;
+  }
+
+  const link = (label, url) => h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, label);
+  const spotNamed = id => data.spots.find(spot => spot.id === id);
+
+  /* ---------- Talking to add_photos.py ---------- */
+
+  function say(text, { bad = false, undo = null } = {}) {
+    $("message").classList.toggle("bad", bad);
+    $("message").replaceChildren(h("span", {}, text), undo ? h("button", { type: "button", class: "button", onclick: undo }, "Undo") : "");
+  }
+
+  async function ask(address, body) {
+    let reply;
+    try {
+      reply = await fetch(address, body === undefined ? {} : { method: "POST", headers: { "X-Token": TOKEN }, body });
+    } catch {
+      throw new Error("The photo page has stopped. Run py add_photos.py again, then refresh.");
+    }
+    const answer = await reply.json();
+    if (!reply.ok) throw new Error(answer.problem);
+    return answer;
+  }
+
+  // One change at a time, so ten dropped photos keep their order.
+  let queue = Promise.resolve();
+  const inOrder = job => queue = queue.then(job).catch(error => say(error.message, { bad: true }));
+
+  const change = (action, key, value, done, undo) => inOrder(async () => {
+    try {
+      const answer = await ask("/change", JSON.stringify({ action, key, value }));
+      show(answer);
+      say(answer.trouble ?? done, { bad: Boolean(answer.trouble), undo });
+    } catch (error) {
+      show(data, true);  // Put the checkbox or link back the way it was.
+      throw error;
+    }
+  });
+
+  /* ---------- Getting a photo ready ---------- */
+
+  // Redrawing the photo shrinks it, and leaves behind the time, place and camera it was saved with.
+  async function shrink(file) {
+    let picture;
+    try {
+      picture = await createImageBitmap(file, { imageOrientation: "from-image" });
+    } catch {
+      throw new Error(/heic|heif/i.test(file.type + file.name)
+        ? "This browser can’t open iPhone HEIC photos. Save it as a JPG first, then add it."
+        : `Couldn’t open ${file.name || "that"} as a photo.`);
+    }
+    const { width, height } = picture;
+    let scale = Math.min(1, LONGEST / Math.max(width, height));
+    let quality = .86;
+    for (;;) {
+      const canvas = h("canvas", {});
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      const pen = canvas.getContext("2d");
+      pen.fillStyle = "#fff";  // JPGs can't be see-through.
+      pen.fillRect(0, 0, canvas.width, canvas.height);
+      pen.imageSmoothingQuality = "high";
+      pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(done => canvas.toBlob(done, "image/jpeg", quality));
+      if (!blob) throw new Error("That photo is too large for the browser to shrink.");
+      if (blob.size <= HEAVIEST || scale < .2) {
+        picture.close();
+        return { blob, small: Math.max(width, height) < SMALL ? `${width} by ${height}` : null };
+      }
+      if (quality > .65) quality -= .08;
+      else scale *= .85;
+    }
+  }
+
+  // Copying a picture from a website also copies its address.
+  function addressIn(transfer) {
+    const page = new DOMParser().parseFromString(transfer.getData("text/html"), "text/html");
+    const address = page.querySelector("img")?.getAttribute("src") ?? "";
+    return /^https?:\/\/[^\s<>"]+$/.test(address) && address.length <= 2000 ? address : "";
+  }
+
+  function addFiles(id, files, from = "") {
+    const photos = files.filter(file => file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif|bmp|avif|hei[cf])$/i.test(file.name));
+    if (!photos.length) return say("That isn’t a photo.", { bad: true });
+    const before = new Set(spotNamed(id).photos.map(photo => photo.key));
+    let added = 0;
+    const small = [];
+    const problems = [];
+    for (const [index, file] of photos.entries()) {
+      inOrder(async () => {
+        const spot = spotNamed(id);
+        say(`Adding ${photos.length > 1 ? `${index + 1} of ${photos.length}` : "it"} to ${spot.name}…`);
+        try {
+          const ready = await shrink(file);
+          const answer = await ask(`/add?${new URLSearchParams({ spot: id, from: photos.length === 1 ? from : "" })}`, ready.blob);
+          show(answer);
+          added++;
+          if (ready.small) small.push(ready.small);
+          if (answer.trouble) problems.push(answer.trouble);
+        } catch (error) {
+          problems.push(error.message);
+        }
+        if (index < photos.length - 1) return;
+        const fresh = spotNamed(id).photos.filter(photo => !before.has(photo.key));
+        const words = [
+          added ? `Added ${added === 1 ? "a photo" : `${added} photos`} to ${spot.name}.` : "",
+          small.length ? `It’s small (${small[0]}), so look for a bigger copy.` : "",
+          ...new Set(problems),
+        ];
+        say(words.filter(Boolean).join(" "), {
+          bad: problems.length > 0,
+          undo: fresh.length === 1 ? () => change("remove", fresh[0].key, null, `Removed it from ${spot.name}.`) : null,
+        });
+      });
+    }
+  }
+
+  function receive(id, transfer, pasted) {
+    const files = [...transfer.files];
+    if (files.length) return addFiles(id, files, addressIn(transfer));
+    say(pasted
+      ? "There’s no photo on your clipboard. Right-click a picture and pick “Copy image”, not “Copy image address”."
+      : "That site only gave a link. Right-click the picture, pick “Copy image”, then press Ctrl+V here.", { bad: true });
+  }
+
+  /* ---------- Drawing the page ---------- */
+
+  function photoTile(photo, spot) {
+    const mine = !photo.private && !photo.by;
+    const remove = h("button", {
+      type: "button", class: "button",
+      onclick: () => change("remove", photo.key, null, `Removed a photo from ${spot.name}.`,
+        () => change("restore", `removed/${photo.key.split("/").pop()}`, null, "Put it back.")),
+    }, "Remove");
+    return h("figure", { class: "photo" },
+      h("a", { href: `/photos/${photo.key}`, target: "_blank", "aria-label": "Open full size" },
+        h("img", { src: `/photos/${photo.key}`, alt: photo.shows ?? "", loading: "lazy" })),
+      photo.by
+        ? h("p", {}, "Photo by ", photo.page ? link(photo.by, photo.page) : photo.by, photo.license ? `, ${photo.license}` : "")
+        : h("label", {}, h("input", {
+            type: "checkbox", checked: mine,
+            onchange: event => change("own", photo.key, event.target.checked,
+              event.target.checked ? "Marked as yours. It can be published." : "Marked as not yours. It stays on this computer."),
+          }), "I took this"),
+      photo.private ? h("input", {
+        type: "url", placeholder: "Link to where it’s from", "aria-label": "Link to where it’s from", value: photo.page ?? "",
+        onchange: event => change("source", photo.key, event.target.value, event.target.value.trim() ? "Saved the link." : "Cleared the link."),
+      }) : null,
+      h("p", {}, photo.private ? "Only on this computer" : "Can be published"),
+      remove);
+  }
+
+  function spotCard(spot) {
+    const search = `https://www.google.com/search?${new URLSearchParams({ udm: "2", q: `${spot.name} ${spot.building} University of Michigan` })}`;
+    const card = h("section", {
+      class: "spot", "aria-label": `${spot.name}, ${spot.building}`,
+      onclick: () => choose(spot.id),
+      onfocusin: () => choose(spot.id),
+      ondragover: event => { event.preventDefault(); card.classList.add("over"); },
+      ondragleave: event => { if (!card.contains(event.relatedTarget)) card.classList.remove("over"); },
+      ondrop: event => {
+        event.preventDefault();
+        card.classList.remove("over");
+        choose(spot.id);
+        receive(spot.id, event.dataTransfer, false);
+      },
+    },
+      h("div", { class: "spot-head" },
+        h("div", {}, h("h3", {}, spot.name), h("p", {}, spot.where)),
+        h("div", { class: "spot-links" },
+          link("Search photos", search),
+          spot.page ? link("Official page", spot.page) : null,
+          h("a", { href: `/index.html#spot/${spot.id}`, target: "mstudy-site" }, "See on the site"))),
+      h("div", { class: "row" },
+        spot.photos.map(photo => photoTile(photo, spot)),
+        h("div", { class: "drop" },
+          h("button", { type: "button", class: "paste" }),
+          h("button", { type: "button", class: "pick", onclick: () => $("files").click() }, "or choose files"))));
+    return card;
+  }
+
+  function choose(id) {
+    chosen = id;
+    for (const [spotId, { card }] of cards) {
+      card.classList.toggle("chosen", spotId === id);
+      card.querySelector(".paste").textContent = spotId === id ? "Press Ctrl+V to paste" : "Click, then Ctrl+V";
+    }
+    const spot = spotNamed(id);
+    $("target").textContent = spot ? `Ctrl+V adds to ${spot.name}, ${spot.building}` : "Click a spot to start";
+  }
+
+  // Only redraw the spots that changed, so the page doesn't jump or lose what you're typing.
+  function show(answer, force = false) {
+    const first = !cards.size;
+    const sameSpots = answer.spots.length === cards.size && answer.spots.every(spot => cards.has(spot.id));
+    const changed = answer.spots.filter(spot => force || JSON.stringify(cards.get(spot.id)?.spot) !== JSON.stringify(spot));
+    data = answer;
+    if (!sameSpots) {
+      cards.clear();
+      $("spots").replaceChildren(...[...new Set(data.spots.map(spot => spot.building))].map(building => {
+        const spots = data.spots.filter(spot => spot.building === building);
+        return h("section", { class: "building-group" },
+          h("h2", {}, building, " ", spots[0].aka ? h("small", {}, spots[0].aka) : null),
+          spots.map(spot => {
+            const card = spotCard(spot);
+            cards.set(spot.id, { spot, card });
+            return card;
+          }));
+      }));
+    } else {
+      for (const spot of changed) {
+        const card = spotCard(spot);
+        cards.get(spot.id).card.replaceWith(card);
+        cards.set(spot.id, { spot, card });
+      }
+    }
+    if (first || changed.length || !sameSpots) choose(cards.has(chosen) ? chosen : null);
+    $("removed").hidden = !data.removed.length;
+    $("removed").querySelector("summary").textContent = `Removed photos (${data.removed.length})`;
+    $("removed").querySelector(".row").replaceChildren(...data.removed.map(photo => h("figure", { class: "photo" },
+      h("img", { src: `/photos/${photo.key}`, alt: "", loading: "lazy" }),
+      h("p", {}, spotNamed(photo.spot)?.name ?? photo.name),
+      h("button", { type: "button", class: "button", onclick: () => change("restore", photo.key, null, "Put it back.") }, "Put back"))));
+    filter();
+  }
+
+  // A link ending in #only=fishbowl,law-cafe opens on just those spots, handy after adding new ones.
+  function onlyThese() {
+    const ids = new URLSearchParams(location.hash.slice(1)).get("only")?.split(",").filter(id => cards.has(id)) ?? [];
+    return ids.length ? new Set(ids) : null;
+  }
+
+  function filter(keep = chosen) {
+    const these = onlyThese();
+    $("only").hidden = !these;
+    const query = $("filter").value.trim().toLowerCase();
+    const only = document.querySelector("[name=show]:checked").value;
+    let shown = 0;
+    for (const { spot, card } of cards.values()) {
+      const matches = `${spot.name} ${spot.building} ${spot.aka} ${spot.where}`.toLowerCase().includes(query);
+      const right = only === "all" || (only === "some") === spot.photos.length > 0 || spot.id === keep;
+      card.hidden = !(matches && right && (!these || these.has(spot.id)));
+      if (!card.hidden) shown++;
+    }
+    for (const group of document.querySelectorAll(".building-group")) group.hidden = !group.querySelector(".spot:not([hidden])");
+    const done = data.spots.filter(spot => spot.photos.length).length;
+    $("count").textContent = `${done} of ${data.spots.length} spots have photos.${shown < data.spots.length ? ` Showing ${shown}.` : ""}`;
+  }
+
+  /* ---------- Paste, drop and choose ---------- */
+
+  document.addEventListener("paste", event => {
+    const hasPhoto = event.clipboardData.files.length > 0;
+    if (!hasPhoto && event.target.matches?.("input")) return;  // Pasting a link into a box.
+    event.preventDefault();
+    if (!chosen) return say("Click a spot first, then paste.", { bad: true });
+    receive(chosen, event.clipboardData, true);
+  });
+  // Missing a spot by a little shouldn't make the browser open the photo instead.
+  for (const name of ["dragover", "drop"]) {
+    window.addEventListener(name, event => {
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      if (name === "drop") say("Drop it on one of the spots.", { bad: true });
+    });
+  }
+  $("files").addEventListener("change", () => {
+    if (chosen && $("files").files.length) addFiles(chosen, [...$("files").files]);
+    $("files").value = "";
+  });
+  $("filter").addEventListener("input", () => filter(null));
+  $("show").addEventListener("change", () => filter(null));
+  window.addEventListener("hashchange", () => filter(null));
+
+  // Pick up files moved by hand while you were in another window.
+  const refresh = () => inOrder(async () => show(await ask("/state")));
+  window.addEventListener("focus", refresh);
+  refresh();
+})();
+  </script>
+</body>
+</html>
