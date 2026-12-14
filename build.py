@@ -256,7 +256,7 @@ def add_photos(data, notices, public):
         notices.append(f"photos/credits.json mentions {name}, which isn't in the folder.")
     private = len(photo_files(PRIVATE))
     if private:
-        notices.append(f"{'Left out' if public else 'Included'} {private} photo{'' if private == 1 else 's'} from photos/private/, not cleared to publish.")
+        notices.append(f"{'Left out' if public else 'Included'} {private} photo{'' if private == 1 else 's'} from photos/private/, which don't have permission to publish.")
     for path, details in saved_photos():
         if public and path.parent == PRIVATE:
             continue

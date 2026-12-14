@@ -838,12 +838,13 @@
   const TILES = 3;
   const dropBroken = event => event.target.closest("button, figure").remove();
 
-  const creditFor = photo => photo.private ? ["Only on this computer, not cleared to publish"]
+  // Photos without permission name the site they came from and link it.
+  const sourceName = page => { try { return new URL(page).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const creditFor = photo => photo.private ? [photo.page ? external(`Photo from ${sourceName(photo.page)}`, photo.page) : `Photo by ${photo.by ?? "unknown"}`]
     : !photo.page ? ["Student photo"]
     : [external(`Photo by ${photo.by}`, photo.page), photo.edit ? `, ${photo.edit}, ` : ", ", external(photo.license, photo.licenseUrl)];
 
-  const captionFor = photo => [photo.shows ? `${photo.shows}${photo.year ? `, ${photo.year}` : ""}. ` : "", ...creditFor(photo),
-    ...(photo.private && photo.page ? [". ", external("Where it’s from", photo.page)] : [])];
+  const captionFor = photo => [photo.shows ? `${photo.shows}${photo.year ? `, ${photo.year}` : ""}. ` : "", ...creditFor(photo)];
 
   const plusBadge = count => count > 0 ? h("span", { class: "plus", "aria-hidden": "true" }, `+${count}`) : null;
 

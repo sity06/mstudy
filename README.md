@@ -69,7 +69,9 @@ py add_photos.py
 
 The page only runs on your computer. It shrinks and names each photo, removes any saved location, and rebuilds the site. iPhone HEIC photos need to be saved as JPG first. Avoid photos where people are easy to recognize.
 
-New photos go in **photos/private/**, which git ignores and `py build.py --public` leaves out. Checking **I took this** moves one to **photos/**, where it can be published. **Remove** moves it to **photos/removed/**, also ignored by git, so you can put it back.
+New photos go in **photos/private/**, which git ignores on the main branch and `py build.py --public` leaves out. Checking **I took this** moves one to **photos/**, where it can be published.
+
+For now, the live site shows the private photos too, credited with a link to where each came from. They're kept on a separate **private-photos** branch, never on main, and the site's build pulls them in from there. After adding private photos, run `py update_private_photos.py` and then `git push origin private-photos`. The app picks them up from the live site. **before-publishing.md** says how to take them all down. **Remove** moves it to **photos/removed/**, also ignored by git, so you can put it back.
 
 To see only certain spots, like ones you just added, put their ids at the end of the address: `http://127.0.0.1:8124/#only=fishbowl,erb-lounge`.
 

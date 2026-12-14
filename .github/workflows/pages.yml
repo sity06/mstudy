@@ -23,13 +23,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      # Photos without permission live only on the private-photos branch (see before-publishing.md).
+      # Once that branch is deleted, the site is built without them.
+      - name: Add the private photos, if their branch exists
+        run: |
+          if git fetch --depth 1 origin private-photos; then
+            git --work-tree=. checkout FETCH_HEAD -- photos/private
+            echo "::notice::Included $(ls photos/private | grep -vc '\.json$') photos from the private-photos branch"
+          fi
       - name: Build
-        run: python build.py --public
+        run: python build.py
       - name: Collect the site
         run: |
           mkdir -p _site/photos
           cp index.html _site/
           find photos -maxdepth 1 -type f ! -name '*.json' -exec cp {} _site/photos/ \;
+          if [ -d photos/private ]; then
+            mkdir -p _site/photos/private
+            find photos/private -maxdepth 1 -type f ! -name '*.json' -exec cp {} _site/photos/private/ \;
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

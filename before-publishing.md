@@ -4,9 +4,12 @@ What to look at before anyone else can open the site. Nothing here blocks person
 
 ## Must do
 
-- [ ] Build with `py build.py --public`. It leaves out **photos/private/**, the photos without permission.
+- [ ] **Take down the photos without permission.** Since December 14, 2026, the live site and the iPhone app show the 136 photos in **photos/private/**, which came from U-M department, housing and other sites without permission to reuse them. The owner chose this while the site was only for their own use. They're on the **private-photos** branch only, never on main, so taking them down is one step:
+  1. Delete the branch on GitHub: `git push origin --delete private-photos`, and locally `git branch -D private-photos`.
+  2. Rerun the "Publish site" workflow (Actions tab → Publish site → Run workflow), or push anything to main. The build skips the photos once the branch is gone.
+  3. Check the site, then remove "For now, the live site shows the private photos" from the README.
 - [ ] Look through the private photos. For ones worth keeping, ask permission or find a licensed copy. **photos/private/sources.json** has the links that were saved.
-- [ ] Check that no photo without permission was ever committed. Making the repo public also shows its whole history, so deleting a file later doesn't remove it.
+- [ ] Check that no photo without permission is in main's history. Making the repo public also shows its whole history, so deleting a file later doesn't remove it. (Checked on December 14, 2026: none.)
 - [ ] Email idstandards@umich.edu about the name and look. The name has "M" and "Study" in it, and U-M is strict about its marks.
 - [ ] Decide if the name is too close to [UMStudy](https://apps.apple.com/us/app/umstudy/id6749000095), an iPhone app for U-M tutoring and study groups. This matters most for the App Store.
 - [ ] Recheck hours for the current term, then run `py check.py`.
