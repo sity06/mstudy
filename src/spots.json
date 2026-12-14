@@ -49,13 +49,16 @@
     "dentistry": { "label": "Dentistry", "name": "School of Dentistry", "kind": "school" },
     "education": { "label": "Education", "name": "Marsal Family School of Education", "kind": "school" },
     "engineering": { "label": "Engineering", "name": "College of Engineering", "kind": "school", "aka": ["CoE"] },
+    "cee-grad": { "label": "CEE grad", "name": "Civil and Environmental Engineering grad students", "kind": "school", "aka": ["CEE"] },
     "seas": { "label": "SEAS", "name": "School for Environment and Sustainability (SEAS)", "kind": "school" },
     "information": { "label": "UMSI", "name": "School of Information (UMSI)", "kind": "school" },
     "kinesiology": { "label": "Kinesiology", "name": "School of Kinesiology", "kind": "school" },
     "law": { "label": "Law", "name": "Law School", "kind": "school" },
     "lsa": { "label": "LSA", "name": "College of Literature, Science, and the Arts (LSA)", "kind": "school" },
+    "lsa-honors": { "label": "LSA Honors", "name": "LSA Honors Program", "kind": "school", "aka": ["Honors"] },
     "medicine": { "label": "Medical School", "name": "Medical School", "kind": "school", "aka": ["medicine", "med school"] },
     "smtd": { "label": "SMTD", "name": "School of Music, Theatre & Dance (SMTD)", "kind": "school", "aka": ["theater"] },
+    "dance": { "label": "Dance", "name": "SMTD Department of Dance", "kind": "school" },
     "nursing": { "label": "Nursing", "name": "School of Nursing", "kind": "school" },
     "pharmacy": { "label": "Pharmacy", "name": "College of Pharmacy", "kind": "school" },
     "public-health": { "label": "Public Health", "name": "School of Public Health", "kind": "school", "aka": ["SPH"] },
@@ -67,6 +70,19 @@
   },
 
   "fallbackStart": { "label": "the Diag", "pin": [42.27694, -83.73821] },
+
+  "amenityKinds": {
+    "computers": "Computers",
+    "printing": "Printing and scanning",
+    "study-rooms": "Study rooms to book",
+    "equipment": "Equipment to borrow",
+    "lockers": "Lockers",
+    "reflection": "Reflection room",
+    "lactation": "Lactation room",
+    "restrooms": "All-gender restrooms",
+    "water": "Water bottle filler",
+    "microwave": "Microwave"
+  },
 
   "busHubs": { "central": [42.278, -83.73515], "north": [42.2912, -83.71751] },
 
@@ -87,7 +103,12 @@
           { "days": "Sun", "open": "08:00", "close": "22:00" }
         ]
       },
-      "perks": ["Fourth floor: free coffee, tea and ice. The Inn is on that floor, so it may be meant for hotel guests."],
+      "amenities": [
+        { "kind": "other", "label": "Free coffee, tea and ice", "about": "On the fourth floor. The Inn is on that floor, so it may be meant for hotel guests." },
+        { "kind": "other", "label": "Study seating", "about": "The Underground has floor-level tables and booths. The first-floor café area has a worktable and lounge seating. The outdoor Courtyard Garden is another seasonal option.", "url": "https://uunions.umich.edu/spaces-places/" },
+        { "kind": "printing", "label": "Printing", "about": "ITS lists a black-and-white printer at 1C11. The listing describes it as temporary, so check availability before going.", "url": "https://its.umich.edu/sites/node/3352" },
+        { "kind": "reflection", "about": "Room 347 is on floor 3 near the north end and can be reached by elevator. University Unions posts daily room hours of 7:30 a.m.–10:30 p.m.", "url": "https://uunions.umich.edu/spaces-places/" }
+      ],
       "sources": [
         { "label": "League hours", "url": "https://uunions.umich.edu/league/" },
         { "label": "Dining hours", "url": "https://dining.umich.edu/menus-locations/regularhours/" },
@@ -102,6 +123,15 @@
           "setup": "Big round booths and group tables.",
           "limits": ["There’s sometimes a jazz practice around 4pm on Sundays."],
           "rooms": ["Underground"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Booths" },
+            { "kind": "other", "label": "Shared tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Full-height booths and open tables suit individual work or small groups. Stage programs can make the room louder.",
+            "url": "https://uunions.umich.edu/spaces-places/"
+          },
           "tags": ["talk", "food"],
           "ratings": { "official": { "seats": 4 } },
           "takes": [
@@ -123,6 +153,16 @@
             ]
           },
           "busy": "Fills up around lunch.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Café" },
+            { "kind": "other", "label": "Worktable" },
+            { "kind": "other", "label": "Lounge seats" }
+          ],
+          "amenitiesNote": {
+            "about": "Maizie’s has a communal table. The connected brick alcoves have sofas, armchairs and low tables.",
+            "url": "https://uunions.umich.edu/eat/maizies-kitchen-market/"
+          },
           "tags": ["talk", "food"],
           "ratings": { "gems26": { "seats": 3, "vibe": 4, "outlets": 4, "light": 4 } },
           "takes": [
@@ -151,6 +191,17 @@
           { "days": "Sun", "open": "13:00", "close": "24:00" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "Hatcher has library computers, MPrint, and flatbed and specialty scanners. Check the printing and scanning guide for the floor and scanner type you need.", "url": "https://www.lib.umich.edu/visit-and-study/computing-and-technology/printing-scanning-copying/" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "Borrow laptop chargers, headphones or external disc drives at the North Information Services Desk. Both the North and South desks lend bike pumps.", "url": "https://www.lib.umich.edu/find-borrow-request/borrow-and-return/check-out-special-items-and-equipment/" },
+        { "kind": "reflection", "about": "The room is in the fourth-floor South stacks. Bring an MCard and check the library’s access hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "other", "label": "Quiet study and research", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/" },
+        { "kind": "study-rooms", "label": "Special Collections Research Center Reading Room", "about": "Hatcher South, floor 6, room 660. Supervised tables, researcher lockers and collection materials. Who can use it: Students, faculty, visiting researchers and the public. Register, request the materials you need, and book an appointment at least 10 days before visiting. In Aeon, choose Appointments. Use the lockers for bags and coats.", "url": "https://aeon.lib.umich.edu/logon" },
+        { "kind": "study-rooms", "label": "Hatcher South daily carrels", "about": "Floor 3, around the perimeter of the stacks. Individual desks, chairs and windows. Who can use it: U-M email account. Reserve up to 4 hours a day. Booking opens 14 days ahead.", "url": "https://umich.libcal.com/spaces?gid=31682&lid=3509" },
+        { "kind": "study-rooms", "label": "Hatcher South weekly carrels", "about": "Floors 4–6. Enclosed individual desks with windows. Who can use it: U-M email account. Reserve up to one week at a time. Booking opens 90 days ahead. These enclosed desks are intended for quiet work.", "url": "https://umich.libcal.com/spaces?gid=35215&lid=14566" },
+        { "kind": "study-rooms", "label": "Hatcher South long-term research carrels", "about": "Floor 6. Individual long-term research desks. Who can use it: U-M graduate students and faculty. Visit the Hatcher North Information Services Desk to ask about a semester assignment and the next sign-up date.", "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/hatcher-south-long-term-research-carrels/" },
+        { "kind": "study-rooms", "label": "Hatcher North 212A", "about": "Floor 2, room 212A. Glassed-in workspace for up to five, whiteboard and external monitor. Who can use it: U-M MCard for reservation check-in. Reserve up to 7 days ahead. The space is open to drop in when free. If you book, check in at a first-floor information desk.", "url": "https://umich.libcal.com/spaces?lid=23105" }
+      ],
       "sources": [
         { "label": "Library hours", "url": "https://lib.umich.edu/locations-and-hours/hours-view" },
         { "label": "Evening entrances", "url": "https://lib.umich.edu/locations-and-hours/hatcher-library/evening-access/" }
@@ -176,6 +227,16 @@
           "limits": ["Language classes and events sometimes use these rooms, and the noise carries."],
           "rooms": ["Asia Library", "421"],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-4",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Reading tables" },
+            { "kind": "other", "label": "Window booths" },
+            { "kind": "other", "label": "Soft seats" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 421 combines study tables, desks and window booths. The Oka Tadoku Room adds low seating for relaxed reading.",
+            "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/asia-library-reading-room/"
+          },
           "tags": ["quiet"],
           "ratings": { "official": { "vibe": 4, "quiet": 5, "light": 5 } },
           "takes": [],
@@ -200,6 +261,15 @@
           "limits": [],
           "rooms": ["Reference Reading", "Reference Room"],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-2",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Quiet study" },
+            { "kind": "other", "label": "Reading tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Long tables furnish room 200 for focused individual work. Ask at the Hatcher North desk downstairs for loan equipment.",
+            "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-reference-reading-room/"
+          },
           "tags": ["quiet"],
           "ratings": { "cozy24": { "vibe": 5, "quiet": 5, "light": 4 }, "official": { "vibe": 5, "quiet": 5, "light": 4 } },
           "takes": [
@@ -226,6 +296,15 @@
           "limits": ["Library staff work right next to it, and the walls don’t reach the ceiling, so voices carry."],
           "rooms": ["International Studies", "110"],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-1",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Reading tables" },
+            { "kind": "other", "label": "Lounge chairs" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 110 has movable tables for solo or group work and a pair of armchairs.",
+            "url": "https://lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/international-studies-reading-room/"
+          },
           "tags": ["quiet"],
           "ratings": { "official": { "vibe": 4, "quiet": 4, "light": 4 } },
           "takes": [],
@@ -248,6 +327,15 @@
           "setup": "One desk, one chair and one window per carrel. Most have no door, and none are soundproof.",
           "limits": ["Floor 3’s 92 carrels need a booking, up to 4 hours a day.", "Some carrels are set aside for researchers and for students with accommodations."],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-south-floors",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Quiet study" },
+            { "kind": "other", "label": "Walk-in carrels" }
+          ],
+          "amenitiesNote": {
+            "about": "Use the perimeter carrels on Hatcher South floors 4 and 5.",
+            "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-south-open-carrels/"
+          },
           "tags": ["quiet"],
           "ratings": { "themich24": { "seats": 5, "quiet": 5, "outlets": 4 }, "gems26": { "quiet": 5 } },
           "takes": [
@@ -264,7 +352,42 @@
           "limits": ["Exhibits and talks run in the first-floor Gallery, so it can get busy."],
           "rooms": ["Lobby"],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/hatcher-library-north-floors/floor-1",
+          "setup": "The Diag-side entrance lobby has very little work seating.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Information desk" },
+            { "kind": "other", "label": "Short-stop seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The Diag entrance has limited work seating and gives access to the North Information Services Desk. Pick up eligible equipment loans at the desk.",
+            "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/hatcher-north-information-services-desk/"
+          },
           "tags": ["talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "hatcher-floor6-study",
+          "name": "Hatcher South Floor 6 Study Seating",
+          "where": "Hatcher South, sixth floor outside the Special Collections Research Center.",
+          "about": "Window-side tables and lounge chairs make this a quiet spot for reading or laptop work. The windows look toward the Law Quad and Michigan Stadium.",
+          "setup": "Rows of window-side tables provide most of the seats. Lounge chairs are also available.",
+          "rooms": ["660"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Window tables" },
+            { "kind": "other", "label": "Lounge chairs" },
+            { "kind": "other", "label": "Step-free access" }
+          ],
+          "amenitiesNote": {
+            "about": "Choose a window worktable or an armchair outside room 660. The Library lists the area as wheelchair accessible.",
+            "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-floor-6/"
+          },
+          "sources": [
+            { "label": "U-M Library’s sixth-floor study space", "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/hatcher-floor-6/" },
+            { "label": "Hatcher building hours", "url": "https://www.lib.umich.edu/locations-and-hours/hatcher-library/" }
+          ],
+          "tags": ["quiet"],
           "ratings": {},
           "takes": []
         }
@@ -295,6 +418,15 @@
           { "days": "Mon-Fri", "open": "00:00", "close": "08:00", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "The library provides computing, MPrint, and flatbed scanning. U-M’s print guide lists guest access and printing options.", "url": "https://www.lib.umich.edu/visit-and-study/computing-and-technology/printing-scanning-copying/" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "The lobby desk lends laptop and phone chargers, laptop locks, adapters, headphones, sensory kits, and weighted lap pads. Some items can be borrowed for a day.", "url": "https://www.lib.umich.edu/find-borrow-request/borrow-and-return/check-out-special-items-and-equipment/" },
+        { "kind": "reflection", "about": "B144 is in the basement. Bring an MCard and check the building’s hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "lactation", "label": "Student parent and caregiver room", "about": "B002 is a child-friendly study room with a whiteboard. Access is by keycode for members of Michigan Caregivers and Student Parents. Email studentparents@umich.edu for access.", "url": "https://lib.umich.edu/visit-and-study/study-spaces/student-parent-and-caregiver-study-room/" },
+        { "kind": "study-rooms", "label": "Making and study rooms", "about": "The Design Lab supports project work.", "url": "https://www.lib.umich.edu/locations-and-hours/shapiro-library/" },
+        { "kind": "study-rooms", "label": "Shapiro group study rooms", "about": "Floor 2 and Clark Commons on floor 3. 4–9 seats per room, adjustable tables, whiteboards, selected displays. Who can use it: U-M MCard for check-in. Book up to 7 days ahead. Limits are 3 hours a day and 9 hours in a rolling week. Check in at a first-floor information desk. The library lists first-come hours from midnight to 8 a.m. Sunday through Thursday.", "url": "https://umich.libcal.com/spaces?c=0&gid=5040&lid=2761" },
+        { "kind": "study-rooms", "label": "Soundproof booths", "about": "Floor 1 study area and floor 3 Clark Commons. Individual call booths, including one accessible booth on floor 3. Who can use it: U-M MCard for reservation check-in. Choose a soundproof booth in LibCal up to 7 days ahead. Check in at a first-floor desk for reservations. The published room and booth limits are 3 hours per day and 9 hours per week.", "url": "https://umich.libcal.com/spaces?c=0&gid=5040&lid=2761" }
+      ],
       "sources": [
         { "label": "Library hours", "url": "https://lib.umich.edu/locations-and-hours/hours-view" },
         { "label": "Book a group room", "url": "https://lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/shapiro-bookable-study-rooms/" }
@@ -319,6 +451,15 @@
           "limits": [],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/shapiro-library-floors/floor-4",
           "busy": "Seats go fast during midterms and finals.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Window desks" },
+            { "kind": "other", "label": "Low-noise study" }
+          ],
+          "amenitiesNote": {
+            "about": "Fourth-floor window nooks have work-height tables. The Library also lists an all-gender restroom on this floor.",
+            "url": "https://lib.umich.edu/visit-and-study/study-spaces/low-noise-study-spaces/shapiro-floor-4/"
+          },
           "tags": ["quiet"],
           "ratings": { "hcguide": { "seats": 4 }, "themich24": { "seats": 4, "quiet": 4, "outlets": 4 }, "blog24": { "quiet": 4 } },
           "takes": [
@@ -348,6 +489,16 @@
           "rooms": ["PIE Space", "3100"],
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/shapiro-library-floors",
           "busy": "Seats go fast during midterms and finals.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Open tables" },
+            { "kind": "other", "label": "Whiteboards" },
+            { "kind": "other", "label": "Clark Commons" }
+          ],
+          "amenitiesNote": {
+            "about": "Use the shared tables and lounge seats on floors 1–3. The Library lists whiteboards in the open first- and second-floor areas.",
+            "url": "https://www.lib.umich.edu/visit-and-study/study-spaces/find-study-space/"
+          },
           "tags": ["talk", "food"],
           "ratings": { "hcguide": { "seats": 4, "quiet": 2 }, "themich24": { "seats": 4, "outlets": 4, "light": 4 }, "blog24": { "quiet": 2 }, "daily26": { "vibe": 3, "outlets": 4 } },
           "takes": [
@@ -382,6 +533,15 @@
               { "days": "Fri", "open": "08:00", "close": "17:00" }
             ]
           },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Round tables" },
+            { "kind": "other", "label": "Window counter" },
+            { "kind": "other", "label": "Lounge seats" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1L01 has small work tables and a seated window counter alongside chairs and sofas."
+          },
           "tags": ["talk", "food"],
           "ratings": { "official": { "quiet": 2, "light": 4 } },
           "takes": [],
@@ -404,7 +564,12 @@
           { "days": "Sun", "open": "09:00", "close": "02:00", "closeDaysLater": 1 }
         ]
       },
-      "perks": ["Fourth floor: massage chairs in the Wellness Zone (MCard), and sometimes free food."],
+      "amenities": [
+        { "kind": "other", "label": "Massage chairs", "about": "In the Wellness Zone on the fourth floor. It takes an MCard, and sometimes there's free food." },
+        { "kind": "other", "label": "Study seating and food", "about": "Floor 1 has quiet and conversational options. The food court and casual study seating are on the ground level. Floor 2 houses IdeaHub.", "url": "https://uunions.umich.edu/spaces-places/" },
+        { "kind": "printing", "about": "IdeaHub room 2002 has black-and-white, color and tabloid printing and scanning. ITS lists the site as public during its hours.", "url": "https://its.umich.edu/sites/node/3354" },
+        { "kind": "reflection", "about": "The fourth-floor room has prayer rugs, dividers and nearby foot washing. Campus Student Life lists an MCard requirement during building hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [
         { "label": "Union hours", "url": "https://uunions.umich.edu/union/" },
         { "label": "Lounges", "url": "https://uunions.umich.edu/spaces-places/" },
@@ -418,6 +583,15 @@
           "about": "Comfortable chairs, tables and good lighting, and open as late as the building. The easy answer for a late night.",
           "setup": "Comfortable chairs and tables.",
           "rooms": ["Study Lounge"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Quiet study" },
+            { "kind": "other", "label": "Work tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Tables and chairs inside the State Street entrance support silent individual work.",
+            "url": "https://uunions.umich.edu/spaces-places/"
+          },
           "tags": ["quiet", "food"],
           "ratings": { "hcguide": { "seats": 3 }, "official": { "light": 4 } },
           "takes": [
@@ -456,6 +630,17 @@
           "hoursStatus": "unconfirmed",
           "hoursNote": "These are the hours its rooms can be booked. Nothing official gives separate hours for the open area.",
           "busy": "A bit noisy and full in the afternoon.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Coworking tables" },
+            { "kind": "other", "label": "Booths" },
+            { "kind": "printing", "label": "Printing" },
+            { "kind": "printing", "label": "Scanning" }
+          ],
+          "amenitiesNote": {
+            "about": "Level 2 shared tables, high-tops and booths serve student organization work. ITS lists black-and-white, color and tabloid printing and scanning at IdeaHub room 2002.",
+            "url": "https://its.umich.edu/sites/node/3354"
+          },
           "tags": ["talk", "food"],
           "ratings": {},
           "takes": [],
@@ -473,11 +658,109 @@
           "setup": "Soft seating around a fireplace.",
           "rooms": ["Willis Ward", "Ward Lounge"],
           "photoPage": "https://alumni.umich.edu/michigan-alum/re-union/",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Low tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Sofas and armchairs are arranged around low tables near the State Street entrance.",
+            "url": "https://uunions.umich.edu/michigan-union-walking-tour/"
+          },
           "tags": ["talk", "food"],
           "ratings": { "hcguide": { "seats": 4 } },
           "takes": [
             { "by": "hcguide", "text": "The Union has plenty of couches and tables across its floors. 9 out of 10 for finding a seat." }
           ]
+        },
+        {
+          "id": "union-south-lounge",
+          "name": "South Lounge",
+          "where": "First floor, through the Willis Ward Lounge near the State Street entrance.",
+          "about": "Upholstered seats, small tables, and a fireplace make this a good spot for reading or work between classes. The room sits off the main path into the courtyard.",
+          "setup": "Most seating is in upholstered chairs and sofas by small, low surfaces.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Fireplace" }
+          ],
+          "amenitiesNote": {
+            "about": "Upholstered chairs and sofas cluster near the fireplace and small tables.",
+            "url": "https://uunions.umich.edu/michigan-union-walking-tour/"
+          },
+          "sources": [
+            { "label": "University Unions walking tour", "url": "https://uunions.umich.edu/michigan-union-walking-tour/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "union-mug-dining",
+          "name": "MUG Dining Area",
+          "where": "Michigan Union ground level, around the food counters.",
+          "about": "Shared dining tables make this a useful stop for lunch and a short laptop session. Expect the most conversation and foot traffic around meals.",
+          "setup": "The food-court seats are primarily at dining tables with knee room.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Dining tables" },
+            { "kind": "other", "label": "Food counters" }
+          ],
+          "amenitiesNote": {
+            "about": "Ground-floor tables can fit lunch and laptop work. The dining area is busiest around meals.",
+            "url": "https://uunions.umich.edu/dining/"
+          },
+          "sources": [
+            { "label": "Ground-floor tour", "url": "https://uunions.umich.edu/michigan-union-walking-tour/" },
+            { "label": "Current food options", "url": "https://uunions.umich.edu/eat/" }
+          ],
+          "tags": ["talk", "food"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "union-mug-study",
+          "name": "MUG Study Lounge",
+          "where": "Michigan Union ground level, in the shared seating near the shops and food court.",
+          "about": "Use the ground-floor seating for short laptop sessions or an informal meetup. People pass through to reach the shops and restaurants. For a silent session, the Union’s Quiet Study Lounge is one floor up.",
+          "amenities": [
+            { "kind": "other", "label": "Drop-in seating" },
+            { "kind": "other", "label": "Nearby food" }
+          ],
+          "amenitiesNote": {
+            "about": "Ground-level seating is in the shared area by the shops and food court. The Quiet Study Lounge is one level up.",
+            "url": "https://uunions.umich.edu/michigan-union-walking-tour/"
+          },
+          "sources": [
+            { "label": "University Unions ground-floor tour", "url": "https://uunions.umich.edu/michigan-union-walking-tour/" },
+            { "label": "Ground-level seating listing", "url": "https://campusinvolvement.umich.edu/sorc/article/table-tents-locations" }
+          ],
+          "tags": ["talk", "food"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "union-courtyard",
+          "name": "All-Season Courtyard",
+          "where": "First floor, under the glass roof across from the South Lounge.",
+          "about": "Open tables and soft seating work for group study or a laptop break near Sweetwaters. Expect conversation and more activity when the Union hosts a program.",
+          "setup": "The courtyard has pull-under café tables and clusters of lounge chairs.",
+          "limits": ["Union programs can take over the tables."],
+          "amenities": [
+            { "kind": "other", "label": "Café tables" },
+            { "kind": "other", "label": "Lounge chairs" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "Look for table and lounge seating under the glass ceiling. Program setups can change the supply of tables.",
+            "url": "https://uunions.umich.edu/spaces-places/"
+          },
+          "sources": [
+            { "label": "University Unions walking tour", "url": "https://uunions.umich.edu/michigan-union-walking-tour/" }
+          ],
+          "tags": ["talk", "food"],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -500,6 +783,11 @@
         "minutes": null,
         "note": "The doors lock at 6pm, but if you’re already inside you can keep studying. Step out and you’re locked out. This is a student tip. Officially, after-hours access is for Public Health people."
       },
+      "amenities": [
+        { "kind": "other", "label": "Open study and food", "about": "SPH I has open seating near 2610, the Crossroads market on floor 1, and microwaves and refrigerators in the north-end tower kitchenettes on floors 3–7. SPH II has an open study area by G020.", "url": "https://sph.umich.edu/about/facilities.html" },
+        { "kind": "reflection", "about": "SPH II room 1236 is on floor 1 and has seating and a divider. Building entry can require SPH authorization after public hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "study-rooms", "label": "SPH II Quiet Room", "about": "Room 1535. Private space for interviews and video calls. Who can use it: School of Public Health students. Email Student Affairs at sph.studentaffairs.requests@umich.edu. The room also hosts GSI office hours.", "url": "https://teamdynamix.umich.edu/TDClient/105/Portal/Requests/Service/1915/SPH-Facilities-Room-Reservations" }
+      ],
       "sources": [{ "label": "SPH facilities and lounges", "url": "https://sph.umich.edu/about/facilities.html" }],
       "spots": [
         {
@@ -508,6 +796,15 @@
           "where": "SPH1 tower, north end of floors 3 to 7. There’s also open seating near room 2610.",
           "about": "Lounges with kitchenettes on five floors in a row, so if one is full you can try the next level up.",
           "setup": "Open seating, with a kitchenette on each floor.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Window seating" },
+            { "kind": "other", "label": "Kitchenette" }
+          ],
+          "amenitiesNote": {
+            "about": "The shared north-end lounges on floors 3–7 have kitchenettes with microwaves and refrigerators for the SPH community.",
+            "url": "https://sph.umich.edu/about/facilities.html"
+          },
           "tags": ["quiet"],
           "ratings": {},
           "takes": []
@@ -519,7 +816,61 @@
           "about": "The school’s main student lounge.",
           "limits": ["It’s meant for Public Health students first."],
           "rooms": ["1627"],
+          "amenities": [{ "kind": "other", "label": "Student lounge" }],
+          "amenitiesNote": {
+            "about": "Room 1627 is a dedicated study and break area off SPH I Crossroads.",
+            "url": "https://sph.umich.edu/about/facilities.html"
+          },
           "tags": ["talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "sph-crossroads",
+          "name": "SPH I Crossroads First-floor Seating",
+          "where": "First floor, 1415 Washington Heights. Follow the curved lobby corridor toward the market.",
+          "about": "The Crossroads is the main shared area on this side of the building. It suits short laptop sessions or working over lunch. Michigan Public Health lists Market Twenty 4 Seven on this level.",
+          "setup": "The café seating is mainly dining tables and chairs.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Dining tables" },
+            { "kind": "other", "label": "Market" }
+          ],
+          "amenitiesNote": {
+            "about": "Find the shared tables and the Market Twenty 4 Seven near the main SPH I corridor.",
+            "url": "https://sph.umich.edu/about/facilities.html"
+          },
+          "tags": ["food"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "sph-2610-seating",
+          "name": "SPH I Second-floor Study Seating",
+          "where": "Second floor, in the open area near room 2610.",
+          "about": "Drop-in seating for studying, taking a break, or working with a classmate. Use 2610 as the wayfinding landmark for the shared area. The floor numbering puts the seating in the Crossroads and Tower part of SPH I.",
+          "rooms": ["2610"],
+          "amenities": [{ "kind": "other", "label": "Open study seating" }],
+          "amenitiesNote": {
+            "about": "The open area near SPH I room 2610 is a drop-in option for individual and small-group study.",
+            "url": "https://sph.umich.edu/about/facilities.html"
+          },
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "sph2-g020-seating",
+          "name": "SPH II Ground-floor Study Seating",
+          "where": "Ground level, near room G020 on the Washington Heights side of 1420 Washington Heights.",
+          "about": "SPH identifies this as open space for independent work or informal collaboration. Use G020 to find the surrounding shared seating.",
+          "rooms": ["G020"],
+          "amenities": [{ "kind": "other", "label": "Open study seating" }],
+          "amenitiesNote": {
+            "about": "Use G020 as the landmark for the ground-floor shared seating.",
+            "url": "https://sph.umich.edu/about/facilities.html"
+          },
+          "tags": [],
           "ratings": {},
           "takes": []
         }
@@ -541,6 +892,9 @@
         "minutes": 120,
         "note": "Posted hours end at 5pm, but it’s usually usable for a couple more hours."
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The second-floor balcony is the study area recorded here. Its current setup is unverified." }
+      ],
       "sources": [{ "label": "Career Center hours", "url": "https://careercenter.umich.edu/content/campus-interview-visitor-information" }],
       "spots": [
         {
@@ -556,6 +910,10 @@
             ]
           },
           "about": "A smaller, easy-to-miss spot near the Union. If it’s taken, the Union is the backup.",
+          "amenities": [{ "kind": "other", "label": "Balcony seating" }],
+          "amenitiesNote": {
+            "about": "Look for the second-floor balcony."
+          },
           "tags": [],
           "ratings": {},
           "takes": []
@@ -579,6 +937,12 @@
           { "days": "Sat", "open": "08:00", "close": "23:30", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "The Fishbowl is in the ground-floor junction of Angell, Mason and Haven. ITS lists Windows workstations, scanning, and black-and-white, color, tabloid and poster printing.", "url": "https://its.umich.edu/sites/node/3224" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "The LSA Technology Services checkout desk is in G155 Angell. See the Technology Library for equipment such as adapters or cameras, eligibility and online requests.", "url": "https://lsa.umich.edu/technology-services/services/equipment-loans-reservations/technology-library.html" },
+        { "kind": "computers", "label": "Honors computing", "about": "The Perlman Honors Commons in Mason G421 has Mac workstations and black-and-white printing. Ask the department about access.", "url": "https://its.umich.edu/sites/node/3385" },
+        { "kind": "reflection", "about": "Haven room 1506 is on floor 1. Student Life lists MCard access and movable partitions.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -597,11 +961,66 @@
           },
           "hoursNote": "Weekend opening is from a 2024 student guide. The rest matches the building’s door hours.",
           "busy": "Popular and noisy during the day.",
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "printing", "label": "Printing" },
+            { "kind": "printing", "label": "Scanning" }
+          ],
+          "amenitiesNote": {
+            "about": "The Angell Hall Courtyard computing site has desktop workstations. Check ITS for software and its current printing and scanning options.",
+            "url": "https://its.umich.edu/sites/node/3224"
+          },
           "tags": ["talk"],
           "ratings": { "themich24": { "seats": 3, "quiet": 2, "outlets": 4 } },
           "takes": [
             { "by": "themich24", "text": "Loud and sometimes busy, with partitioned desks, tables and couches." }
           ]
+        },
+        {
+          "id": "angell-state-lobby",
+          "name": "Angell Hall State Street Lobby",
+          "where": "First floor, immediately inside the State Street doors at 435 S State St.",
+          "about": "Angell Hall’s front lobby has upholstered chairs, sofas, and small surfaces for reading or a laptop. The columns and coffered ceiling make it easy to recognize. Expect foot traffic around class changes.",
+          "setup": "Upholstered seating and low or side tables dominate the front lobby.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Small tables" }
+          ],
+          "amenitiesNote": {
+            "about": "The State Street lobby has armchairs and sofas near small tables. The Fishbowl is the separate computing area."
+          },
+          "sources": [
+            { "label": "State Street lobby and stairs", "url": "https://public.websites.umich.edu/~wayfind/buildings/angellhall/angarch/angellhall_archcues.htm" },
+            { "label": "History Department photo of the 2022 lounge setup", "url": "https://lsa.umich.edu/content/dam/history-assets/historydocs/History_Matters_2022.pdf#page=13" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "mason-honors-lounge",
+          "name": "LSA Honors Program Lounge",
+          "where": "Mason Hall, first floor, room 1330, 419 S State St.",
+          "about": "The lounge inside the Honors Program office is listed as a low-noise space for quiet work between classes.",
+          "limits": ["It’s inside the Honors office, so ask the program about access before you go."],
+          "rooms": ["1330"],
+          "doors": {
+            "regular": [{ "days": "Mon-Fri", "open": "08:30", "close": "16:30", "entry": "lsa-honors" }]
+          },
+          "amenities": [{ "kind": "other", "label": "Low-noise lounge" }],
+          "amenitiesNote": {
+            "about": "ITS lists low noise and limited access. Ask the Honors Program about lounge access and the current furniture or equipment.",
+            "url": "https://its.umich.edu/sites/node/3331"
+          },
+          "sources": [
+            { "label": "LSA Honors contact", "url": "https://lsa.umich.edu/honors/about-us/contact-us.html" },
+            { "label": "Honors lounge listing", "url": "https://its.umich.edu/sites/node/3331" }
+          ],
+          "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -622,6 +1041,10 @@
           { "days": "Sun", "open": "09:00", "close": "22:00", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "Look for booths and large work tables along the upper-floor public circulation areas.", "url": "https://mguide.app/building/central-campus-classroom-building/" },
+        { "kind": "reflection", "about": "Room 2510 is on floor 2. It has a bench, cabinet and prayer mats. Bring an MCard.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -631,6 +1054,15 @@
           "about": "New building with big windows, booths, tables and single desk-chairs. Best in the evening or between class changes.",
           "setup": "Booths, tables and single desk-chairs.",
           "busy": "Noisy when lectures let out.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Study booths" },
+            { "kind": "other", "label": "Shared tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Open seating on the upper floors includes booths and large work tables. The reflection room is separate on floor 2.",
+            "url": "https://mguide.app/building/central-campus-classroom-building/"
+          },
           "tags": ["talk"],
           "ratings": { "mrads25": { "vibe": 4, "quiet": 3 }, "gems26": { "light": 4 } },
           "takes": [
@@ -657,6 +1089,11 @@
           { "days": "Sat-Sun", "open": "11:00", "close": "19:00" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "Windows Lounge on floor 3 has open seating. Floors 4–6 have smaller nooks. Ask at the floor 3 Welcome Desk to use an unoccupied floor 6 boardroom.", "url": "https://palmercommons.umich.edu/article/places-study" },
+        { "kind": "computers", "label": "Computing and printing", "about": "ITS lists Mac and Windows computers in 3021 and black-and-white and color printing in 3025. Both are on floor 3.", "url": "https://its.umich.edu/sites/node/3381" },
+        { "kind": "reflection", "about": "Room 3024 has ottomans and yoga mats. Ask the Welcome Desk for assistance when the room is locked.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [
         { "label": "Palmer Commons hours", "url": "https://palmercommons.umich.edu/" },
         { "label": "Places to study", "url": "https://palmercommons.umich.edu/article/places-study" },
@@ -680,6 +1117,15 @@
           "setup": "Small nooks rather than big tables.",
           "limits": ["It’s a conference center, so events share the building."],
           "photoPage": "https://palmercommons.umich.edu/article/places-study",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Lounge seats" },
+            { "kind": "other", "label": "Carrels" }
+          ],
+          "amenitiesNote": {
+            "about": "Look on floors 4 and 5 for soft seating and on floor 6 for individual work surfaces.",
+            "url": "https://palmercommons.umich.edu/article/places-study"
+          },
           "tags": ["quiet", "talk"],
           "ratings": { "hcunder": { "light": 5 }, "gems26": { "quiet": 3 } },
           "takes": [
@@ -701,6 +1147,11 @@
             ]
           },
           "about": "A large lounge for studying alone or with a group.",
+          "amenities": [{ "kind": "other", "label": "Open study seating" }],
+          "amenitiesNote": {
+            "about": "The entrance-level seating is on floor 1. For a larger seating area, the Windows Lounge is on floor 3.",
+            "url": "https://palmercommons.umich.edu/article/places-study"
+          },
           "tags": ["quiet", "talk"],
           "ratings": { "gems26": { "quiet": 3 } },
           "takes": [
@@ -723,6 +1174,15 @@
           "setup": "Meeting rooms. Rooms 1 to 3 seat 14 to 16.",
           "limits": ["You can’t use a room that has an event in it. Ask at the third-floor Welcome Desk first.", "First come, first served, so you can’t hold one."],
           "rooms": ["Boardroom"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Group tables" },
+            { "kind": "other", "label": "Desk check" }
+          ],
+          "amenitiesNote": {
+            "about": "The first-come rooms have conference tables. Ask the Welcome Desk on floor 3 whether one is free before heading up.",
+            "url": "https://palmercommons.umich.edu/article/places-study"
+          },
           "tags": ["talk"],
           "ratings": {},
           "takes": []
@@ -739,6 +1199,14 @@
       "elevators": "From the Tappan Avenue entrance, follow the hall straight, then right. From the East entrance, it’s an immediate left.",
       "pin": [42.27257, -83.73765],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "07:00", "close": "22:00", "entry": "mcard" }] },
+      "amenities": [
+        { "kind": "other", "label": "Study seating and research", "about": "The Winter Garden has shared work tables. Kresge Library Services in K4511 has in-person research help, table seating and an in-house Bloomberg terminal.", "url": "https://rossweb.bus.umich.edu/kresge-library/visit-study/" },
+        { "kind": "printing", "label": "Printing", "about": "Ross IT lists student Follow Me printers on multiple levels, including the lower-level study room corridor.", "url": "https://rossweb.bus.umich.edu/ross-it/student-services/followyou-printer-locations/" },
+        { "kind": "lockers", "label": "Student lockers", "about": "Ross students can rent lockers as available. Some degree programs have priority. Use the iMpact locker page or email Rosslockers@umich.edu.", "url": "https://rossweb.bus.umich.edu/ross-operations/our-services/" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "U-M email holders can borrow RecRe items at the Winter Garden Welcome Desk and Kresge K1540. Ross lists what is available and how to check it out.", "url": "https://rossweb.bus.umich.edu/ross-operations/2026/03/30/recre-boxes-now-available-at-michigan-ross/" },
+        { "kind": "reflection", "about": "Room K1540P is on the first floor of Kresge. The campus directory lists public access.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "study-rooms", "label": "Ross student study rooms", "about": "Ross School of Business complex. Individual or group workrooms, depending on room. Who can use it: Ross community with iMpact study room access. Sign in to iMpact and open Student Study Room Reservations or My Room Reservations. The portal shows the available rooms and times.", "url": "https://www.bus.umich.edu/go" }
+      ],
       "sources": [{ "label": "Ross building hours", "url": "https://michiganross.umich.edu/about/building-hours" }],
       "spots": [
         {
@@ -747,6 +1215,17 @@
           "where": "The big atrium off the Tappan Avenue entrance.",
           "about": "Bright, busy and energetic. Good people-watching, less good for silence. Same hours every day, weekends included.",
           "busy": "Packed at peak class times.",
+          "setup": "Shared study tables and café-style tables have many pull-under seats. The long sofa banks also offer lounge seating.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Tables" },
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Welcome Desk" }
+          ],
+          "amenitiesNote": {
+            "about": "Use the shared tables, café seating and sofas. The Welcome Desk near the Tappan entrance is a pickup point for U-M RecRe item loans.",
+            "url": "https://rossweb.bus.umich.edu/ross-operations/2026/03/30/recre-boxes-now-available-at-michigan-ross/"
+          },
           "tags": ["talk", "food"],
           "ratings": { "hcguide": { "seats": 2, "vibe": 4, "quiet": 2 }, "themich24": { "seats": 2, "outlets": 4, "light": 4 } },
           "takes": [
@@ -771,6 +1250,12 @@
           { "days": "Sat-Sun", "open": "10:00", "close": "24:00" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The center has individual desks on floor 1, conversational lounges and outdoor tables on the roof deck.", "url": "https://trotter.umich.edu/about/visit-tour" },
+        { "kind": "printing", "label": "Printing", "about": "ITS lists black-and-white printing in room 2002 with limited access. Ask Trotter staff about using it.", "url": "https://its.umich.edu/sites/node/3457" },
+        { "kind": "lockers", "label": "Organization lockers", "about": "Lockers in the second-floor student organization lounge are assigned through Trotter’s policy for eligible registered groups.", "url": "https://trotter.umich.edu/article/student-organization-locker-policy" },
+        { "kind": "reflection", "label": "Reflection rooms", "about": "Large and small reflection spaces on floor 1 have mats and places to sit. See the room guide for use and group requests.", "url": "https://trotter.umich.edu/article/rooms-reservable-students-and-student" }
+      ],
       "sources": [{ "label": "Trotter hours", "url": "https://trotter.umich.edu/" }],
       "spots": [
         {
@@ -780,7 +1265,112 @@
           "about": "Community lounges for studying, meeting and eating, open to midnight all week.",
           "limits": ["Events can take over the lounges."],
           "rooms": ["Sankofa", "Lounge"],
+          "setup": "Most seating is made up of sofas, armchairs, and low or side tables.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Small tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Armchairs and sofas beside the activism timeline suit reading or informal group work. Programs can use the space.",
+            "url": "https://trotter.umich.edu/about/visit-tour"
+          },
           "tags": ["talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "trotter-stair-seating",
+          "name": "Main Stair Seating",
+          "where": "Trotter Multicultural Center, first floor, at the foot of the main stair.",
+          "about": "Low upholstered seating beside the patterned stair wall works for reading or waiting between classes. It sits along a through-route, with fewer work surfaces than the other lounges.",
+          "setup": "Benches and low upholstered seats cluster around coffee tables.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Coffee tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Low seats at the foot of the main stairs are best for short sessions with a book. This is a main walking route."
+          },
+          "sources": [
+            { "label": "Trotter’s first-floor seating photo", "url": "https://trotter.umich.edu/article/trotter-multicultural-center-building-design" },
+            { "label": "Visiting the Trotter building", "url": "https://trotter.umich.edu/about/visit-tour" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "trotter-quiet-study",
+          "name": "Quiet Study Cubicles",
+          "where": "Trotter Multicultural Center, first floor, room 1065.",
+          "about": "Individual cubicles give you a defined workspace for reading or focused laptop work. The student staff tour points out these desks as the quieter option among the building’s study areas.",
+          "setup": "The cubicles each have a desk surface with room for a chair underneath.",
+          "rooms": ["1065"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Individual desks" },
+            { "kind": "other", "label": "Privacy dividers" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1065 has cubicles for focused work. The reflection rooms are separate first-floor spaces.",
+            "url": "https://trotter.umich.edu/about/visit-tour"
+          },
+          "sources": [
+            { "label": "Trotter public access and study space", "url": "https://trotter.umich.edu/frequently-asked-questions" }
+          ],
+          "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "trotter-student-org",
+          "name": "Student Organization Lounge",
+          "where": "Trotter Multicultural Center, second floor, room 2025.",
+          "about": "An upstairs lounge for homework or a casual meetup. The bank of lockers serves registered student organizations and makes the room recognizable from the tour.",
+          "setup": "Full-height movable tables and chairs take up most of the lounge.",
+          "rooms": ["2025"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Movable work tables" },
+            { "kind": "lockers", "label": "Organization lockers" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 2025 has group tables. The locker application is for eligible registered student organizations.",
+            "url": "https://trotter.umich.edu/article/student-organization-locker-policy"
+          },
+          "sources": [
+            { "label": "Room 2025 and locker information", "url": "https://trotter.umich.edu/article/student-organization-locker-policy" }
+          ],
+          "tags": ["talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "trotter-roof-deck",
+          "name": "Roof Garden Deck",
+          "where": "Trotter Multicultural Center, upstairs outdoor terrace.",
+          "about": "Open-air tables and chairs give students a spot to read or meet outside. Availability depends on weather and reservations. Trotter lists this as a student-only space.",
+          "setup": "Most seats are at outdoor dining-height tables.",
+          "limits": [
+            "It depends on the weather, and groups can reserve it.",
+            "Trotter lists it as a student-only space."
+          ],
+          "outdoors": true,
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Outdoor tables" },
+            { "kind": "other", "label": "Student access" }
+          ],
+          "amenitiesNote": {
+            "about": "The deck has dining-height tables. Ask the front desk about closures for weather or scheduled use.",
+            "url": "https://trotter.umich.edu/article/room-information"
+          },
+          "sources": [
+            { "label": "Deck access and room information", "url": "https://trotter.umich.edu/article/rooms-reservable-students-and-student" }
+          ],
+          "tags": [],
           "ratings": {},
           "takes": []
         }
@@ -803,6 +1393,9 @@
         ]
       },
       "doorNote": "On weekends only the West Atrium doors are open, on museum hours.",
+      "amenities": [
+        { "kind": "other", "label": "Study seating and café", "about": "The museum atrium has tables near Darwin’s. The BSB window alcoves are on research connectors, with access varying by floor.", "url": "https://ummnh.umich.edu/visit" }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -813,9 +1406,40 @@
           "setup": "Café and atrium tables.",
           "limits": ["Expect museum visitors on weekends."],
           "rooms": ["Atrium", "Darwin’s", "Darwin's"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Café" },
+            { "kind": "other", "label": "Dining tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Darwin’s and the adjacent atrium tables serve the museum side. Check the café’s operating hours before counting on food service.",
+            "url": "https://ummnh.umich.edu/visit"
+          },
           "tags": ["talk", "food"],
           "ratings": { "mrads25": { "vibe": 4 } },
           "takes": [{ "by": "mrads25", "text": "Tables look out at the dinosaur bones, with snacks right there." }]
+        },
+        {
+          "id": "bsb-window-nooks",
+          "name": "BSB Window Nooks",
+          "where": "Biological Sciences Building, in the glazed connections between the research towers at 1105 N University Ave.",
+          "about": "U-M describes small coffee nooks along the windowed links between towers. Daylight and a perch by the glass make an accessible nook useful for reading or a short laptop session.",
+          "limits": ["Some floors are secured research space that needs a BSB-authorized MCard."],
+          "amenities": [
+            { "kind": "other", "label": "Window alcoves" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "The alcoves are on the glazed links between research towers.",
+            "url": "https://lsa.umich.edu/content/dam/lsa-site-assets/images/images/News/2018-fall/fall_magazine/PDFs/18Fall-LSAMagazine-web.pdf#page=44"
+          },
+          "sources": [
+            { "label": "LSA’s description of the window alcoves", "url": "https://lsa.umich.edu/content/dam/lsa-site-assets/images/images/News/2018-fall/fall_magazine/PDFs/18Fall-LSAMagazine-web.pdf#page=44" },
+            { "label": "BSB research-area door and elevator access", "url": "https://umaec.umich.edu/wp-content/uploads/2020/06/Website-Building-User-Manual-BSB-Example.pdf#page=32" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -829,7 +1453,7 @@
       "calendar": ["1000211"],
       "elevators": "From the Main entrance, it’s down the second hallway on the left.",
       "pin": [42.27793, -83.73901],
-      "doorNote": "The west entrance is for research participants, so use the main one by the Diag.",
+      "doorNote": "The west entrance is for research participants, so use the main one by the Diag. Kinesiology PhD students, faculty and staff have 24-hour MCard access.",
       "doors": {
         "regular": [
           { "days": "Mon-Fri", "open": "07:30", "close": "17:00" },
@@ -838,6 +1462,10 @@
           { "days": "Thu", "open": "17:00", "close": "21:00", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "Use the second-floor common area above the atrium during posted building hours.", "url": "https://www.kines.umich.edu/about/kinesiology-building/maps-directions" },
+        { "kind": "reflection", "about": "Room 2677 is on the north side of floor 2 by Student Affairs. It has lounge seats and a prayer rug. Student Life lists a foot-washing station in an adjacent restroom.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -858,6 +1486,11 @@
           "rooms": ["2nd floor", "Second floor"],
           "photoPage": "https://tour.umich.edu/text-based/locations/school-of-kinesiology",
           "busy": "The atrium gets loud, and tables there are hard to get.",
+          "amenities": [{ "kind": "other", "label": "Common seating" }],
+          "amenitiesNote": {
+            "about": "Look for the seating above the main atrium.",
+            "url": "https://www.kines.umich.edu/about/kinesiology-building/maps-directions"
+          },
           "tags": ["talk"],
           "ratings": { "current25": { "seats": 2, "vibe": 4, "quiet": 2, "light": 4 }, "themich24": { "seats": 2, "quiet": 2, "outlets": 4, "light": 4 } },
           "takes": [
@@ -882,6 +1515,11 @@
           { "days": "Mon-Fri", "open": "18:00", "close": "22:00", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The upper-floor commons provide a mix of worktables and lounge seating." },
+        { "kind": "printing", "label": "Printing", "about": "ITS lists a black-and-white printer at 103. Bring a valid MCard and check the site’s weekday hours.", "url": "https://its.umich.edu/sites/node/3461" },
+        { "kind": "reflection", "about": "Room 653 is the reflection room. Contact the facility manager listed by Student Life for access questions.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -900,6 +1538,13 @@
           "setup": "Open common areas on several floors.",
           "limits": ["Talks and events often use the 10th floor."],
           "photoPage": "https://tour.umich.edu/text-based/locations/weiser-hall",
+          "amenities": [
+            { "kind": "other", "label": "Shared table" },
+            { "kind": "other", "label": "Lounge seats" }
+          ],
+          "amenitiesNote": {
+            "about": "The commons has a worktable and armchairs. The layout can vary by floor."
+          },
           "tags": [],
           "ratings": {},
           "takes": []
@@ -922,6 +1567,9 @@
           { "days": "Sat-Sun", "open": "07:00", "close": "22:00", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "Math and Psychology atriums have open tables for students across majors. The gallery also records a fourth-floor common area.", "url": "https://mguide.app/building/east-hall/" }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -938,6 +1586,57 @@
           },
           "about": "One of the few Central buildings open at 7am on weekends, so it’s a strong early Saturday option.",
           "limits": ["Seminars often meet in rooms 4088 and 4096 on this floor."],
+          "amenities": [{ "kind": "other", "label": "Common seating" }],
+          "amenitiesNote": {
+            "about": "The fourth-floor common area is distinct from the two atriums."
+          },
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "east-math-atrium",
+          "name": "Mathematics South Atrium",
+          "where": "First-floor south atrium and the upstairs Math seating on the Church Street side.",
+          "about": "The main atrium has scattered tables around the stairs. This side has plenty of daylight and works for solo reading or a small group. LSA identifies the atriums as available to all majors.",
+          "setup": "Pull-under chairs cluster at tables around the atrium stairs.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "Scattered tables by the south atrium stairs allow solo or small-group work.",
+            "url": "https://mguide.app/building/east-hall/"
+          },
+          "sources": [
+            { "label": "LSA student guide to both atriums", "url": "https://prod.lsa.umich.edu/advising/transfer-students.html" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "east-psych-atrium",
+          "name": "Psychology North Atrium",
+          "where": "First floor, north atrium on the Church Street side, room 1349.",
+          "about": "Open tables under the tall windows suit individual study or a short working session between classes. LSA describes both East Hall atriums as open to students across majors. Scheduled events can occupy the main floor.",
+          "setup": "Open full-height tables and chairs make up most of the atrium seating.",
+          "limits": ["Scheduled events can take over the main floor."],
+          "rooms": ["1349"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "Look for open tables in the north atrium. Scheduled events may change the table layout.",
+            "url": "https://mguide.app/building/east-hall/"
+          },
+          "sources": [
+            { "label": "LSA student guide to both atriums", "url": "https://prod.lsa.umich.edu/advising/transfer-students.html" },
+            { "label": "Psychology Atrium photo in the Nature Rx gallery", "url": "https://nature-rx.umich.edu/nature-rx-app/photo-gallery" }
+          ],
           "tags": [],
           "ratings": {},
           "takes": []
@@ -958,6 +1657,9 @@
           { "days": "Mon-Fri", "open": "18:00", "close": "19:30", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The documented open seating is on floor 3. Look for the hallway tables." }
+      ],
       "sources": [{ "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }],
       "spots": [
         {
@@ -966,6 +1668,10 @@
           "where": "Third floor, in the open area.",
           "about": "Open-area tables just down the street from North Quad. A quick weekday stop, not a late-night one.",
           "setup": "Open-area tables.",
+          "amenities": [{ "kind": "other", "label": "Hallway tables" }],
+          "amenitiesNote": {
+            "about": "Look for open tables on floor 3."
+          },
           "tags": [],
           "ratings": {},
           "takes": []
@@ -988,7 +1694,14 @@
           { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "education" }
         ]
       },
-      "perks": ["There may be a free soda machine."],
+      "amenities": [
+        { "kind": "other", "label": "Soda machine", "about": "There may be a free one." },
+        { "kind": "computers", "label": "Computing and printing", "about": "The Brandon Center in room 2007 has campus computing and printing.", "url": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2007-brandon-center" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "Room 2007 lends short-term equipment such as adapters and recording gear to the Marsal community. Request it online or at the front desk.", "url": "https://teamdynamix.umich.edu/TDClient/60/Portal/Requests/ServiceCatalog/Category/100/MARSAL-IT-Brandon-Center" },
+        { "kind": "lockers", "label": "Temporary lockers", "about": "Ask at the Brandon Center desk in room 2007 about a locker. The school lists them for temporary storage.", "url": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2007-brandon-center" },
+        { "kind": "reflection", "about": "Room 1213 has an armchair and white-noise machines. Use the campus directory for facility contacts.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "study-rooms", "label": "Brandon Center private workrooms", "about": "Room 2007, rooms C, D, E, F, G, H and J. Individual and group workrooms with room-specific furniture and technology. Who can use it: Marsal School affiliates. Use the Brandon Center room request service or ask at the 2007 front desk. The center recommends booking ahead when possible. Check the room descriptions for capacity and equipment.", "url": "https://teamdynamix.umich.edu/TDClient/60/Portal/Requests/ServiceCatalog/Category/100/MARSAL-IT-Brandon-Center" }
+      ],
       "sources": [
         { "label": "Marsal building hours", "url": "https://marsal.umich.edu/faq/frequently-asked-questions/general-questions/what-are-building-hours-marsal-family-school" }
       ],
@@ -1008,6 +1721,10 @@
           "about": "A large study lounge where the hallways cross.",
           "setup": "A large lounge, plus a free soda machine.",
           "limits": ["You need an MCard to get in, even during the day."],
+          "amenities": [{ "kind": "other", "label": "Common seating" }],
+          "amenitiesNote": {
+            "about": "Look for the open hallway seating where the second-floor corridors meet."
+          },
           "tags": [],
           "ratings": {},
           "takes": []
@@ -1035,6 +1752,18 @@
               { "days": "Fri", "open": "08:00", "close": "17:00" }
             ]
           },
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Booths" },
+            { "kind": "other", "label": "Displays" },
+            { "kind": "computers", "label": "Computing" },
+            { "kind": "printing", "label": "Printing" },
+            { "kind": "equipment", "label": "Loan desk" }
+          ],
+          "amenitiesNote": {
+            "about": "The public café area has power and Ethernet. Booths and the living room have group displays. The room also houses the computing area, loan desk and short-term storage lockers.",
+            "url": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2007-brandon-center"
+          },
           "tags": ["talk"],
           "ratings": { "iss25": { "vibe": 5 }, "official": { "outlets": 4 } },
           "takes": [
@@ -1051,6 +1780,15 @@
           "rooms": ["1330"],
           "photoPage": "https://marsal.umich.edu/visit",
           "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Booths" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1330 has work-height tables and booths in addition to lounge seating."
+          },
           "tags": [],
           "ratings": { "mich24week": { "seats": 5 } },
           "takes": [
@@ -1076,6 +1814,15 @@
           "photoPage": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2202-prechter-lab",
           "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "education" }] },
           "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Group tables" },
+            { "kind": "other", "label": "Movable chairs" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 2202 has large tables for working together. Check the school’s hours and scheduled use before going.",
+            "url": "https://marsal.umich.edu/rooms-floor-plans"
+          },
           "tags": [],
           "ratings": {},
           "takes": [],
@@ -1099,6 +1846,15 @@
           "rooms": ["2232", "2302"],
           "photoPage": "https://marsal.umich.edu/rooms-floor-plans/other-spaces/room-2232-mac-computer-lab",
           "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "computers", "label": "Desktop computers" },
+            { "kind": "computers", "label": "Workstations" }
+          ],
+          "amenitiesNote": {
+            "about": "Rooms 2232 and 2302 have rows of desktop stations. Scheduled classes can take priority.",
+            "url": "https://marsal.umich.edu/rooms-floor-plans"
+          },
           "tags": [],
           "ratings": {},
           "takes": [],
@@ -1124,6 +1880,9 @@
         ]
       },
       "doorNote": "Galleries are closed Mondays. The café isn’t.",
+      "amenities": [
+        { "kind": "other", "label": "Café and study seating", "about": "Use the lobby-level café tables or second-floor gallery seating during museum hours. Look up café hours separately.", "url": "https://umma.umich.edu/visit/" }
+      ],
       "sources": [
         { "label": "UMMA hours", "url": "https://umma.umich.edu/visit/" },
         { "label": "UMMA café", "url": "https://umma.umich.edu/umma-cafe/" }
@@ -1143,6 +1902,15 @@
           },
           "about": "A change of scenery for reading or lighter work.",
           "limits": ["It’s a museum first, so don’t expect desks.", "Snacks and drinks are only allowed on the first floor."],
+          "setup": "The gallery-level seating is mainly armchairs and benches with low tables.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Lounge seats" },
+            { "kind": "other", "label": "Gallery setting" }
+          ],
+          "amenitiesNote": {
+            "about": "Around the second-floor galleries, use the armchairs and low tables for reading during museum hours."
+          },
           "tags": ["quiet"],
           "ratings": {},
           "takes": []
@@ -1160,6 +1928,15 @@
               { "days": "Mon-Fri", "open": "08:00", "close": "17:00" },
               { "days": "Sat-Sun", "open": "11:00", "close": "17:00" }
             ]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Café" },
+            { "kind": "other", "label": "Dining tables" }
+          ],
+          "amenitiesNote": {
+            "about": "The first-floor café has sit-down tables for short laptop or reading sessions during museum hours.",
+            "url": "https://umma.umich.edu/visit/"
           },
           "tags": ["talk", "food"],
           "ratings": {},
@@ -1184,6 +1961,13 @@
           { "days": "Sat-Sun", "open": "08:00", "close": "22:00", "entry": "mcard" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Academic computing and media", "about": "The Language Resource Center in 1500 NQ has a computer lab and language study resources. Academic-side spaces have their own hours.", "url": "https://lsa.umich.edu/lrc/" },
+        { "kind": "printing", "label": "Academic printing", "about": "The Media Gateway has a black-and-white printer at 21C3. Check the ITS listing for access and hours.", "url": "https://its.umich.edu/sites/node/3370" },
+        { "kind": "computers", "label": "Resident computing and printing", "about": "Third-floor CLC room 3171 has Windows workstations, black-and-white printing and scanning for North Quad residents.", "url": "https://its.umich.edu/sites/node/3368" },
+        { "kind": "other", "label": "Resident study and kitchen", "about": "There are multiple lounges on the residential side and a kitchen on floor 10 near the Bowman Room.", "url": "https://housing.umich.edu/residence-hall/north-quadrangle/" },
+        { "kind": "reflection", "label": "Reflection rooms", "about": "See room 1120 by the housing tower lobby and 6423 on the academic side. The campus directory lists weekday unlocked hours, resident reservations and how to request after-hours access.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [
         { "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" },
         { "label": "Edward Said Lounge", "url": "https://connectandengage.housing.umich.edu/edward-said-multicultural-lounge/using-this-space/" }
@@ -1196,6 +1980,16 @@
           "about": "Couches and armchairs, plus some four-person tables. The basement Language Center swings from lively to silent.",
           "setup": "Couches, armchairs and some four-person tables.",
           "rooms": ["Language"],
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "other", "label": "Language resources" },
+            { "kind": "printing", "label": "Printing" }
+          ],
+          "amenitiesNote": {
+            "about": "Academic-side study includes the Language Resource Center’s lab and the Media Gateway. The Media Gateway site at 21C3 lists black-and-white printing.",
+            "url": "https://its.umich.edu/sites/node/3370"
+          },
           "tags": ["quiet"],
           "ratings": { "current25": { "vibe": 4, "quiet": 4 } },
           "takes": [{ "by": "current25", "text": "Very quiet, with comfortable couches and armchairs on the main and basement floors." }]
@@ -1210,7 +2004,133 @@
           "rooms": ["Said"],
           "doors": { "regular": [{ "days": "Sun-Sat", "open": "10:00", "close": "24:00", "entry": "north-quad" }] },
           "hoursNote": "These are the lounge’s posted hours. The study rooms may differ.",
+          "amenities": [{ "kind": "study-rooms", "label": "Enclosed study rooms" }],
+          "amenitiesNote": {
+            "about": "The rooms are near the Edward Said Lounge. Ask the North Quad Community Center about current access and availability.",
+            "url": "https://housing.umich.edu/residence-hall/north-quadrangle/"
+          },
           "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "nq-edward-said",
+          "name": "Edward Said Multicultural Lounge",
+          "where": "First floor, North Quad Academic Tower, immediately left of the South State Street entrance.",
+          "about": "Sectional sofas, low ottomans, and a pair of taller tables face a screen and murals about Edward Said. The room suits reading or a small meetup.",
+          "setup": "The sectional and ottomans supply most of the seating. A pair of taller tables sit along the wall.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "10:00", "close": "24:00", "entry": "north-quad" }]
+          },
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Tall tables" },
+            { "kind": "other", "label": "Screen" }
+          ],
+          "amenitiesNote": {
+            "about": "The sectional and ottomans suit reading. A few taller tables and a screen are at the front.",
+            "url": "https://connectandengage.housing.umich.edu/edward-said-multicultural-lounge/using-this-space/"
+          },
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "nq-bowman",
+          "name": "Bowman Room",
+          "where": "Tenth floor, North Quad residential tower.",
+          "about": "Tall arched windows, armchairs and small tables make the tower room a good spot for reading or light laptop work. Use the residential side of North Quad. U-M also lists a kitchen on this floor for residents.",
+          "setup": "Mostly armchairs and sofas, with work tables along the windows.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "north-quad" }]
+          },
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Window tables" },
+            { "kind": "other", "label": "Nearby kitchen" }
+          ],
+          "amenitiesNote": {
+            "about": "The tower room has armchairs, sofas and some window-side tables. Housing documents a resident kitchen on the tenth floor.",
+            "url": "https://housing.umich.edu/residence-hall/north-quadrangle/"
+          },
+          "sources": [
+            { "label": "U-M tower room and resident kitchen", "url": "https://lsa.umich.edu/globalscholars/about-us/our-home.html" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "nq-third-wings",
+          "name": "Third-floor East and West Wing Lounges",
+          "where": "Third floor, East Wing and West Wing on the residential side, 105 S State St.",
+          "about": "Two resident community lounges give you a place to work or read near your room. The East Loft has window-side lounge seating in U-M’s residential tour. Try either wing for a short session or to work with a hallmate.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "north-quad" }]
+          },
+          "amenities": [
+            { "kind": "other", "label": "Resident lounges" },
+            { "kind": "other", "label": "Window seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The East Loft has seats beside the window. Check the West Wing lounge for a second seating option on the same floor.",
+            "url": "https://lsa.umich.edu/globalscholars/about-us/our-home.html"
+          },
+          "sources": [
+            { "label": "GSP guide to North Quad’s third-floor community lounges", "url": "https://lsa.umich.edu/globalscholars/about-us/our-home.html" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "nq-upper-lounges",
+          "name": "Fourth- and Fifth-floor Resident Lounges",
+          "where": "Fourth and fifth floors, within the North Quad residential corridors.",
+          "about": "Shared spots on both floors for reading, a short laptop session, or studying with a hallmate. Ask the Community Center for directions to your floor’s shared lounge.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "north-quad" }]
+          },
+          "amenities": [{ "kind": "other", "label": "Resident lounge seating" }],
+          "amenitiesNote": {
+            "about": "Floors 4 and 5 each have a shared resident area. Ask the Community Center for directions.",
+            "url": "https://housing.umich.edu/residence-hall/north-quadrangle/"
+          },
+          "sources": [
+            { "label": "Michigan Housing amenities and Community Center", "url": "https://housing.umich.edu/residence-hall/north-quadrangle/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "nq-clc-walk-in",
+          "name": "Community Learning Center Walk-in Study Rooms",
+          "where": "Third floor, by the Community Learning Center on the residential side.",
+          "about": "Two small walk-in rooms are useful when you want a separate space to work alone or with a study partner. Check whether a room is free when you arrive.",
+          "limits": ["You need to live here or be someone’s guest.", "There are only two rooms, so one may be taken."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "north-quad" }]
+          },
+          "amenities": [
+            { "kind": "study-rooms", "label": "Two walk-in rooms" },
+            { "kind": "computers", "label": "Nearby computers" }
+          ],
+          "amenitiesNote": {
+            "about": "Use one of the two rooms if it is free. The third-floor CLC’s workstation area is next to the rooms.",
+            "url": "https://lsa.umich.edu/globalscholars/about-us/our-home.html"
+          },
+          "sources": [
+            { "label": "GSP guide to the third-floor CLC", "url": "https://lsa.umich.edu/globalscholars/about-us/our-home.html" },
+            { "label": "Residence hall details", "url": "https://housing.umich.edu/residence-hall/north-quadrangle/" }
+          ],
+          "tags": [],
           "ratings": {},
           "takes": []
         }
@@ -1227,6 +2147,11 @@
       "pin": [42.2836, -83.73449],
       "doorNote": "Use the Catherine Street entrance. Extended hours are for health sciences students.",
       "doors": { "regular": [{ "days": "Mon-Fri", "open": "09:00", "close": "17:00" }] },
+      "amenities": [
+        { "kind": "computers", "label": "Computing and monitors", "about": "The library study area on floor 4 has computers and external monitors. The library guide lists access for guests and extended-hour affiliates.", "url": "https://lib.umich.edu/locations-and-hours/taubman-health-sciences-library/" },
+        { "kind": "printing", "about": "ITS lists black-and-white, color and tabloid printing and scanning at 4200. Contact the department about access.", "url": "https://its.umich.edu/sites/node/3450" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "Ask at the library desk for laptop chargers, headphones or an external disc drive.", "url": "https://www.lib.umich.edu/find-borrow-request/borrow-and-return/check-out-special-items-and-equipment/" }
+      ],
       "sources": [{ "label": "Library hours", "url": "https://lib.umich.edu/locations-and-hours/hours-view" }],
       "spots": [
         {
@@ -1237,6 +2162,16 @@
           "about": "The public floor of the medical campus library, with floor-to-ceiling south windows. A weekday daytime pick if you’re already near the hospital or the Hill.",
           "setup": "Pod chairs, adjustable desks, booths, counter seats and tables, with monitors to plug into. Couches by the entrance.",
           "limits": ["Only medical students and some health sciences grad students get the extended hours."],
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "other", "label": "External monitors" },
+            { "kind": "other", "label": "Quiet tables" }
+          ],
+          "amenitiesNote": {
+            "about": "The library’s fourth-floor space has quiet tables, computer seats and external monitors. Ask at the library desk for charger or headphone loans.",
+            "url": "https://www.lib.umich.edu/locations-and-hours/taubman-health-sciences-library/"
+          },
           "tags": ["quiet"],
           "ratings": { "official": { "quiet": 4, "light": 5 } },
           "takes": [],
@@ -1259,6 +2194,10 @@
         ]
       },
       "doorNote": "The weekday window is for the Residential College side. Other times need a resident.",
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "The basement CLC in B331 has Mac and Windows workstations, MPrint and scanning for East Quad residents.", "url": "https://its.umich.edu/sites/node/3289" },
+        { "kind": "other", "label": "Café and study seating", "about": "The first floor has Blue Café and the Abeng resident lounge. Housing and academic-side spaces have different access.", "url": "https://housing.umich.edu/residence-hall/east-quadrangle/" }
+      ],
       "sources": [
         { "label": "Residential College access", "url": "https://lsa.umich.edu/rc/about/room-reservations.html" },
         { "label": "Café hours", "url": "https://dining.umich.edu/menus-locations/cafes/east-quad/" }
@@ -1279,6 +2218,14 @@
             ]
           },
           "hoursStatus": "unconfirmed",
+          "amenities": [
+            { "kind": "other", "label": "Café" },
+            { "kind": "other", "label": "Casual seating" }
+          ],
+          "amenitiesNote": {
+            "about": "Blue Café is on the main floor. Its seating is separate from the dining hall and resident computer lab.",
+            "url": "https://dining.umich.edu/menus-locations/cafes/east-quad/"
+          },
           "tags": ["talk", "food"],
           "ratings": {},
           "takes": []
@@ -1291,7 +2238,64 @@
           "setup": "Lounges, study rooms and tables.",
           "limits": ["Some rooms are for residents only, and the Residential College books others."],
           "hoursStatus": "unconfirmed",
+          "amenities": [{ "kind": "other", "label": "Common lounges" }],
+          "amenitiesNote": {
+            "about": "Basement common seating spans academic and residential areas. Check access at the Community Center before using resident lounges.",
+            "url": "https://housing.umich.edu/residence-hall/east-quadrangle/"
+          },
           "tags": ["quiet", "talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "eq-clc",
+          "name": "Basement Community Learning Center (CLC)",
+          "where": "East Quad basement, room B331.",
+          "about": "A low-noise computer lab with Windows and Mac workstations, black-and-white and color printing, and scanning.",
+          "setup": "The CLC is a computer lab with pull-under workstation seats.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "rooms": ["B331"],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "east-quad" }]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "printing", "label": "Printing" },
+            { "kind": "printing", "label": "Scanning" }
+          ],
+          "amenitiesNote": {
+            "about": "B331 has Mac and Windows stations, black-and-white and color printing, and scanning. Access is restricted to East Quad residents.",
+            "url": "https://its.umich.edu/sites/node/3289"
+          },
+          "sources": [{ "label": "Computing site listing", "url": "https://its.umich.edu/sites/node/3289" }],
+          "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "eq-abeng",
+          "name": "Abeng Multicultural Lounge",
+          "where": "First floor, beside the community center desk inside the 701 E University entrance.",
+          "about": "Soft seating and work tables suit reading or studying with a classmate.",
+          "setup": "The window-side work tables have pull-under seats. Sofas and low surfaces furnish the front of the lounge.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "10:00", "close": "24:00", "entry": "east-quad" }]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "Window-side work tables and softer seats are available within the lounge by the Community Center desk.",
+            "url": "https://connectandengage.housing.umich.edu/abeng-multicultural-lounge/using-this-space/"
+          },
+          "sources": [
+            { "label": "Abeng Lounge", "url": "https://connectandengage.housing.umich.edu/abeng-multicultural-lounge/using-this-space/" }
+          ],
+          "tags": [],
           "ratings": {},
           "takes": []
         }
@@ -1315,6 +2319,13 @@
         "minutes": 120,
         "note": "After 6pm, only law school MCards open the doors. On days with posted hours until 8pm, you can stay if you’re already inside."
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating and library support", "about": "There are reading tables upstairs and carrels and tables in the underground addition. Ask the Sub-1 Information Desk for print study aids or research help.", "url": "https://michigan.law.umich.edu/law-library/library-services-students" },
+        { "kind": "printing", "label": "Printing", "about": "ITS lists black-and-white printing at room 313. Check the site’s access policy and Library entrance hours.", "url": "https://its.umich.edu/sites/node/3336" },
+        { "kind": "study-rooms", "label": "Group rooms and carrels", "about": "Group rooms around the Reading Room and semester carrels have separate booking processes.", "url": "https://michigan.law.umich.edu/law-library" },
+        { "kind": "study-rooms", "label": "Reading Room group study rooms", "about": "Around the perimeter of the Reading Room. Ten rooms for group work. Who can use it: Michigan Law students. Use the Law Library’s booking page and choose a Reading Room group study room.", "url": "https://reservations.law.umich.edu/" },
+        { "kind": "study-rooms", "label": "Law Library semester carrels", "about": "Law Library. Individual carrels. Who can use it: Michigan Law students. Submit the library’s Request a Carrel form for the semester.", "url": "https://docs.google.com/forms/d/e/1FAIpQLSc2wG086_XHPIxBDbE8fUc0AQVBju9fcS5aYxuRCgXOLO3LTA/viewform" }
+      ],
       "sources": [{ "label": "Law School hours", "url": "https://reservations.law.umich.edu/hours" }],
       "spots": [
         {
@@ -1329,6 +2340,16 @@
           "hours": {
             "regular": [{ "days": "Sun-Sat", "open": "08:00", "close": "20:00" }],
             "finals": [{ "days": "Fri", "open": "08:00", "close": "18:00" }]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Quiet study" },
+            { "kind": "other", "label": "Table lamps" },
+            { "kind": "printing", "label": "Printing" }
+          ],
+          "amenitiesNote": {
+            "about": "The Gothic reading room has long tables with built-in lamps. Check ITS for access to the black-and-white print site at room 313.",
+            "url": "https://its.umich.edu/sites/node/3336"
           },
           "tags": ["quiet"],
           "ratings": { "hcguide": { "seats": 3, "vibe": 5, "quiet": 5 }, "mrads25": { "seats": 3 }, "blog24": { "seats": 3, "vibe": 5, "quiet": 5, "light": 4 }, "daily26": { "seats": 2, "vibe": 5, "quiet": 5 } },
@@ -1348,6 +2369,17 @@
           "hours": {
             "regular": [{ "days": "Sun-Sat", "open": "08:00", "close": "20:00" }],
             "finals": [{ "days": "Fri", "open": "08:00", "close": "18:00" }]
+          },
+          "setup": "Study carrels and tables furnish the terraced library levels.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Carrels" },
+            { "kind": "other", "label": "Shared tables" },
+            { "kind": "other", "label": "Information desk" }
+          ],
+          "amenitiesNote": {
+            "about": "Individual carrels and tables sit on the underground levels. The main information desk and print study aids are on Sub-1.",
+            "url": "https://michigan.law.umich.edu/law-library/library-services-students"
           },
           "tags": [],
           "ratings": {},
@@ -1372,6 +2404,12 @@
           { "days": "Mon-Fri", "open": "08:00", "close": "23:45", "entry": "rackham" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The second-floor Reading Room, East Lounge and West Study Hall serve current Rackham students. Book the West Study Hall alcoves through Building Management.", "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/" },
+        { "kind": "printing", "label": "Printing", "about": "ITS lists black-and-white printing at 2006. Check current access with Rackham.", "url": "https://its.umich.edu/sites/node/3404" },
+        { "kind": "reflection", "about": "Room 2102 is listed for MCard holders. Contact Rackham Building Management for access questions.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "study-rooms", "label": "West Study Hall north and south alcoves", "about": "Floor 2. Study group seating for up to 16. Who can use it: Current Rackham graduate students, groups of 4 or more. Contact Building Management from 24 hours to 2 weeks ahead. Call 734-764-8572 or go to the lower-level Facilities Office, Suite 0510.", "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/" }
+      ],
       "sources": [{ "label": "Rackham study spaces", "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/" }],
       "spots": [
         {
@@ -1393,6 +2431,15 @@
           "rooms": ["Reading Room"],
           "photoPage": "https://rackham.umich.edu/about/rackham-building/study-spaces/",
           "doors": { "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "23:45", "entry": "rackham" }] },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Reading tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "Use the tables or lounge seats for quiet independent work. Check the posted room hours for Rackham students.",
+            "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/"
+          },
           "tags": ["quiet"],
           "ratings": { "official": { "quiet": 5, "outlets": 4 } },
           "takes": []
@@ -1416,6 +2463,15 @@
           "rooms": ["East Lounge", "Study Hall"],
           "photoPage": "https://rackham.umich.edu/about/rackham-building/study-spaces/",
           "doors": { "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "23:45", "entry": "rackham" }] },
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Lounge seating" },
+            { "kind": "other", "label": "Some work tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Use the open East Lounge and West Study Hall seats.",
+            "url": "https://rackham.umich.edu/about/rackham-building/study-spaces/"
+          },
           "tags": ["talk"],
           "ratings": {},
           "takes": []
@@ -1436,6 +2492,9 @@
           { "days": "Mon-Fri", "open": "09:00", "close": "17:00" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The seating listed in this gallery is the garden-level lounge by the spiral stairs." }
+      ],
       "sources": [{ "label": "Alumni Center hours", "url": "https://alumni.umich.edu/about/alumni-center/" }],
       "spots": [
         {
@@ -1445,6 +2504,14 @@
           "about": "A decent backup when the League is full.",
           "setup": "A few tables, a big couch and a kitchen.",
           "photoPage": "https://alumni.umich.edu/about/alumni-center/",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Small work surfaces" }
+          ],
+          "amenitiesNote": {
+            "about": "At the garden level, the open lounge offers sofa and armchair seating with a few work surfaces."
+          },
           "tags": ["food"],
           "ratings": { "gems26": { "seats": 3 } },
           "takes": [{ "by": "gems26", "text": "A few tables are usually free." }]
@@ -1469,6 +2536,11 @@
           { "days": "Sun", "open": "08:00", "close": "22:00" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating and student services", "about": "The lower atrium has shared tables and an Information Desk. Enrolled MSW students have a lounge with microwaves and a refrigerator in 1644.", "url": "https://ssw.umich.edu/student-life/student-resources/student-spaces" },
+        { "kind": "computers", "label": "Computing and printing", "about": "The B700 computing site has Mac and Windows workstations, black-and-white and color printing and scanning. Check ITS for its hours.", "url": "https://its.umich.edu/sites/node/3417" },
+        { "kind": "reflection", "about": "Room 1688 appears in the campus directory. Contact the school for hours and entry.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [
         { "label": "Social Work hours", "url": "https://ssw.umich.edu/about/contact" },
         { "label": "Student spaces", "url": "https://ssw.umich.edu/student-life/student-resources/student-spaces" }
@@ -1496,6 +2568,15 @@
               { "days": "Sat", "open": "08:00", "close": "17:00" }
             ]
           },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Shared tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The lower atrium has group tables, seated high-tops and a cluster of lounge chairs. Ask at the Information Desk about spaces for Social Work students.",
+            "url": "https://ssw.umich.edu/student-life/student-resources/student-spaces"
+          },
           "tags": ["quiet"],
           "ratings": { "hcunder": { "seats": 4, "vibe": 4 } },
           "takes": [
@@ -1520,6 +2601,16 @@
             ]
           },
           "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work surfaces" },
+            { "kind": "microwave", "label": "Microwaves" },
+            { "kind": "other", "label": "Refrigerator" }
+          ],
+          "amenitiesNote": {
+            "about": "Enrolled MSW students can use the tables, counters, microwaves and refrigerator in room 1644.",
+            "url": "https://ssw.umich.edu/student-life/student-resources/student-spaces"
+          },
           "tags": ["food"],
           "ratings": {},
           "takes": []
@@ -1547,6 +2638,9 @@
               { "days": "Sat", "open": "08:00", "close": "17:00", "entry": "social-work" }
             ]
           },
+          "amenities": [
+            { "kind": "study-rooms", "label": "Class-related study rooms", "about": "Lower level, B742, B710 and B696. Group tables for Social Work coursework. Who can use it: MSW students and undergraduates completing the CASC minor. Request a room at least 1 week and up to 1 month ahead. For same-day use, eligible students can ask at the Atrium Information Desk if a room is free and use it for up to 3 hours.", "url": "https://apps.ssw.umich.edu/ssw-reservations" }
+          ],
           "tags": ["talk"],
           "ratings": {},
           "takes": []
@@ -1562,6 +2656,11 @@
       "calendar": ["1000063"],
       "pin": [42.27372, -83.74203],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "south-quad" }] },
+      "amenities": [
+        { "kind": "computers", "label": "Resident computing and printing", "about": "ITS lists 9503 as a resident computing site with Windows workstations, scanning, and black-and-white and color printing.", "url": "https://its.umich.edu/sites/node/3435" },
+        { "kind": "other", "label": "Study seating and dining", "about": "Resident study lounges are separate from the South Quad dining area and Blu Coffee Shop.", "url": "https://housing.umich.edu/residence-hall/south-quadrangle/" },
+        { "kind": "reflection", "about": "Room 0249 is on the lower level and is for South Quad residents.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [{ "label": "South Quad", "url": "https://housing.umich.edu/residence-hall/south-quadrangle/" }],
       "spots": [
         {
@@ -1571,11 +2670,47 @@
           "about": "Useful when you live here or you’re visiting someone who does.",
           "limits": ["You need to live here or be someone’s guest."],
           "hoursStatus": "unconfirmed",
+          "setup": "Soft chairs, sofas, and low tables dominate the Ambatana lounge area. Work tables are set around the edges.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Some work tables" }
+          ],
+          "amenitiesNote": {
+            "about": "The lower-level common area has soft seats around low tables and a few work surfaces along the edges.",
+            "url": "https://housing.umich.edu/residence-hall/south-quadrangle/"
+          },
           "tags": ["talk"],
           "ratings": { "themich24": { "seats": 4, "quiet": 4, "outlets": 4 } },
           "takes": [
             { "by": "themich24", "text": "The basement under the dining hall is quiet and private, with outlets and plenty of seats." }
           ]
+        },
+        {
+          "id": "sq-yuri",
+          "name": "Yuri Kochiyama Multicultural Lounge",
+          "where": "First floor, past the dining hall and Blu Coffee Shop, on the right at the end of the hall.",
+          "about": "Sofas and ottomans in the center make this comfortable for reading. Tables around the edges support laptop work.",
+          "setup": "The large central sofas and ottomans supply most of the seating. Work tables are available around the room’s edges.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "10:00", "close": "24:00", "entry": "south-quad" }]
+          },
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "Around the room’s edge are some work tables. Sofas and ottomans occupy the center.",
+            "url": "https://connectandengage.housing.umich.edu/yuri-kochiyama-multicultural-lounge/using-this-space/"
+          },
+          "sources": [
+            { "label": "Yuri Kochiyama Lounge", "url": "https://connectandengage.housing.umich.edu/yuri-kochiyama-multicultural-lounge/using-this-space/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -1588,6 +2723,10 @@
       "calendar": ["1000059"],
       "pin": [42.28127, -83.73158],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "alice-lloyd" }] },
+      "amenities": [
+        { "kind": "computers", "label": "Resident computing and printing", "about": "CLC room 1055 has Windows machines, black-and-white printing and scanning. Use resident access.", "url": "https://its.umich.edu/sites/node/3216" },
+        { "kind": "other", "label": "Resident study seating", "about": "Housing lists study spaces and a Community Center for directions to rooms and lounges.", "url": "https://housing.umich.edu/residence-hall/alice-lloyd-hall/" }
+      ],
       "sources": [{ "label": "Alice Lloyd", "url": "https://housing.umich.edu/residence-hall/alice-lloyd-hall/" }],
       "spots": [
         {
@@ -1598,6 +2737,15 @@
           "setup": "Student lounges and group rooms.",
           "limits": ["You need to live here or be someone’s guest."],
           "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Study tables" },
+            { "kind": "other", "label": "Built-in booths" }
+          ],
+          "amenitiesNote": {
+            "about": "Larger study rooms have tables and chairs. Smaller built-in booths offer another work surface. Ask the Community Center about room use.",
+            "url": "https://housing.umich.edu/residence-hall/alice-lloyd-hall/"
+          },
           "tags": ["quiet"],
           "ratings": {},
           "takes": []
@@ -1613,6 +2761,10 @@
       "calendar": ["1000060"],
       "pin": [42.28086, -83.72888],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "markley" }] },
+      "amenities": [
+        { "kind": "computers", "label": "Resident computing and printing", "about": "Room 1036 is the ITS site with Windows computers, black-and-white printing and scanning. Use resident access.", "url": "https://its.umich.edu/sites/node/3350" },
+        { "kind": "other", "label": "Resident study seating and dining", "about": "Housing lists communal spaces and dining. Ask the Community Center about lower-level seating.", "url": "https://housing.umich.edu/residence-hall/mary-markley-hall/" }
+      ],
       "sources": [{ "label": "Markley", "url": "https://housing.umich.edu/residence-hall/mary-markley-hall/" }],
       "spots": [
         {
@@ -1622,6 +2774,11 @@
           "about": "Handy when you’re already visiting.",
           "limits": ["You need to live here or be someone’s guest."],
           "hoursStatus": "unconfirmed",
+          "amenities": [{ "kind": "other", "label": "Resident study area" }],
+          "amenitiesNote": {
+            "about": "Ask the Community Center about lower-level seating.",
+            "url": "https://housing.umich.edu/residence-hall/mary-markley-hall/"
+          },
           "tags": [],
           "ratings": {},
           "takes": []
@@ -1637,6 +2794,10 @@
       "calendar": ["1005369"],
       "pin": [42.27457, -83.74375],
       "doors": { "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "munger" }] },
+      "amenities": [
+        { "kind": "other", "label": "Resident study seating", "about": "The rooftop has seating near the track. Housing lists study areas and community amenities inside the residence.", "url": "https://housing.umich.edu/residence-hall/munger-graduate-residences/" },
+        { "kind": "computers", "label": "Resident computing and printing", "about": "G119 has Mac and Windows workstations, black-and-white printing and scanning. 8072 is a browse and print site for residents.", "url": "https://its.umich.edu/sites/node/3361" }
+      ],
       "sources": [{ "label": "Munger", "url": "https://housing.umich.edu/residence-hall/munger/" }],
       "spots": [
         {
@@ -1649,6 +2810,11 @@
           "photoPage": "https://tour.umich.edu/text-based/locations/munger-graduate-residences",
           "hoursStatus": "unconfirmed",
           "outdoors": true,
+          "setup": "The roof near the track has outdoor work-height tables and patio seats. Availability depends on weather and resident access.",
+          "amenities": [
+            { "kind": "other", "label": "Outdoor tables" },
+            { "kind": "other", "label": "Patio seats" }
+          ],
           "tags": [],
           "ratings": {},
           "takes": []
@@ -1673,6 +2839,13 @@
         ]
       },
       "perks": ["Mujo Café serves Mon–Thu 8am–7:30pm, Fri 8am–4pm, Sun 11am–6pm."],
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "The center lists CAEN and other computing workstations, MPrint, and large-format printing. Check locations and eligibility for each service.", "url": "https://www.dc.umich.edu/technologies/computing-printing-networks/" },
+        { "kind": "equipment", "label": "Equipment checkout", "about": "North Campus Technology Checkout in 1315 lends laptops, cameras, tablets, audio and video gear, and XR kits. Use the catalog and reserve through the checkout page.", "url": "https://www.dc.umich.edu/nctc-equipment-checkout/" },
+        { "kind": "equipment", "label": "Library loans and sensory tools", "about": "The Art, Architecture & Engineering Library desk lends laptop chargers, locks, headphones, sensory kits and weighted lap pads.", "url": "https://www.lib.umich.edu/find-borrow-request/borrow-and-return/check-out-special-items-and-equipment/" },
+        { "kind": "other", "label": "Media production", "about": "Groundworks offers media workstations, digitization tools and production assistance. Check the service page to arrange access.", "url": "https://www.dc.umich.edu/groundworks/" },
+        { "kind": "other", "label": "Study seating and café", "about": "Open floors have tables, carrels and window counters. Floor 1 has café-side seating near Pierpont.", "url": "https://www.dc.umich.edu/spaces/" }
+      ],
       "sources": [
         { "label": "Duderstadt hours", "url": "https://www.dc.umich.edu/about-the-dc/hours-of-operation/" },
         { "label": "Solo room rules", "url": "https://www.dc.umich.edu/study-rooms/" },
@@ -1704,6 +2877,9 @@
             ]
           },
           "bookable": true,
+          "amenities": [
+            { "kind": "study-rooms", "label": "Individual interview and study rooms", "about": "Floor 2. 12 small rooms with a worktable and chair. Who can use it: U-M account. Choose North Campus, Duderstadt Center, then Interview Rooms. Book up to 3 days ahead and up to 4 hours a day. No desk check-in is required.", "url": "https://studyspaces.umich.edu/" }
+          ],
           "tags": ["quiet", "food"],
           "ratings": { "hcnorth24": { "seats": 4 }, "official": { "quiet": 5 } },
           "takes": [
@@ -1726,6 +2902,16 @@
           "about": "Open around the clock during term, with room for both social and silent studying and a café inside.",
           "setup": "Floor 3 has large tables, single desks, couches, counters, pods with their own lamps, and computers with extra screens.",
           "plan": "https://www.lib.umich.edu/visit-and-study/floor-plans/art-architecture-and-engineering-library-floors/floor-3",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Study tables" },
+            { "kind": "other", "label": "Carrels" },
+            { "kind": "other", "label": "Window counters" }
+          ],
+          "amenitiesNote": {
+            "about": "Choose quiet work tables, individual desks or window counters on the open library floors.",
+            "url": "https://www.lib.umich.edu/locations-and-hours/art-architecture-and-engineering-library/"
+          },
           "tags": ["quiet", "talk", "food"],
           "ratings": { "blog24": { "quiet": 4 }, "north24": { "quiet": 4 }, "hcnorth24": { "seats": 5 }, "hcfinals26": { "overall": 5, "seats": 4, "quiet": 4 } },
           "takes": [
@@ -1734,6 +2920,29 @@
             { "by": "hcfinals26", "text": "The writer’s number one spot for finals: you can usually find a seat, and it’s quiet but not too quiet." },
             { "by": "hcnorth24", "text": "Huge and open all night, and unlike Central Campus, finding a seat isn’t a struggle." }
           ]
+        },
+        {
+          "id": "dude-mujo-atrium",
+          "name": "Mujo Café Atrium",
+          "where": "First floor, at the sunny atrium on the Pierpont Commons side.",
+          "about": "Window-side tables and chairs near Mujo Café suit working with a drink, short laptop sessions, or a small group. The café and the route to Pierpont make it an active space around lunch.",
+          "setup": "Most of the café-side seats are at dining-height tables.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Café" },
+            { "kind": "other", "label": "Window tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Floor 1 café-side tables are close to the route to Pierpont and have more conversational noise than the upper library floors.",
+            "url": "https://dining.umich.edu/menus-locations/cafes/mujo-cafe/"
+          },
+          "sources": [
+            { "label": "U-M tour and atrium photo", "url": "https://tour.umich.edu/text-based/locations/duderstadt-center/" },
+            { "label": "Mujo Café and hours", "url": "https://dining.umich.edu/menus-locations/cafes/mujo-cafe/" }
+          ],
+          "tags": ["talk", "food"],
+          "ratings": {},
+          "takes": []
         }
       ]
     },
@@ -1752,6 +2961,11 @@
           { "days": "Sat-Sun", "open": "12:00", "close": "22:00" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "The Piano Lounge has computer stations. ITS lists black-and-white printing in BC08.", "url": "https://its.umich.edu/sites/node/3389" },
+        { "kind": "other", "label": "Study seating and food", "about": "First-floor study seating includes the Piano Lounge and Atrium. Fireside Café has tables and booths.", "url": "https://uunions.umich.edu/spaces-places/" },
+        { "kind": "reflection", "about": "B460 is near the north stair on the lower level. Bring an MCard and use building hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [
         { "label": "Pierpont hours", "url": "https://uunions.umich.edu/pierpont/" },
         { "label": "Lounges", "url": "https://uunions.umich.edu/spaces-places/" }
@@ -1768,6 +2982,16 @@
           "hoursStatus": "unconfirmed",
           "hoursNote": "Seating is assumed to follow the building. The café counter closes at 2pm.",
           "busy": "Busy at weekday lunch.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Booths" },
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Food" }
+          ],
+          "amenitiesNote": {
+            "about": "Tables, booths and stools provide several work-height options around the café.",
+            "url": "https://uunions.umich.edu/dining/"
+          },
           "tags": ["food"],
           "ratings": { "hcunder": { "overall": 5, "seats": 4, "vibe": 5, "outlets": 4, "light": 4 } },
           "takes": [
@@ -1782,6 +3006,16 @@
           "setup": "Study tables and soft chairs, plus a grand piano and a pool table.",
           "limits": ["Anyone can play the piano, so don’t count on quiet."],
           "rooms": ["Atrium", "Piano Lounge"],
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The Piano Lounge has computer stations and study tables. The Commons Corner has softer seating and a display.",
+            "url": "https://uunions.umich.edu/spaces-places/"
+          },
           "tags": ["talk", "food"],
           "ratings": { "official": { "light": 4 } },
           "takes": []
@@ -1804,6 +3038,10 @@
           { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "art-arch" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The Taubman Commons mixes clear work surfaces with soft seating. Look for smaller student lounges upstairs." },
+        { "kind": "reflection", "about": "Room 2207A is listed with upholstered seating and prayer rugs.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ],
       "sources": [{ "label": "Building access", "url": "https://intranet.tcaup.umich.edu/knowledge-base/art-and-architecture-building-access-and-closures/" }],
       "spots": [
         {
@@ -1814,6 +3052,14 @@
           "setup": "Long tables and benches.",
           "limits": ["On building closure days, MCards don’t work at all."],
           "rooms": ["Commons"],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Shared work tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The main white Commons has work tables ringed by curved lounge seating. Smaller student lounges are elsewhere in the building."
+          },
           "tags": ["quiet"],
           "ratings": { "blog24": { "vibe": 4, "quiet": 4, "light": 5 }, "north24": { "vibe": 4, "quiet": 4, "light": 5 } },
           "takes": [
@@ -1840,6 +3086,10 @@
           { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Computing and quiet work", "about": "CAEN Quiet Lab 1695 offers workstation seats, quiet booths and desk pods. The CAEN directory lists additional labs in the building.", "url": "https://caen.engin.umich.edu/list/" },
+        { "kind": "other", "label": "Atrium seating", "about": "The multi-level atrium offers shared seating as a separate option from the Quiet Lab.", "url": "https://mguide.app/building/bob-and-betty-beyster-building/" }
+      ],
       "sources": [
         { "label": "Engineering door policy", "url": "https://ece.engin.umich.edu/eecs-building-access/" },
         { "label": "Beyster", "url": "https://cse.engin.umich.edu/about/our-facilities/" }
@@ -1854,8 +3104,41 @@
           "limits": ["The building hosts events and gatherings, often in the atrium."],
           "rooms": ["Atrium", "Tishman"],
           "photoPage": "https://tour.umich.edu/text-based/locations/bob-and-betty-beyster-building",
+          "amenities": [
+            { "kind": "other", "label": "Common seating" },
+            { "kind": "other", "label": "Atrium daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "For desks and computers, try the CAEN Quiet Lab on the first floor.",
+            "url": "https://mguide.app/building/bob-and-betty-beyster-building/"
+          },
           "tags": ["talk"],
           "ratings": { "official": { "light": 4 } },
+          "takes": []
+        },
+        {
+          "id": "beyster-caen-quiet",
+          "name": "CAEN Quiet Lab",
+          "where": "Bob and Betty Beyster Building, first floor, room 1695.",
+          "about": "Sound masking and acoustic furniture support low-distraction study. The lab has divided computer desks, small booths, and enclosed single-person pods, with wheelchair-accessible seating options.",
+          "setup": "Computer desks, full-height booths, and desk pods furnish the quiet lab.",
+          "rooms": ["1695"],
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "other", "label": "Desk pods" },
+            { "kind": "other", "label": "Quiet booths" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1695 has divided computer stations, enclosed individual pods, wheelchair-accessible seating and sound masking.",
+            "url": "https://news.engin.umich.edu/2023/10/new-quieter-study-space-available-to-all-students/"
+          },
+          "sources": [
+            { "label": "CAEN lab information", "url": "https://caen.engin.umich.edu/list/beyster-1695/" },
+            { "label": "Michigan Engineering feature", "url": "https://news.engin.umich.edu/2023/10/new-quieter-study-space-available-to-all-students/" }
+          ],
+          "tags": ["quiet"],
+          "ratings": {},
           "takes": []
         }
       ]
@@ -1877,6 +3160,10 @@
           { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "information" }
         ]
       },
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The second-floor UMSI student lounge has tables and a seated counter. The building use guide lists MCard and room access policies.", "url": "https://leinweber.bldg.umich.edu/building-resources/umsi-building-use-guide-leinweber/" },
+        { "kind": "reflection", "about": "Room 2517 next to the UMSI lounge has a washing station. The building lists walk-in access during normal hours with an MCard.", "url": "https://leinweber.bldg.umich.edu/building-resources/umsi-building-use-guide-leinweber/" }
+      ],
       "sources": [
         { "label": "Leinweber building guide", "url": "https://leinweber.bldg.umich.edu/building-resources/umsi-building-use-guide-leinweber/" },
         { "label": "About the lounge", "url": "https://giving.umich.edu/um/w/a-room-of-their-own" }
@@ -1899,6 +3186,15 @@
           },
           "hoursStatus": "unconfirmed",
           "hoursNote": "School of Information spaces are UMSI only from 7pm to 7am and on weekends. Nothing official says whether others can use the lounge during the day.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Seated counter" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 2511 has work-height tables and a high counter. The separate walk-in reflection room is next door in 2517.",
+            "url": "https://www.si.umich.edu/kenlee-ray-and-susan-quackenbush-student-lounge"
+          },
           "tags": ["talk", "food"],
           "ratings": { "official": { "light": 4 } },
           "takes": []
@@ -1923,6 +3219,11 @@
         ]
       },
       "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "amenities": [
+        { "kind": "other", "label": "Study seating and graduate lounge", "about": "The Galleria, the Blue Lounge in 1280 and upper-floor seating are open study options. CEE graduate students have an MCard lounge in 1260 with collaboration monitors and a kitchenette.", "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/" },
+        { "kind": "computers", "label": "Computing", "about": "See CAEN’s G.G. Brown listings for which labs are instructional and which are available between scheduled uses.", "url": "https://caen.engin.umich.edu/list/" },
+        { "kind": "printing", "label": "Printing", "about": "ITS lists black-and-white printing in the Blue Lounge at 1280 with limited access. Check with the department.", "url": "https://its.umich.edu/sites/node/3315" }
+      ],
       "sources": [
         { "label": "Study spaces", "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/" },
         { "label": "Engineering door policy", "url": "https://ece.engin.umich.edu/eecs-building-access/" }
@@ -1937,6 +3238,16 @@
           "rooms": ["Galleria", "BorgWarner"],
           "photoPage": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/",
           "hoursStatus": "unconfirmed",
+          "setup": "The main BorgWarner Galleria seating is arranged around tables. Fewer details are available for the smaller upper-floor areas.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Shared tables" },
+            { "kind": "other", "label": "Atrium seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The BorgWarner Galleria has group tables. Additional smaller seating areas are on floors 2 and 3.",
+            "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/"
+          },
           "tags": ["talk"],
           "ratings": {},
           "takes": []
@@ -1950,7 +3261,42 @@
           "rooms": ["1280", "Blue Lounge"],
           "photoPage": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/",
           "hoursStatus": "unconfirmed",
+          "setup": "The room has rows of full-height tables and chairs.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Shared work tables" },
+            { "kind": "printing", "label": "Printing" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1280 has tables for solo or group work. ITS lists a black-and-white printer and asks users to contact the department about printing access.",
+            "url": "https://its.umich.edu/sites/node/3315"
+          },
           "tags": ["talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "ggb-cee-grad",
+          "name": "CEE Graduate Student Lounge",
+          "where": "First floor, room 1260, beside the Blue Lounge.",
+          "about": "This lounge has a group-work table, screen, soft seats, and kitchenette.",
+          "setup": "The main group table and seated window counter provide most seats.",
+          "limits": ["Only MCards for CEE master’s and PhD students open room 1260."],
+          "rooms": ["1260"],
+          "doors": {
+            "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "cee-grad" }]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Group table" },
+            { "kind": "other", "label": "Monitors" },
+            { "kind": "other", "label": "Kitchenette" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1260 has a collaboration screen, seated window counter and small kitchen area. Use a CEE-authorized MCard.",
+            "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/"
+          },
+          "tags": [],
           "ratings": {},
           "takes": []
         }
@@ -1973,6 +3319,9 @@
           { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
         ]
       },
+      "amenities": [
+        { "kind": "computers", "label": "Study seating and computing", "about": "FXB has the Aerospace Student Learning Center and a separate standard CAEN lab in B085. Check the lab directory for access and software.", "url": "https://caen.engin.umich.edu/list/" }
+      ],
       "sources": [
         { "label": "Engineering door policy", "url": "https://ece.engin.umich.edu/eecs-building-access/" },
         { "label": "FXB", "url": "https://aero.engin.umich.edu/about/fxb-building/" }
@@ -1984,6 +3333,7 @@
           "where": "Walk in and take the hallway on the right.",
           "about": "A learning center inside the aerospace building. Worth a look if you’re already on this side of North.",
           "hoursStatus": "unconfirmed",
+          "amenities": [{ "kind": "other", "label": "Student study center" }],
           "tags": [],
           "ratings": {},
           "takes": []
@@ -2007,6 +3357,9 @@
         ]
       },
       "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The gallery records a common lounge in ERB 1. The specific equipment at the seats is unverified." }
+      ],
       "sources": [{ "label": "Engineering door policy", "url": "https://ece.engin.umich.edu/eecs-building-access/" }],
       "spots": [
         {
@@ -2015,10 +3368,1088 @@
           "where": "Common lounge inside ERB 1.",
           "about": "Not much is known about this one yet beyond a lounge with seating.",
           "hoursStatus": "unconfirmed",
+          "amenities": [{ "kind": "other", "label": "Common lounge" }],
           "tags": [],
           "ratings": {},
           "takes": []
         }
+      ]
+    },
+    {
+      "id": "tappan",
+      "reddit": "\"Tappan Hall\" OR \"Fine Arts Library\"",
+      "name": "Tappan Hall",
+      "area": "central",
+      "address": "855 S University Ave",
+      "calendar": [],
+      "pin": [42.27549, -83.73928],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "18:00" },
+          { "days": "Mon-Fri", "open": "18:00", "close": "22:00", "entry": "mcard" }
+        ]
+      },
+      "sources": [
+        { "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" },
+        { "label": "Fine Arts Library hours", "url": "https://www.lib.umich.edu/locations-and-hours/fine-arts-library/" }
+      ],
+      "spots": [
+        {
+          "id": "tappan-fine-arts",
+          "name": "Fine Arts Library",
+          "where": "Tappan Hall, second-floor library entrance.",
+          "about": "A quiet, high-ceilinged room with daylight and large wooden tables alongside the art bookshelves. Smaller tables at the ends of the stacks offer a more tucked-away seat for reading or writing.",
+          "setup": "Large reading tables and smaller tables beside the stacks provide most seats.",
+          "hours": {
+            "regular": [
+              { "days": "Mon-Thu", "open": "09:00", "close": "20:00" },
+              { "days": "Fri", "open": "09:00", "close": "17:00" }
+            ]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Quiet tables" },
+            { "kind": "other", "label": "Art collections" },
+            { "kind": "printing", "label": "Scanner" },
+            { "kind": "equipment", "label": "Loan equipment" }
+          ],
+          "amenitiesNote": {
+            "about": "Find large reading tables and smaller seats by the stacks. The Fine Arts Library lists scanning and lends basic chargers, headphones and disc drives.",
+            "url": "https://www.lib.umich.edu/locations-and-hours/fine-arts-library/"
+          },
+          "sources": [
+            { "label": "Fine Arts Library study space", "url": "https://lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/fine-arts-library-floor-2/" },
+            { "label": "Fine Arts Library hours", "url": "https://lib.umich.edu/locations-and-hours/fine-arts-library/" }
+          ],
+          "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "printing", "label": "Quiet study and scanning", "about": "The Fine Arts Library on floor 2 has quiet worktables, art books and a flatbed scanner.", "url": "https://www.lib.umich.edu/visit-and-study/computing-and-technology/printing-scanning-copying/" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "Ask the Fine Arts Library desk for a laptop charger, headphones or an external disc drive.", "url": "https://www.lib.umich.edu/find-borrow-request/borrow-and-return/check-out-special-items-and-equipment/" },
+        { "kind": "study-rooms", "label": "Fine Arts Library research carrels", "about": "Floor 2 library. Individual carrels with space for research materials. Who can use it: History of Art graduate students. Ask the Fine Arts Library about a carrel during the academic year.", "url": "https://lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/fine-arts-library-carrels/" }
+      ]
+    },
+    {
+      "id": "ioe",
+      "reddit": "IOE",
+      "name": "Industrial and Operations Engineering Building",
+      "aka": "IOE",
+      "area": "north",
+      "address": "1205 Beal Ave",
+      "calendar": [],
+      "pin": [42.29111, -83.71372],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "sources": [
+        { "label": "Engineering building hours", "url": "https://rpm.engin.umich.edu/michigan-engineering-building-hours/" }
+      ],
+      "spots": [
+        {
+          "id": "ioe-community-suite",
+          "name": "IOE Community Suite",
+          "where": "Industrial & Operations Engineering Building, room 1700, 1205 Beal Ave.",
+          "about": "A shared lounge for individual study and group projects. The renovated suite has a mix of seating, a printer, and a kitchenette.",
+          "rooms": ["1700"],
+          "amenities": [
+            { "kind": "other", "label": "Study tables" },
+            { "kind": "printing", "label": "Printer" },
+            { "kind": "other", "label": "Kitchenette" }
+          ],
+          "amenitiesNote": {
+            "about": "The renovation describes a printer, kitchenette and mixed individual and group seating in room 1700.",
+            "url": "https://ioe.engin.umich.edu/2025/01/24/ioe-new-building/"
+          },
+          "sources": [
+            { "label": "Community Suite amenities", "url": "https://ioe.engin.umich.edu/2025/01/24/ioe-new-building/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "printing", "label": "Study seating, printer and kitchenette", "about": "The Community Suite in room 1700 has a mix of work and lounge seating, a printer and a kitchenette.", "url": "https://ioe.engin.umich.edu/2025/01/24/ioe-new-building/" }
+      ]
+    },
+    {
+      "id": "dana",
+      "reddit": "\"Dana Building\" OR SEAS",
+      "name": "Dana Building",
+      "aka": "SEAS",
+      "area": "central",
+      "address": "440 Church St",
+      "calendar": [],
+      "pin": [42.27732, -83.73661],
+      "doors": {
+        "regular": [{ "days": "Sun-Sat", "open": "07:00", "close": "21:30" }]
+      },
+      "doorNote": "SEAS lists building hours of 7am to 9:30pm during the school year. It doesn’t say if weekends differ or when you need an MCard.",
+      "sources": [
+        { "label": "Dana Building hours", "url": "https://seas.umich.edu/about/facilities-and-locations/updates" }
+      ],
+      "spots": [
+        {
+          "id": "dana-atrium",
+          "name": "Dana Atrium Study Seating",
+          "where": "440 Church Street. Open seating on the first floor and around the upper atrium.",
+          "about": "The open atrium has daylight, exposed brick, and shared tables. The lower level gets more hallway traffic around class changes. The upper seating is a better bet for a quieter reading or laptop session.",
+          "setup": "The café and atrium-side study seats pull up to full-height tables.",
+          "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Shared tables" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "Work-height tables sit around the atrium. Try the upper seating for a quieter session between classes.",
+            "url": "https://pba.umich.edu/leaf-me-be-green-study-spaces-at-michigan/"
+          },
+          "sources": [
+            { "label": "U-M student guide to the Dana seating", "url": "https://pba.umich.edu/leaf-me-be-green-study-spaces-at-michigan/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "Shared tables are on the first floor and along the upper atrium.", "url": "https://pba.umich.edu/leaf-me-be-green-study-spaces-at-michigan/" },
+        { "kind": "computers", "label": "Computing", "about": "The SEAS lab in 3313 has Windows workstations. Check posted hours before going.", "url": "https://its.umich.edu/sites/node/3571" }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "reddit": "\"Chemistry Building\" OR \"chem building\" OR SLC",
+      "name": "Chemistry Building",
+      "aka": "Chem",
+      "area": "central",
+      "address": "930 N University Ave",
+      "calendar": [],
+      "pin": [42.27803, -83.73702],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "18:00" },
+          { "days": "Mon-Fri", "open": "18:00", "close": "22:00", "entry": "mcard" },
+          { "days": "Sat-Sun", "open": "07:00", "close": "22:00", "entry": "mcard" }
+        ]
+      },
+      "sources": [
+        { "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" },
+        { "label": "SLC computing site", "url": "https://its.umich.edu/sites/node/3418" }
+      ],
+      "spots": [
+        {
+          "id": "chem-slc",
+          "name": "Science Learning Center Main Branch",
+          "where": "Room 1720, off the Chemistry Atrium at 930 N University Avenue.",
+          "about": "The Main Branch has individual and group study space, computer workstations, and a course-materials loan desk. The renovation added softer lounge seating and outlets at alcove tables. Tutoring and GSI office hours also run here, so the activity level varies.",
+          "setup": "The Main Branch has work tables, alcoves with tables, and computer stations.",
+          "rooms": ["1720"],
+          "hours": {
+            "regular": [
+              { "days": "Mon-Thu", "open": "09:00", "close": "19:00" },
+              { "days": "Fri", "open": "09:00", "close": "16:00" }
+            ]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "computers" },
+            { "kind": "equipment", "label": "Course loans" },
+            { "kind": "other", "label": "Tutoring" },
+            { "kind": "other", "label": "Outlets" }
+          ],
+          "amenitiesNote": {
+            "about": "The main branch in room 1720 lends course materials and offers workstations, group tables and tutoring. Renovated alcove tables have outlets.",
+            "url": "https://lsa.umich.edu/slc/resources/learning-materials.html"
+          },
+          "sources": [
+            { "label": "Main Branch services", "url": "https://lsa.umich.edu/slc/about-us.html" },
+            { "label": "Study seating and renovation details", "url": "https://lsa.umich.edu/slc/dot-project.html" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "computers", "label": "Computing and study seating", "about": "The Science Learning Center main branch in 1720 has computers, study tables, alcoves and scheduled tutoring.", "url": "https://lsa.umich.edu/slc/resources.html" },
+        { "kind": "equipment", "label": "Course and equipment loans", "about": "The SLC loans course reserves for room use. Ask the desk for calculators, headphones or model kits and check which items can leave the building.", "url": "https://lsa.umich.edu/slc/resources/learning-materials.html" },
+        { "kind": "reflection", "about": "A808 is in the basement and open during building hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ]
+    },
+    {
+      "id": "usb",
+      "reddit": "USB OR \"Undergraduate Science Building\"",
+      "name": "Undergraduate Science Building",
+      "aka": "USB",
+      "area": "central",
+      "address": "204 Washtenaw Ave",
+      "calendar": [],
+      "pin": [42.27983, -83.73491],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "18:00" },
+          { "days": "Mon-Fri", "open": "18:00", "close": "22:00", "entry": "mcard" },
+          { "days": "Sun", "open": "10:00", "close": "22:00", "entry": "mcard" }
+        ]
+      },
+      "sources": [
+        { "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" },
+        { "label": "SLC Satellite computing site", "url": "https://its.umich.edu/sites/node/3420" }
+      ],
+      "spots": [
+        {
+          "id": "usb-slc",
+          "name": "Science Learning Center Satellite Lounge",
+          "where": "Second floor, room 2165, 204 Washtenaw Ave.",
+          "about": "A low-noise study lounge with movable furniture, group rooms, and Windows workstations. The flex area also hosts tutoring. The computing site lists printing and scanning.",
+          "setup": "The Satellite Branch has 12 Windows workstations and tables for group and individual study.",
+          "rooms": ["2165"],
+          "hours": {
+            "regular": [
+              { "days": "Sun", "open": "12:00", "close": "22:00" },
+              { "days": "Mon-Thu", "open": "09:00", "close": "22:00" },
+              { "days": "Fri", "open": "09:00", "close": "16:00" }
+            ]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "computers", "label": "Windows computers" },
+            { "kind": "printing", "label": "Printing" },
+            { "kind": "printing", "label": "Scanning" },
+            { "kind": "other", "label": "Tutoring" }
+          ],
+          "amenitiesNote": {
+            "about": "The ITS site in room 2165 lists 12 Windows machines, printing and scanning. The SLC runs tutoring and small-group work in this space.",
+            "url": "https://its.umich.edu/sites/node/3420"
+          },
+          "sources": [{ "label": "SLC Satellite Branch services", "url": "https://lsa.umich.edu/slc/about-us.html" }],
+          "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "SLC Satellite room 2165 lists Windows workstations, printing and scanning. Check its hours and building MCard requirements.", "url": "https://its.umich.edu/sites/node/3420" },
+        { "kind": "other", "label": "Study seating and tutoring", "about": "The Satellite Branch provides movable study furniture and scheduled tutoring. The SLC lists current services by branch.", "url": "https://lsa.umich.edu/slc/about-us.html" }
+      ]
+    },
+    {
+      "id": "lsa-building",
+      "reddit": "\"LSA building\"",
+      "name": "LSA Building",
+      "area": "central",
+      "address": "500 S State St",
+      "calendar": [],
+      "pin": [42.2762, -83.74135],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "18:00" },
+          { "days": "Mon-Fri", "open": "18:00", "close": "22:00", "entry": "mcard" },
+          { "days": "Sat", "open": "12:00", "close": "18:00", "entry": "mcard" },
+          { "days": "Sun", "open": "12:00", "close": "22:00", "entry": "mcard" }
+        ]
+      },
+      "doorNote": "When you need an MCard, only the State Street entrance works.",
+      "sources": [
+        { "label": "LSA building hours", "url": "https://lsa.umich.edu/lsa/faculty-staff/facilities---operations/building-hours.html" }
+      ],
+      "spots": [
+        {
+          "id": "lsa-atrium",
+          "name": "Opportunity Hub Atrium Seating",
+          "where": "500 S State Street. First floor and the adjoining upper seating level in the renovated addition.",
+          "about": "Tables and upholstered seats overlook the glass-lined atrium. Upper seating works well for quiet work, while the tables by the Mason Hall side are better suited to talking or meeting someone.",
+          "setup": "The atrium has work tables toward Mason Hall and at the windows, alongside substantial soft seating.",
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "printing", "label": "Printing" }
+          ],
+          "amenitiesNote": {
+            "about": "Use tables toward Mason Hall or soft seats on the open atrium levels. ITS lists black-and-white printing in the main atrium.",
+            "url": "https://its.umich.edu/sites/node/3565"
+          },
+          "sources": [
+            { "label": "U-M LSA addition and open study space", "url": "https://lsa.umich.edu/opportunityhub/news-events/all-news/student-news/new-LSA-building.html" },
+            { "label": "Student study guide and photos", "url": "https://pba.umich.edu/leaf-me-be-green-study-spaces-at-michigan/" }
+          ],
+          "tags": ["quiet", "talk"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "lsa-transfer-center",
+          "name": "Transfer Student Center",
+          "where": "First floor, room 1180, 500 S State Street.",
+          "about": "A home base for LSA transfer students, with study tables, comfortable chairs, a refrigerator, and a microwave. Transfer Student Ambassadors can answer questions during staffed hours.",
+          "setup": "The center lists study tables and lounge chairs.",
+          "limits": ["It’s set up for LSA transfer students."],
+          "rooms": ["1180"],
+          "hours": {
+            "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "19:00" }]
+          },
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Refrigerator" },
+            { "kind": "microwave" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 1180 has study and lounge furniture, food storage and a microwave. Transfer Student Ambassadors staff the center.",
+            "url": "https://lsa.umich.edu/transfer/current-students.html"
+          },
+          "sources": [
+            { "label": "Transfer student hours and access", "url": "https://lsa.umich.edu/transfer/current-students.html" },
+            { "label": "Location and study amenities", "url": "https://lsa.umich.edu/transfer/about.html" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating and student services", "about": "Open tables and soft seats flank the atrium. The Transfer Student Center in 1180 has student support, a microwave and a refrigerator.", "url": "https://lsa.umich.edu/transfer/current-students.html" },
+        { "kind": "printing", "label": "Printing", "about": "The main atrium has black-and-white printing. ITS lists public access during site hours.", "url": "https://its.umich.edu/sites/node/3565" },
+        { "kind": "reflection", "about": "Room 0214 is in the basement with a bench and prayer rugs. Check the campus directory for the facilities contact.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ]
+    },
+    {
+      "id": "weill",
+      "reddit": "\"Weill Hall\" OR \"Ford School\"",
+      "name": "Weill Hall",
+      "aka": "Ford School",
+      "area": "central",
+      "address": "735 S State St",
+      "calendar": [],
+      "pin": [42.27239, -83.74029],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:30", "close": "19:30", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "ford" }
+        ]
+      },
+      "doorNote": "Ford asks everyone to be out by midnight. If your MCard doesn’t work, go to the north entrance and call Student and Academic Services at 734-764-0453.",
+      "sources": [{ "label": "Weill Hall access", "url": "https://fordschool.umich.edu/facilities" }],
+      "spots": [
+        {
+          "id": "weill-great-hall",
+          "name": "Rebecca M. Blank Great Hall",
+          "where": "735 S State Street, the main hall in Weill Hall.",
+          "about": "Large shared tables, flexible chairs, and couches fill this high-ceilinged room. It is a regular work area for Ford students and can be rearranged for school events.",
+          "setup": "Long work tables and pull-under chairs make up most of the seating.",
+          "limits": ["It can be rearranged for school events."],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Group tables" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "Long shared tables, flexible chairs and couches serve daily study. Check the setup if a program is scheduled.",
+            "url": "https://fordschool.umich.edu/academic-facilities"
+          },
+          "sources": [
+            { "label": "Ford School study-space photos", "url": "https://fordschool.umich.edu/news/2024/ford-school-adds-more-study-areas-meet-student-need" },
+            { "label": "Weill Hall academic facilities", "url": "https://fordschool.umich.edu/academic-facilities" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "weill-student-lounge",
+          "name": "Ford School Student Lounge",
+          "where": "Weill Hall, at the student lounge by the lockers.",
+          "about": "Bench seating, standing-height and regular tables, and a small prep area make this useful for working over lunch. The school lists microwaves, refrigerators, and student lockers.",
+          "setup": "Chairs and the long wall bench are paired with work-height tables.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Study tables" },
+            { "kind": "other", "label": "Kitchenette" },
+            { "kind": "lockers", "label": "Student lockers" }
+          ],
+          "amenitiesNote": {
+            "about": "The student lounge has work tables, refrigerators and microwaves near the student lockers.",
+            "url": "https://fordschool.umich.edu/news/2021/while-students-were-away-updates-weill-hall"
+          },
+          "sources": [
+            { "label": "Student lounge photos and amenities", "url": "https://fordschool.umich.edu/news/2021/while-students-were-away-updates-weill-hall" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "weill-first-alcoves",
+          "name": "First-floor Hallway Booths",
+          "where": "First floor, outside the O’Neill classrooms.",
+          "about": "Upholstered booths with table surfaces are good for a short laptop session between classes. The hallway gets busier when classes let out.",
+          "setup": "The built-in benches face full-height tables with knee room underneath.",
+          "desks": true,
+          "amenities": [{ "kind": "other", "label": "Table-height booths" }],
+          "amenitiesNote": {
+            "about": "Floor 1 booth tables by the O’Neill classrooms have upholstered seats with knee room.",
+            "url": "https://fordschool.umich.edu/news/2024/ford-school-adds-more-study-areas-meet-student-need"
+          },
+          "sources": [
+            { "label": "Ford School hallway seating description", "url": "https://fordschool.umich.edu/news/2021/while-students-were-away-updates-weill-hall" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "computers", "label": "Computing and printing", "about": "The Hudak computer lab in 3117 serves as an instructional and work site. The school lists student computing and printing between classes.", "url": "https://fordschool.umich.edu/academic-facilities" },
+        { "kind": "other", "label": "Study seating and course reserves", "about": "The Great Hall and first-floor booths have drop-in seating. The Towsley Reading Room has course reserves, worktables and outlets.", "url": "https://fordschool.umich.edu/academic-facilities" },
+        { "kind": "lockers", "label": "Student lockers and kitchen", "about": "The Ford student lounge has lockers, microwaves and refrigerators.", "url": "https://fordschool.umich.edu/news/2021/while-students-were-away-updates-weill-hall" },
+        { "kind": "reflection", "label": "Reflection space", "about": "Student Life lists a curtain-enclosed space with chairs. Ask at the school for directions.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" },
+        { "kind": "study-rooms", "label": "Ford School study rooms", "about": "Rooms 3113, 3203, 4111 and 4120. Individual and group rooms, capacity varies by room. Who can use it: Ford School community. Choose a study room in Ford’s Room Request directory and use its availability and reserve links. Ford limits requests to its community and school-related activities.", "url": "https://fordschool.umich.edu/rooms" }
+      ]
+    },
+    {
+      "id": "law-quad",
+      "reddit": "\"Aikens Commons\" OR \"Law Quad\"",
+      "name": "Aikens Commons (Law Quad)",
+      "area": "central",
+      "address": "625 S State St",
+      "calendar": [],
+      "pin": [42.27375, -83.73975],
+      "doors": {
+        "regular": [{ "days": "Sun-Sat", "open": "06:30", "close": "24:00", "entry": "law" }],
+        "finals": [
+          { "days": "Sun-Thu", "open": "06:30", "close": "24:00", "entry": "law" },
+          { "days": "Fri", "open": "07:00", "close": "20:00", "entry": "law" }
+        ]
+      },
+      "doorNote": "These follow Hutchins Hall’s posted hours for the law community. MCards stop working at midnight, but on nights the building is open until 2am, law students already inside can stay.",
+      "sources": [
+        { "label": "Law School building hours", "url": "https://reservations.law.umich.edu/hours" },
+        { "label": "Law School space policy", "url": "https://michigan.law.umich.edu/resource-center/facilities-use-and-room-reservation-policy" }
+      ],
+      "spots": [
+        {
+          "id": "aikens-upper",
+          "name": "Aikens Upper Commons",
+          "where": "Robert B. Aikens Commons, upper level by the café.",
+          "about": "An active, glass-roofed room with tables and armchairs for reading, eating, or studying with a classmate.",
+          "setup": "Full-height café tables with chairs are the main seating in the Upper Commons.",
+          "limits": ["Drop-in study here is for Michigan Law students, faculty and staff."],
+          "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Café" },
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "The glass-roofed upper Commons has café tables and lounge seats close to food service."
+          },
+          "tags": ["talk", "food"],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "aikens-lower",
+          "name": "Aikens Lower Commons",
+          "where": "One level below the glass-roofed upper Commons.",
+          "about": "Booths and larger tables support group work or a longer solo session. The Law School describes the lower level as student-oriented.",
+          "setup": "Group tables and full-height booth tables provide most seats.",
+          "limits": ["Drop-in study here is for Michigan Law students, faculty and staff."],
+          "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Booths" },
+            { "kind": "other", "label": "Group tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Use the open tables and booths on the lower level.",
+            "url": "https://michigan.law.umich.edu/law-library/library-services-students"
+          },
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating and café", "about": "Aikens Upper Commons has café tables and chairs. Aikens Lower Commons has open booths, larger tables and a separately bookable group room.", "url": "https://michigan.law.umich.edu/resource-center/facilities-use-and-room-reservation-policy" },
+        { "kind": "study-rooms", "label": "Aikens Lower Commons group study room", "about": "Lower level of Aikens Commons. Enclosed group study room. Who can use it: Michigan Law students. Use the Law Library’s booking site and choose the Lower Commons room.", "url": "https://reservations.law.umich.edu/" }
+      ]
+    },
+    {
+      "id": "jeffries",
+      "reddit": "\"Jeffries Hall\"",
+      "name": "Jeffries Hall",
+      "area": "central",
+      "address": "701 S State St",
+      "calendar": [],
+      "pin": [42.273, -83.74006],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "24:00", "entry": "law" },
+          { "days": "Sat-Sun", "open": "08:00", "close": "24:00", "entry": "law" }
+        ],
+        "finals": [{ "days": "Sun-Fri", "open": "07:00", "close": "20:00", "entry": "law" }]
+      },
+      "doorNote": "Anyone can walk in weekdays from 7:30am to 8pm, but the student lounge is for the law community.",
+      "sources": [
+        { "label": "Law School building hours", "url": "https://reservations.law.umich.edu/hours" },
+        { "label": "Law School space policy", "url": "https://michigan.law.umich.edu/resource-center/facilities-use-and-room-reservation-policy" }
+      ],
+      "spots": [
+        {
+          "id": "jeffries-lounge",
+          "name": "Jeffries Student Lounge",
+          "where": "First floor, near the Monroe Street and Oakland Street entrances.",
+          "about": "The lounge has substantial tables and upholstered chairs, with a fireplace in the room. Michigan Law gives priority to its students for quiet study and collaboration.",
+          "setup": "Several substantial work tables with chairs anchor the room.",
+          "limits": ["Drop-in study here is for Michigan Law students, faculty and staff."],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Study tables" },
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Fireplace" }
+          ],
+          "amenitiesNote": {
+            "about": "First-floor work tables and upholstered chairs sit by the fireplace.",
+            "url": "https://michigan.law.umich.edu/resource-center/facilities-use-and-room-reservation-policy"
+          },
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The first-floor student lounge serves Law School community study and group work.", "url": "https://michigan.law.umich.edu/resource-center/facilities-use-and-room-reservation-policy" }
+      ]
+    },
+    {
+      "id": "nursing",
+      "reddit": "\"nursing building\" OR \"School of Nursing\"",
+      "name": "School of Nursing",
+      "aka": "426 North Ingalls",
+      "area": "hill",
+      "address": "426 N Ingalls St",
+      "calendar": [],
+      "pin": [42.28513, -83.73846],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:30", "close": "17:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "nursing" }
+        ]
+      },
+      "doorNote": "Nursing lists building hours of 7:30am to 5pm without saying which days. Outside them, students, faculty and staff get in with an MCard, but it doesn’t say if that means only Nursing students.",
+      "sources": [
+        { "label": "Nursing student handbook", "url": "https://nursing.umich.edu/sites/default/files/content/page/2026-09/2026-27-umsn-ug-student-handbook_updated-09.26.pdf#page=13" }
+      ],
+      "spots": [
+        {
+          "id": "nursing-atrium-seating",
+          "name": "426 North Ingalls Atrium Seating",
+          "where": "426 N Ingalls Street, off the main entry by the stair.",
+          "about": "The nursing building’s open seating includes upholstered chairs and small work surfaces near the stairs. The school encourages students to study in its lounge areas. This entry is suited to short reading or laptop sessions.",
+          "setup": "The entry seating primarily uses lounge chairs with small surfaces alongside.",
+          "hoursStatus": "unconfirmed",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Small surfaces" }
+          ],
+          "amenitiesNote": {
+            "about": "The 426 N Ingalls entry has lounge chairs and small tables beside the stairs. The School of Nursing lists a separate wellness room in Building 2.",
+            "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/"
+          },
+          "sources": [
+            { "label": "University of Michigan campus tour", "url": "https://tour.umich.edu/text-based/locations/school-of-nursing/" },
+            { "label": "Nursing building directions", "url": "https://nursing.umich.edu/about/visitor-information/maps-directions" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The main-entry atrium in 426 N Ingalls has lounge seating. Check the building’s MCard entry rules." },
+        { "kind": "computers", "label": "Departmental computing and printing", "about": "ITS lists Windows computers, printing, scanning and copying in A135 for departmental use. Check the address and access on the site listing.", "url": "https://its.umich.edu/sites/node/3416" },
+        { "kind": "reflection", "label": "Wellness room", "about": "Building 2 room 4014 has seating and a sink. Student Life lists reservations by phone at 734-647-1071 for weekdays from 8 a.m.–5 p.m.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "reddit": "\"pharmacy building\"",
+      "name": "College of Pharmacy",
+      "area": "central",
+      "address": "1007 E Huron St",
+      "calendar": [],
+      "pin": [42.28158, -83.73631],
+      "doors": {
+        "regular": [{ "days": "Mon-Fri", "open": "08:00", "close": "17:00" }]
+      },
+      "sources": [{ "label": "Pharmacy building hours", "url": "https://pharmacy.umich.edu/about/facilities/" }],
+      "spots": [
+        {
+          "id": "pharmacy-student-seating",
+          "name": "Student Common Seating",
+          "where": "New College of Pharmacy building, 1007 E Huron Street.",
+          "about": "The college lists a student lounge and huddle and study spaces in the new building. Shared seating suits reading or small-group work between classes.",
+          "setup": "The common area has a large worktable and several table-height study booths.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Worktable" },
+            { "kind": "other", "label": "Study booths" }
+          ],
+          "amenitiesNote": {
+            "about": "The new College of Pharmacy building has a student lounge, study booths and huddle areas.",
+            "url": "https://pharmacy.umich.edu/about/facilities/"
+          },
+          "sources": [
+            { "label": "New building opening", "url": "https://pharmacy.umich.edu/news/university-of-michigan-celebrates-grand-opening-of-new-college-of-pharmacy-building-advancing-the-future-of-healthcare-education/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The new building has a student lounge, study booths and small huddle areas.", "url": "https://pharmacy.umich.edu/about/facilities/" },
+        { "kind": "reflection", "about": "Room 2490 is open during building hours.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ]
+    },
+    {
+      "id": "moore",
+      "reddit": "\"Moore building\" OR \"music library\"",
+      "name": "Earl V. Moore Building",
+      "aka": "Music building",
+      "area": "north",
+      "address": "1100 Baits Dr",
+      "calendar": [],
+      "pin": [42.29031, -83.72116],
+      "doors": {
+        "regular": [
+          { "days": "Sun-Sat", "open": "07:00", "close": "19:00" },
+          { "days": "Sun-Sat", "open": "19:00", "close": "24:00", "entry": "mcard" }
+        ]
+      },
+      "sources": [
+        { "label": "SMTD building hours", "url": "https://smtd.umich.edu/backstage/building-spaces-equipment-policies/" },
+        { "label": "Music Library hours", "url": "https://www.lib.umich.edu/locations-and-hours/music-library/" }
+      ],
+      "spots": [
+        {
+          "id": "moore-music-study",
+          "name": "Music Library Study Seating",
+          "where": "Enter the library on floor 3 at 1100 Baits Drive. Study seating is on floors 3 and 4.",
+          "about": "Wooden tables sit among the music stacks under an open mezzanine. The library designates the area for quiet study, so it suits reading, writing, or focused laptop work.",
+          "setup": "Work tables sit among the stacks and around the edges of the study floors.",
+          "hours": {
+            "regular": [
+              { "days": "Sun", "open": "13:00", "close": "20:00" },
+              { "days": "Mon-Thu", "open": "09:00", "close": "20:00" },
+              { "days": "Fri", "open": "09:00", "close": "17:00" }
+            ]
+          },
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Quiet tables" },
+            { "kind": "computers" },
+            { "kind": "printing", "label": "Printing" },
+            { "kind": "printing", "label": "Scanning" }
+          ],
+          "amenitiesNote": {
+            "about": "Study tables are on floors 3–4. Room 3239 has Mac and Windows computers, color and black-and-white printers and a scanner. Ask at the floor 3 library desk about loans and large-format scanning.",
+            "url": "https://its.umich.edu/sites/node/3414"
+          },
+          "sources": [
+            { "label": "U-M Library study-space guide", "url": "https://lib.umich.edu/visit-and-study/study-spaces/quiet-study-spaces/music-library-floors-3-and-4/" },
+            { "label": "Music Library hours", "url": "https://lib.umich.edu/locations-and-hours/music-library/" }
+          ],
+          "tags": ["quiet"],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "printing", "label": "Study seating and scanning", "about": "The Music Library has quiet desks and tables on floors 3–4. Its floor 3 service area has flatbed and large-format scanning.", "url": "https://www.lib.umich.edu/visit-and-study/computing-and-technology/printing-scanning-copying/" },
+        { "kind": "computers", "label": "Computing and printing", "about": "Music Library room 3239 has Mac and Windows workstations, black-and-white and color printing, and scanning. ITS also lists a site in room 1280.", "url": "https://its.umich.edu/sites/node/3414" },
+        { "kind": "equipment", "label": "Equipment loans", "about": "Ask the Music Library desk about laptop chargers, headphones and external disc drives.", "url": "https://www.lib.umich.edu/find-borrow-request/borrow-and-return/check-out-special-items-and-equipment/" },
+        { "kind": "study-rooms", "label": "Music Library research carrels", "about": "Library floor 4. Carrels with desk lighting and assigned shelf space. Who can use it: Priority for graduate students writing dissertations or preparing publications. Ask at the Music Library Information Services Desk on floor 3 or email music.library@umich.edu about a carrel. Up to three people may share each carrel.", "url": "https://lib.umich.edu/visit-and-study/study-spaces/bookable-study-spaces/music-library-carrels/" }
+      ]
+    },
+    {
+      "id": "dance",
+      "reddit": "\"dance building\"",
+      "name": "Dance Building",
+      "area": "north",
+      "address": "1000 Baits Dr",
+      "calendar": [],
+      "pin": [42.28894, -83.7217],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "dance" },
+          { "days": "Sat-Sun", "open": "00:00", "close": "24:00", "entry": "dance" }
+        ]
+      },
+      "sources": [
+        { "label": "SMTD building hours", "url": "https://smtd.umich.edu/backstage/building-spaces-equipment-policies/" }
+      ],
+      "spots": [
+        {
+          "id": "dance-towsley",
+          "name": "Towsley Lobby Seating",
+          "where": "Main entrance atrium on Baits Drive beside the Earl V. Moore Building.",
+          "about": "Soft chairs sit along floor-to-ceiling windows. The lobby is best for reading or short laptop work. It becomes a gathering space when performances or classes bring people through.",
+          "setup": "Most seats in the window-side lobby are armchairs with small side surfaces.",
+          "desks": false,
+          "amenities": [{ "kind": "other", "label": "Window-side lounge seats" }],
+          "amenitiesNote": {
+            "about": "Soft chairs and small side surfaces line the glass. Lobby traffic varies with classes and events.",
+            "url": "https://smtd.umich.edu/backstage/building-spaces-equipment-policies/"
+          },
+          "sources": [
+            { "label": "School of Music, Theatre & Dance facility guide", "url": "https://smtd.umich.edu/facilities/dance-building/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Lobby seating", "about": "The Towsley entrance has a window-side lounge area. Scheduled activity and Dance MCard access affect availability.", "url": "https://smtd.umich.edu/backstage/building-spaces-equipment-policies/" }
+      ]
+    },
+    {
+      "id": "robotics",
+      "reddit": "\"Ford Robotics\" OR FRB",
+      "name": "Ford Robotics Building",
+      "aka": "FRB",
+      "area": "north",
+      "address": "2505 Hayward St",
+      "calendar": [],
+      "pin": [42.2946, -83.70935],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "sources": [
+        { "label": "Engineering building hours", "url": "https://rpm.engin.umich.edu/michigan-engineering-building-hours/" }
+      ],
+      "spots": [
+        {
+          "id": "robotics-atrium",
+          "name": "Robotics Atrium Seating",
+          "where": "Entry level, by the yellow stairs and window wall at 2505 Hayward Street.",
+          "about": "Tables beneath the stairs and along the windows work for laptops, reading, or collaborating with a classmate. The open atrium also hosts demos and campus events.",
+          "setup": "There are clusters of full-height work tables under the stairs and toward the windows.",
+          "limits": ["Demos and events can change the layout."],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "Find tables close to the yellow stairs and window wall. Demos and other events can change the layout.",
+            "url": "https://www.robotics.umich.edu/about/facilities/ford-robotics-building/"
+          },
+          "sources": [
+            { "label": "Michigan Robotics atrium tour", "url": "https://audio.robotics.umich.edu/100-atrium.html" },
+            { "label": "Robotics building visitor information", "url": "https://robotics.umich.edu/about/facilities/ford-robotics-building/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The entry atrium has work-height tables by the yellow stairs and windows.", "url": "https://www.robotics.umich.edu/about/facilities/ford-robotics-building/" },
+        { "kind": "other", "label": "Café", "about": "Eigen Café serves food and drinks in the Ford Robotics Building. Check Michigan Dining’s posted hours.", "url": "https://dining.umich.edu/menus-locations/cafes/eigen-cafe/" }
+      ]
+    },
+    {
+      "id": "lurie-bme",
+      "reddit": "\"Lurie BME\" OR \"BME building\"",
+      "name": "Lurie Biomedical Engineering Building",
+      "aka": "BME",
+      "area": "north",
+      "address": "1101 Beal Ave",
+      "calendar": [],
+      "pin": [42.28883, -83.71353],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "sources": [
+        { "label": "Engineering building hours", "url": "https://rpm.engin.umich.edu/michigan-engineering-building-hours/" }
+      ],
+      "spots": [
+        {
+          "id": "bme-commons",
+          "name": "BME Commons",
+          "where": "Study seating in the two-story atrium at 1101 Beal Avenue.",
+          "about": "The BME community uses this open commons for studying and meeting up. A wall of south-facing windows lights the couches, chairs, and work tables. The commons also hosts BME programs.",
+          "setup": "Curved couches and lounge chairs provide much of the seating. Several work tables sit against the window wall.",
+          "limits": ["BME programs use the commons too."],
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Daylight" }
+          ],
+          "amenitiesNote": {
+            "about": "South-facing windows light the tables and lounge seats. Program setups may shift the furniture.",
+            "url": "https://designspaces.bme.umich.edu/home/about"
+          },
+          "sources": [
+            { "label": "BME Design Spaces and Commons photos", "url": "https://designspaces.bme.umich.edu/home/about" },
+            { "label": "BME facilities overview", "url": "https://bme.umich.edu/research/facilities/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating", "about": "The BME Commons has worktables and lounge chairs in the atrium.", "url": "https://designspaces.bme.umich.edu/home/about" }
+      ]
+    },
+    {
+      "id": "ewre",
+      "reddit": "EWRE",
+      "name": "Environmental and Water Resources Engineering Building",
+      "aka": "EWRE",
+      "area": "north",
+      "address": "1351 Beal Ave",
+      "calendar": [],
+      "pin": [42.29277, -83.71339],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "sources": [
+        { "label": "Engineering building hours", "url": "https://rpm.engin.umich.edu/michigan-engineering-building-hours/" }
+      ],
+      "spots": [
+        {
+          "id": "cee-connector-seating",
+          "name": "G.G. Brown–EWRE Connector Seating",
+          "where": "In the connecting corridor between G.G. Brown and EWRE, beside the elevator.",
+          "about": "A small drop-in study area with round tables and lounge chairs. The Civil and Environmental Engineering department lists it as open to anyone, with availability around events.",
+          "setup": "Most chairs and booth seats face work-height tables that leave knee room.",
+          "limits": ["It may not be free during events."],
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Work tables" },
+            { "kind": "other", "label": "Lounge chairs" },
+            { "kind": "other", "label": "Elevator nearby" }
+          ],
+          "amenitiesNote": {
+            "about": "Tables and chairs face the adjoining corridor. Use the elevator as the landmark between EWRE and G.G. Brown.",
+            "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/"
+          },
+          "sources": [
+            { "label": "CEE drop-in areas and photo", "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "other", "label": "Study seating and group work", "about": "The EWRE–G.G. Brown connector has open seating. The CEE collaboration rooms offer displays and group work surfaces.", "url": "https://cee.engin.umich.edu/resources/spaces-and-places/collaborative-study-spaces/" },
+        { "kind": "study-rooms", "label": "EWRE 31 shared collaboration tables", "about": "Lower level, tables 1 and 2. Two six-person tables with collaboration monitors and Zoom. Who can use it: CEE community. Reserve a table through CEE Skedda for up to 2 hours a day. Drop in when there is no booking.", "url": "https://umcee.skedda.com/booking?viewmapid=2f1dab2e58c34b9fa278dd9d2587fa6f" },
+        { "kind": "study-rooms", "label": "EWRE 31A", "about": "Lower level, inside EWRE 31. Eight-person group room. Who can use it: CEE graduate students and eligible CEE employees. Book via Skedda. GSI office hours receive priority.", "url": "https://umcee.skedda.com/booking?viewmapid=2f1dab2e58c34b9fa278dd9d2587fa6f" },
+        { "kind": "study-rooms", "label": "EWRE 126", "about": "Floor 1, room 126. Private collaboration room for up to 14. Who can use it: CEE community. Use Skedda for up to 4 hours a day. The booking confirmation supplies the entry passcode.", "url": "https://umcee.skedda.com/booking?viewmapid=d09a75b1a60d4b00b0124ec9889a4be8" }
+      ]
+    },
+    {
+      "id": "chrysler",
+      "reddit": "\"Chrysler Center\"",
+      "name": "Chrysler Center",
+      "area": "north",
+      "address": "2121 Bonisteel Blvd",
+      "calendar": [],
+      "pin": [42.29092, -83.71671],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "doorNote": "Based on Engineering’s general door policy, not a schedule for this building.",
+      "sources": [
+        { "label": "Engineering building hours", "url": "https://rpm.engin.umich.edu/michigan-engineering-building-hours/" }
+      ],
+      "spots": [
+        {
+          "id": "chrysler-ecas",
+          "name": "Engineering Center for Academic Success",
+          "where": "Second floor, room 273, 2121 Bonisteel Boulevard.",
+          "about": "Michigan Engineering students can study at tables or use the center’s CAEN-supported computers. The center also hosts tutoring and supplemental instruction, so activity varies with the schedule.",
+          "setup": "The center has tutoring tables and computer workstations with chair clearance.",
+          "limits": ["It’s for Michigan Engineering students."],
+          "rooms": ["273"],
+          "hoursStatus": "unconfirmed",
+          "desks": true,
+          "amenities": [
+            { "kind": "computers", "label": "CAEN computers" },
+            { "kind": "other", "label": "Tutoring" },
+            { "kind": "other", "label": "Work tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Room 273 offers Engineering students computers and group study surfaces. Check the tutoring and supplemental instruction schedule.",
+            "url": "https://ecas.engin.umich.edu/"
+          },
+          "sources": [
+            { "label": "ECAS study resources", "url": "https://ecas.engin.umich.edu/" },
+            { "label": "Room 273 location and current hours", "url": "https://ecas.engin.umich.edu/contact-us/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        },
+        {
+          "id": "chrysler-auditorium-lounge",
+          "name": "Chesebrough Auditorium Lobby Lounge",
+          "where": "2121 Bonisteel Blvd., outside Chesebrough Auditorium beside the Engineering Advising Center, room 230.",
+          "about": "Upholstered armchairs and low tables suit reading or waiting between classes. Taller stools and a few tables give you a place to set down a laptop. Expect more foot traffic around auditorium events.",
+          "setup": "The lobby mainly has armchairs and low tables, with a few pull-under seats around the edges.",
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Armchairs" },
+            { "kind": "other", "label": "Small tables" },
+            { "kind": "other", "label": "Tall stools" }
+          ],
+          "amenitiesNote": {
+            "about": "The Chesebrough lobby has soft seats around low tables with a few taller work surfaces around the edges."
+          },
+          "sources": [
+            { "label": "Engineering Advising Center and room 230", "url": "https://advising.engin.umich.edu/our-office/" },
+            { "label": "Auditorium and lobby event listing", "url": "https://events.umich.edu/event/118638" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "computers", "label": "Computing and tutoring", "about": "Room 273 houses the Engineering Center for Academic Success, with CAEN-supported stations, tables and tutoring.", "url": "https://ecas.engin.umich.edu/" },
+        { "kind": "other", "label": "Open seating", "about": "The second-floor Chesebrough Auditorium lobby has lounge chairs and a few tables, with more traffic during programs." }
+      ]
+    },
+    {
+      "id": "eecs",
+      "reddit": "\"EECS building\"",
+      "name": "Electrical Engineering and Computer Science Building",
+      "aka": "EECS",
+      "area": "north",
+      "address": "1301 Beal Ave",
+      "calendar": [],
+      "pin": [42.29239, -83.71391],
+      "doors": {
+        "regular": [
+          { "days": "Mon-Fri", "open": "07:00", "close": "19:00" },
+          { "days": "Mon-Fri", "open": "19:00", "close": "24:00", "entry": "mcard" },
+          { "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "engineering" }
+        ]
+      },
+      "sources": [
+        { "label": "Engineering building hours", "url": "https://rpm.engin.umich.edu/michigan-engineering-building-hours/" },
+        { "label": "EECS door policy", "url": "https://ece.engin.umich.edu/eecs-building-access/" }
+      ],
+      "spots": [
+        {
+          "id": "eecs-atrium-lounge",
+          "name": "Atrium-Side Study Lounge",
+          "where": "Ground floor, immediately off the main atrium by the glass-fronted lab, 1301 Beal Ave.",
+          "about": "Small round tables, curved lounge seats, and stools along the railing work for short solo or paired laptop sessions. The skylit main atrium is the wayfinding landmark. Foot traffic and table space vary around classes and events.",
+          "setup": "Round café tables and seated railing-side counters provide most work seats. Curved seats offer a lounge option.",
+          "desks": true,
+          "amenities": [
+            { "kind": "other", "label": "Round tables" },
+            { "kind": "other", "label": "Counter seats" },
+            { "kind": "other", "label": "Soft seating" }
+          ],
+          "amenitiesNote": {
+            "about": "The round tables and seated rails fit laptop work. The adjacent glass-fronted computer lab has its own access and hours.",
+            "url": "https://ece.engin.umich.edu/wp-content/uploads/sites/4/2019/10/eecs-a-brief-overview-2.pdf#page=31"
+          },
+          "sources": [
+            { "label": "U-M tour and main atrium photo", "url": "https://tour.umich.edu/text-based/locations/electrical-engineering-and-computer-science-building/" },
+            { "label": "Ground-floor lounge in the EECS building history", "url": "https://ece.engin.umich.edu/wp-content/uploads/sites/4/2019/10/eecs-a-brief-overview-2.pdf#page=31" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "computers", "label": "Computing", "about": "CAEN lists computer labs including EECS 2420. Consult the directory for lab types, hours and eligibility.", "url": "https://caen.engin.umich.edu/list/" },
+        { "kind": "other", "label": "Study seating", "about": "The atrium-side lounge has a mix of tables and lounge seats beside the main ground-floor corridor.", "url": "https://tour.umich.edu/text-based/locations/electrical-engineering-and-computer-science-building/" },
+        { "kind": "reflection", "about": "Room 3000 is near G.G. Brown on floor 3. Student Life lists stair-only access and 24-hour access for Engineering affiliates.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
+      ]
+    },
+    {
+      "id": "bursley",
+      "reddit": "Bursley",
+      "name": "Bursley Hall",
+      "area": "north",
+      "address": "1931 Duffield St",
+      "calendar": [],
+      "pin": [42.29373, -83.72077],
+      "doors": {
+        "regular": [{ "days": "Sun-Sat", "open": "00:00", "close": "24:00", "entry": "bursley" }]
+      },
+      "sources": [{ "label": "Bursley Hall", "url": "https://housing.umich.edu/residence-hall/bursley-hall/" }],
+      "spots": [
+        {
+          "id": "bursley-lounge-study",
+          "name": "Bursley Resident Lounge Seating",
+          "where": "1931 Duffield Street, in the residential lounge area.",
+          "about": "Tables and upholstered seats support laptop work or reading. The university tour shows one lounge, and MGuide’s building page lists several additional residential lounges.",
+          "setup": "Mostly sofas and loungers, with work tables along the edges.",
+          "limits": ["You need to live here or be someone’s guest."],
+          "desks": false,
+          "amenities": [
+            { "kind": "other", "label": "Soft seating" },
+            { "kind": "other", "label": "Some work tables" }
+          ],
+          "amenitiesNote": {
+            "about": "Resident lounge seating includes sofas and some work tables around the room edges. Ask the Community Center about other lounges.",
+            "url": "https://housing.umich.edu/residence-hall/bursley-hall/"
+          },
+          "sources": [
+            { "label": "Bursley study lounges in the U-M residential tour", "url": "https://tour.umich.edu/text-based/locations/bursley-hall/" }
+          ],
+          "tags": [],
+          "ratings": {},
+          "takes": []
+        }
+      ],
+      "amenities": [
+        { "kind": "computers", "label": "Resident computing", "about": "ITS lists the CLC in 2322 and its annex in 2506. Check both listings for currently available printing, scanning and computer access.", "url": "https://its.umich.edu/sites/node/3245" },
+        { "kind": "other", "label": "Resident study and dining", "about": "Housing lists resident lounges, study spaces and the dining hall. Ask the Community Center for a quieter lounge on your floor.", "url": "https://housing.umich.edu/residence-hall/bursley-hall/" },
+        { "kind": "reflection", "about": "Room 2322B has outlets, mats and a kneeler. Bursley residents use their MCard.", "url": "https://studentlife.umich.edu/explore/community-belonging/rssl/resources/" }
       ]
     }
   ]

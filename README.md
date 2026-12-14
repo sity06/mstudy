@@ -15,7 +15,7 @@ The site has four sections: **Find**, **All spots**, **Favorites** and **Setting
 - **The search** is one sentence: when you're leaving, where from, and how long you'll study. Where from is "where I am", a saved or recent place, or "manually search instead", which finds campus buildings by name, nickname or initials (IOE, BBB, the UGLI) and any address in Ann Arbor. Up to 3 places can be saved under a name like Home or Work. How long takes any length. Type hours (2.5, 1:45) or minutes (45), scroll or use the arrow keys on a computer, or tap a quick pick, including "who knows how long". Below it are **What matters today?** (including Desk space) and **Where?** (anywhere, Central or North).
 - **Results** put the best bets first. Spots that are closed or need special access fold away below them, and the special-access list points to Settings for dorm and school. **List** and **Map** switch views. On the map, yellow dots are open for you and gray dots are closed or need access. "How spots are sorted, sources and privacy" at the bottom explains the order, the credits and location.
 - **There's no score on the site.** Results are still sorted (see "How spots are sorted" below), but students judge a spot from its photos and ratings.
-- **A spot's page** starts with its photos, whether it's open, and **Show me the way**. Then each kind of detail gets its own card: today's schedule with events from U-M's calendar, before you go (anything that could stop or surprise you), what it's like (including food), finding it, getting in, ratings and reviews, and the rest of the building. Long lists open from a row. The bottom links the official pages and lists anything not known yet.
+- **A spot's page** starts with its photos, whether it's open, and **Show me the way**. Then each kind of detail gets its own card: today's schedule with events from U-M's calendar, before you go (anything that could stop or surprise you), what it's like (including food), finding it, getting in, ratings and reviews, the rest of the building, and **Amenities**. Amenities is one card that stays shut, showing just the names (Computers · Printing and scanning · Lockers); opening it says where each one is and how it works. Long lists open from a row. The bottom links the official pages and lists anything not known yet.
 - **Ratings and reviews** lead with the overall student rating, then one quote. The ratings by category and the other reviews open from rows.
 - **Favorites**: the star on a result card or a spot's page adds the spot, and the star again takes it off. The Favorites section shows them as result cards, open ones first, with status and trips for the time and place in the search. All spots marks them with a star.
 - **Settings** has:
@@ -75,7 +75,7 @@ To see only certain spots, like ones you just added, put their ids at the end of
 
 You can still add files by hand. Name them after the spot's id in **src/spots.json**, like `fishbowl.jpg`, or `fishbowl-1.jpg` and `fishbowl-2.jpg`, and run the build. **Only put photos in photos/ if you took them or they're licensed for reuse.**
 
-A spot with more than three photos shows "+2" on the last one, and tapping opens them all. Yours show up as "Student photo", ahead of any others. A licensed photo from somewhere else needs its credit in **photos/credits.json**, and a license that allows reuse. If you changed it, say how with `"edit": "cropped"`. The Ross photo's license doesn't allow commercial use, so replace it if the site ever makes money.
+A spot with more than three photos shows "+2" on the last one, and tapping opens them all. Yours show up as "Student photo", ahead of any others. A licensed photo from somewhere else needs its credit in **photos/credits.json**, and a license that allows reuse. If you changed it, say how with `"edit": "cropped"`. A photo whose entry in **photos/credits.json** or **photos/private/sources.json** has an `"added"` date comes after the ones without, so new photos never push the old ones out of the first spots. The Ross photo's license doesn't allow commercial use, so replace it if the site ever makes money.
 
 If an official page shows the spot, add it as `photoPage`. The spot links to it, and so does its card when there's no photo yet. Most official U-M photos can't be copied. The library's can, as long as nobody in them is easy to identify.
 
@@ -84,7 +84,7 @@ If an official page shows the spot, add it as `photoPage`. The spot links to it,
 Each spot in **src/spots.json** can have:
 
 - **setup**: the seating and equipment.
-- **desks**: `true` if it's mostly desks or tables, `false` if it's mostly couches and lounge chairs. It counts when someone picks "Desk space", and shows on the spot's page. Leave it out until someone has checked. The build says how many spots have it.
+- **desks**: `true` if more than half the seats are desk seats, `false` if not. A desk seat is a chair that pulls under a work-height table, desk or counter, and computer stations count. Coffee tables, side tables and chair trays don't. It counts when someone picks "Desk space", and shows on the spot's page. Leave it out until someone has checked. The build says how many spots have it.
 - **limits**: what could stop someone or surprise them, most important first. An empty list means someone looked and found none. Leave it out if nobody has.
 - **rooms**: words that match the spot's room on U-M's events calendar, so the page can warn about events there. The building's **calendar** has its number on that calendar.
 - **plan**: the official floor plan. **visited**: the date a student checked it in person.
@@ -101,6 +101,26 @@ Each spot in **src/spots.json** can have:
 ~~~
 
 `door` is a door's name from **src/doors.json**. Leave it out if the steps work from any door. The page shows the way from the door they're using first, then the others. `stepFree` means that way has no stairs, so the page offers it to anyone using a door with steps. Instead of `sources`, use `"walked": "2026-12-20"` for steps a student wrote after walking them. Describe landmarks, not just left and right, so the steps still help someone who came in a different way.
+
+### Amenities
+
+Computers, printing, rooms to book, equipment to borrow, lockers, reflection rooms and the like go in `amenities`. Put them on the building when the whole building shares them, or on a spot when they're only there. A spot's page shows both, its own first.
+
+~~~json
+"amenities": [
+  { "kind": "printing", "about": "Where it is and how to use it.", "url": "https://the-official-page" },
+  { "kind": "lockers", "about": "Where they are, and whether you need your own lock." },
+  { "kind": "other", "label": "Piano", "about": "Where it is and when you can play it." }
+]
+~~~
+
+- **kind** is one of the names in `amenityKinds` at the top of **src/spots.json**, which also sets the label and the order they're shown in. Add a kind there when one keeps coming up. For a one-off, use `"other"` with its own `label`.
+- **about** says where it is and how it works. **url** is the official page, if there is one. **label** can also rename a kind for one place, like "Color printing".
+- A spot's short features, like `{ "kind": "other", "label": "Booths" }`, can leave out `about`. They're listed together at the top of the card, and one with the same name as a building amenity borrows its description.
+- **amenitiesNote** on a spot is a sentence or two about its features: `{ "about": "...", "url": "https://..." }`.
+- Each room you can book is its own `"study-rooms"` amenity, with the room's name as its `label`, and where it is, who can book it and how in `about`.
+- Searching under All spots also looks through amenity names, so "printing" or "booths" finds them.
+- The build stops on an unknown kind, a missing label, or the same one listed twice, and says how many buildings have amenities so far. Notes about a place to eat stay in the building's `perks`.
 
 Anything missing is listed on the spot's page as something we don't have yet.
 

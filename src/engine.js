@@ -417,6 +417,7 @@ const StudyEngine = (() => {
       ["setup", !spot.setup],
       ["photo", !spot.photos && !spot.photoPage],
       ["ratings", !fromStudents],
+      ["amenities", !spot.amenities?.length && !building.amenities?.length],
     ].filter(([, missing]) => missing).map(([name]) => name);
   }
 

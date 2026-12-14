@@ -10,7 +10,9 @@ What to look at before anyone else can open the site. Nothing here blocks person
 - [ ] Email idstandards@umich.edu about the name and look. The name has "M" and "Study" in it, and U-M is strict about its marks.
 - [ ] Decide if the name is too close to [UMStudy](https://apps.apple.com/us/app/umstudy/id6749000095), an iPhone app for U-M tutoring and study groups. This matters most for the App Store.
 - [ ] Recheck hours for the current term, then run `py check.py`.
-- [ ] Mark desk space on each spot (`"desks": true` or `false` in **src/spots.json**). The build says how many are done. Until then, "Desk space" only moves the spots that have it.
+- [ ] Mark desk space on the spots still missing it (`"desks": true` or `false` in **src/spots.json**). The build says how many are done. Until then, "Desk space" only moves the spots that have it.
+- [ ] Add doors (**src/doors.json**) and food (**src/food.json**) for the 19 buildings added in December 2026. Until then, routes go to the building itself and the spot shows no food. The build lists them.
+- [ ] Find posted hours for the Connector lounge (603 E Madison) and ISR's James S. Jackson Atrium, then add them. They're left out because the site never guesses hours.
 
 ## Only allowed while the site makes no money
 

@@ -525,6 +525,35 @@ dialog::backdrop { background: rgb(5 9 16 / .65); }
 .more[open] > summary { margin-bottom: 10px; }
 .more > :not(summary) { padding-inline: 4px; }
 .fold > summary { padding: 0; }
+
+/* Amenities: one card that opens. */
+.amenities { display: block; }
+.amenities > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: auto; padding-block: 0; list-style: none; cursor: pointer; }
+.amenities > summary::-webkit-details-marker { display: none; }
+.amenities > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .15s;
+}
+.amenities[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.amenities[open] > summary { margin-bottom: 12px; }
+.amenity-preview { margin-top: 2px; color: var(--muted); font-size: .9rem; }
+.amenities[open] .amenity-preview { display: none; }
+.amenity-list { display: grid; gap: 10px; }
+.amenity-list p { color: var(--muted); font-size: .93rem; }
+.amenity-list a { font-size: .93rem; }
+.amenity-plain { font-weight: 600; }
+.amenity-note { color: var(--muted); font-size: .93rem; }
+.amenity-note a { font-size: .93rem; }
+.amenities h4 + * { margin-top: 2px; }
+.amenity-plain + *, .amenity-note + .amenity-list { margin-top: 8px; }
+.amenities * + h4 { margin-top: 14px; }
 .fold[open] > summary { margin-bottom: 4px; }
 .doors ul { display: grid; gap: 4px; margin-bottom: 6px; }
 .doors p + p { margin-top: 6px; }

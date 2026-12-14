@@ -8,7 +8,7 @@ As a student myself, I’ve gotten frustrated with the constant growing pain of 
 
 When I searched online, information about the study spots inside each building was either too general or too vague, both about where they are and what they’re like. So I created this project in the hope that students could know what a spot is like before they go, check that it will be open for as long as they need, and get there without the guesswork.
 
-Right now, MStudy covers 63 study spots in 37 buildings on Central Campus, North Campus and the Hill.
+Right now, MStudy covers 115 study spots in 56 buildings on Central Campus, North Campus and the Hill.
 
 *MStudy is an independent project, made and run by students. It isn’t an official University of Michigan site, and the university doesn’t run, sponsor or endorse it.*
 
@@ -39,6 +39,9 @@ Right now, MStudy covers 63 study spots in 37 buildings on Central Campus, North
   - In Settings, you can pick your dorm (or “No dorm / commuter”) and your school from lists of every one on campus. Study spaces your MCard opens join your results, and the lists show which picks open any.
 - **Food Nearby**
   - Each spot says whether there’s food in the building, or how many minutes’ walk it is to the closest place, cafés included. The places themselves are one tap away.
+- **Amenities**
+  - A spot’s page has an Amenities card that lists what’s at the spot and in the building, like booths, computers, printing, lockers, a reflection room or rooms you can book. Tap it to see where each one is and how it works. Searching All spots finds them too.
+  - “Desk space” counts a spot when more than half its seats pull up to a table, desk or counter, computer stations included. Coffee tables and side tables don’t count.
 - **Favorites**
   - Tap the star on any spot to add it to Favorites. That section shows whether each one is open and how long it takes to get there, with the open ones first.
 - **Settings**

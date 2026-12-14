@@ -23,7 +23,7 @@
     time: "Open long enough", commute: "Trip", seats: "Getting a seat", vibe: "Vibe", warmth: "Warmth", quiet: "Quiet",
     talk: "Okay to talk", outlets: "Outlets", desks: "Desk space", light: "Daylight", food: "Food nearby", student: "Student rating",
   };
-  const GAP_WORDS = { hours: "confirmed hours", limits: "what could get in the way", setup: "what the seating is like", photo: "a photo", ratings: "student ratings" };
+  const GAP_WORDS = { hours: "confirmed hours", limits: "what could get in the way", setup: "what the seating is like", photo: "a photo", ratings: "student ratings", amenities: "amenities like printers and lockers" };
   const TAG_WORDS = { quiet: "Quiet", talk: "Okay to talk", food: "Food nearby" };
   const AREAS = { central: "Central Campus", hill: "The Hill", north: "North Campus" };
 
@@ -1189,8 +1189,9 @@
 
     for (const [area, label] of Object.entries(AREAS)) {
       const buildings = data.buildings.filter(building => building.area === area).map(building => {
-        const whole = matches(`${building.name} ${building.aka ?? ""} ${building.address}`);
-        const spots = building.spots.filter(spot => whole || matches(`${spot.name} ${spot.where} ${spot.about} ${spot.tags.join(" ")}`));
+        const whole = matches(`${building.name} ${building.aka ?? ""} ${building.address} ${amenityWords(building)}`);
+        const spots = building.spots.filter(spot => whole
+          || matches(`${spot.name} ${spot.where} ${spot.about} ${spot.setup ?? ""} ${spot.tags.join(" ")} ${amenityWords(spot)}`));
         return { building, spots };
       }).filter(({ spots }) => spots.length);
       if (!buildings.length) continue;
@@ -1378,6 +1379,44 @@
       }))) : null);
   }
 
+  // Computers, printing, lockers and the like, folded shut so they don't crowd the page.
+  // Closed, it shows just the names. Open, it says where each one is and how it works.
+  const amenityName = amenity => amenity.label ?? data.amenityKinds[amenity.kind];
+  // Searching "printing" or "booths" finds the spots that have them.
+  const amenityWords = item => [...(item.amenities ?? []).flatMap(amenity => [amenityName(amenity), data.amenityKinds[amenity.kind] ?? ""]),
+    item.amenitiesNote?.about ?? ""].join(" ");
+
+  function amenitiesPanel(spot, building) {
+    const kinds = Object.keys(data.amenityKinds);
+    const order = amenity => amenity.kind === "other" ? kinds.length : kinds.indexOf(amenity.kind);
+    const sorted = list => [...(list ?? [])].sort((a, b) => order(a) - order(b));
+    const inBuilding = building.amenities ?? [];
+    // A spot's feature with no words of its own borrows the building's, when the building describes the same thing.
+    const here = sorted((spot.amenities ?? []).map(mine => mine.about || mine.url ? mine
+      : { ...(inBuilding.find(other => amenityName(other) === amenityName(mine)) ?? {}), ...mine }));
+    const shared = sorted(inBuilding).filter(amenity => !here.some(mine => amenityName(mine) === amenityName(amenity)));
+    const note = spot.amenitiesNote;
+    if (!here.length && !shared.length && !note) return null;
+    const plain = here.filter(amenity => !amenity.about && !amenity.url);
+    const described = here.filter(amenity => amenity.about || amenity.url);
+    const list = amenities => amenities.length ? h("ul", { class: "amenity-list" }, amenities.map(amenity => h("li", {},
+      h("strong", {}, amenityName(amenity)),
+      amenity.about ? h("p", {}, amenity.about) : null,
+      amenity.url ? external("More about this", amenity.url) : null))) : null;
+    const grouped = (here.length || note) && shared.length;
+    return h("details", { class: "panel amenities" },
+      h("summary", {},
+        h("div", {},
+          h("h3", {}, "Amenities"),
+          h("p", { class: "amenity-preview" }, [...here, ...shared].map(amenityName).join(" · ")))),
+      grouped ? h("h4", {}, "At this spot") : null,
+      plain.length ? h("p", { class: "amenity-plain" }, plain.map(amenityName).join(" · ")) : null,
+      note ? h("p", { class: "amenity-note" }, note.about, note.url ? [" ", external("More about this", note.url)] : null) : null,
+      list(described),
+      grouped ? h("h4", {}, `Elsewhere in ${building.name}`) : null,
+      list(shared));
+  }
+
   // Where the facts came from, and what we still don't know.
   function detailFooter(spot, building) {
     const sources = [...(spot.sources ?? []), ...building.sources];
@@ -1427,6 +1466,7 @@
       gettingInPanel(building),
       reviewsPanel(spot),
       buildingPanel(spot, building, result, ctx),
+      amenitiesPanel(spot, building),
       detailFooter(spot, building),
     ].filter(Boolean));
     return way.button;

@@ -178,6 +178,37 @@ def check_inside(spot, building):
         date.fromisoformat(inside["walked"])
 
 
+AMENITY_FIELDS = {"kind", "label", "about", "url"}
+
+
+def check_amenities(item, label, kinds):
+    """Computers, printing, lockers and the like. A kind from amenityKinds, or "other" with its own label."""
+    amenities = item.get("amenities", [])
+    if not isinstance(amenities, list):
+        raise ValueError(f"{label}: amenities should be a list")
+    seen = set()
+    for amenity in amenities:
+        if not isinstance(amenity, dict):
+            raise ValueError(f"{label}: each amenity looks like {{\"kind\": \"printing\", \"about\": \"...\"}}")
+        where = f"{label}, amenity {amenity.get('label') or amenity.get('kind')!r}"
+        if not set(amenity) <= AMENITY_FIELDS or "kind" not in amenity:
+            raise ValueError(f"{where}: needs a kind, and can only have {sorted(AMENITY_FIELDS)}")
+        if amenity["kind"] != "other" and amenity["kind"] not in kinds:
+            raise ValueError(f"{where}: unknown kind. Add it to amenityKinds, or use \"other\" with a label")
+        if amenity["kind"] == "other" and not amenity.get("label"):
+            raise ValueError(f"{where}: \"other\" needs a label")
+        if "url" in amenity and not amenity["url"].startswith("https://"):
+            raise ValueError(f"{where}: url should start with https://")
+        name = amenity.get("label") or amenity["kind"]
+        if name in seen:
+            raise ValueError(f"{where}: listed twice")
+        seen.add(name)
+    note = item.get("amenitiesNote")
+    if note is not None and (not isinstance(note, dict) or not note.get("about") or not set(note) <= {"about", "url"}
+                             or not note.get("url", "https://").startswith("https://")):
+        raise ValueError(f"{label}: amenitiesNote looks like {{\"about\": \"...\", \"url\": \"https://...\"}}")
+
+
 def check_lists(item, label, *fields):
     """A string here would be shown one letter at a time, so catch it now."""
     for field in fields:
@@ -203,11 +234,14 @@ def photo_files(folder):
 
 
 def saved_photos():
-    """Every photo with its credit, in the order the site shows them: students' own, then private, then credited."""
+    """Every photo with its credit, in the order the site shows them: students' own, then private, then credited.
+
+    Photos with an "added" date come after the ones without, so new photos never push out the ones already shown."""
     sources, credits = read_json(SOURCES), read_json(CREDITS)
     private = [(path, {"private": True, **sources.get(path.name, {})}) for path in photo_files(PRIVATE)]
     others = [(path, credits.get(path.name, {})) for path in photo_files(PHOTOS)]
-    return [photo for photo in others if not photo[1]] + private + [photo for photo in others if photo[1]]
+    ordered = [photo for photo in others if not photo[1]] + private + [photo for photo in others if photo[1]]
+    return sorted(ordered, key=lambda photo: photo[1].get("added", ""))
 
 
 def spot_for(path, spots):
@@ -233,6 +267,7 @@ def add_photos(data, notices, public):
         elif not spot:
             notices.append(f"Skipped {folder}/{path.name}. Its name doesn't match a spot id in src/spots.json.")
         else:
+            details = {key: value for key, value in details.items() if key != "added"}
             spot.setdefault("photos", []).append({"src": f"{folder}/{path.name}", **details})
             if path.stat().st_size > BIG_PHOTO:
                 notices.append(f"{folder}/{path.name} is {path.stat().st_size / 1e6:.1f} MB. Shrink it so phones load it quickly.")
@@ -324,7 +359,8 @@ def compile_data(data, today, notices):
     for building in data["buildings"]:
         if building["area"] not in AREAS:
             raise ValueError(f"{building['id']}: unknown area {building['area']!r}")
-        check_lists(building, building["id"], "limits", "calendar")
+        check_lists(building, building["id"], "limits", "calendar", "perks")
+        check_amenities(building, building["id"], data["amenityKinds"])
         building["doors"] = compile_hours(building.get("doors"), building["id"], groups)
         for spot in building["spots"]:
             if spot["id"] in seen:
@@ -332,12 +368,16 @@ def compile_data(data, today, notices):
             seen.add(spot["id"])
             check_spot(spot, data["reviewSources"], old)
             check_inside(spot, building)
+            check_amenities(spot, spot["id"], data["amenityKinds"])
             for field in ("doors", "hours"):
                 if field in spot:
                     spot[field] = compile_hours(spot[field], spot["id"], groups)
             # The page has no place for a spot without hours, so find them first.
             if not (spot.get("doors") or building["doors"]):
                 raise ValueError(f"{spot['id']}: no hours. Add doors to {building['id']} or to the spot.")
+    listed = sum(bool(building.get("amenities")) for building in data["buildings"])
+    if listed < len(data["buildings"]):
+        notices.append(f"Amenities are listed for {listed} of {len(data['buildings'])} buildings.")
     desks = sum("desks" in spot for building in data["buildings"] for spot in building["spots"])
     if desks < len(seen):
         notices.append(f"Desk space is marked on {desks} of {len(seen)} spots.")
