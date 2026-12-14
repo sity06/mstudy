@@ -13,3 +13,7 @@ ios/*.xcodeproj/
 ios/build/
 ios/Payload/
 ios/*.ipa
+ios/MStudy/Assets.xcassets/AppIcon.appiconset/icon.png
+ios/inter/
+ios/inter.zip
+ios/build.log

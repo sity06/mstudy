@@ -268,7 +268,9 @@ Choices are kept in the browser's local storage under `mstudy`: the dorm and sch
 
 After each push that changes **ios/** or the site's code, GitHub builds an unsigned **MStudy.ipa** on its Mac machines and puts it on the [iphone-app release](https://github.com/sity06/mstudy/releases/tag/iphone-app). The site itself updates in the app without reinstalling, so only changes to the app need a new install.
 
-To install it for free, use [Sideloadly](https://sideloadly.io) on Windows: plug in the iPhone, drag in MStudy.ipa, sign in with an Apple ID, and start. Apple only lets an app installed this way run for 7 days at a time, with 3 such apps on a phone. Sideloadly can refresh it over Wi-Fi while the computer is on. The app has no icon yet.
+To install it for free, use [Sideloadly](https://sideloadly.io) on Windows: plug in the iPhone, drag in MStudy.ipa, sign in with an Apple ID, and start. Apple only lets an app installed this way run for 7 days at a time, with 3 such apps on a phone. Sideloadly can refresh it over Wi-Fi while the computer is on.
+
+The app icon is the MStudy wordmark in the dark theme's colors, drawn on each build by **ios/make-icon.swift**. It uses the font [Inter](https://rsms.me/inter/) (SIL Open Font License), since Apple's license for SF Pro doesn't allow it in a logo. The latest icon is on the release page as icon.png.
 
 ## Try location on your computer
 

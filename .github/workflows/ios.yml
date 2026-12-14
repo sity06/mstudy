@@ -27,15 +27,28 @@ jobs:
         run: |
           python build.py --public
           cp index.html ios/MStudy/index.html
+      # The icon's font is Inter (SIL Open Font License), since Apple's SF Pro can't be used in a logo.
+      - name: Draw the icon
+        working-directory: ios
+        run: |
+          curl -sSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -q inter.zip -d inter
+          font=$(find inter -name 'InterDisplay-ExtraBold.ttf' | head -1)
+          [ -n "$font" ] || font=$(find inter -name 'Inter-ExtraBold.ttf' | head -1)
+          echo "::notice::Icon font: $font"
+          swift make-icon.swift "$font" MStudy/Assets.xcassets/AppIcon.appiconset/icon.png
       - name: Build the app
         working-directory: ios
         run: |
+          set -o pipefail
           brew install xcodegen
           xcodegen generate
+          echo "::notice::$(xcodebuild -version | tr '\n' ' ')"
           xcodebuild -project MStudy.xcodeproj -scheme MStudy -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }} build
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} build 2>&1 | tee build.log \
+            || { grep -E "error:|error \(|fatal|not installed|requires" build.log | sort -u | head -20 | sed 's/^/::error::/'; exit 1; }
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/MStudy.app Payload/
           zip -qry MStudy.ipa Payload
@@ -46,4 +59,4 @@ jobs:
         run: |
           gh release view iphone-app >/dev/null 2>&1 || gh release create iphone-app --prerelease \
             --title "iPhone app" --notes "MStudy.ipa, rebuilt on every change. Install it with Sideloadly. See the README."
-          gh release upload iphone-app MStudy.ipa --clobber
+          gh release upload iphone-app MStudy.ipa MStudy/Assets.xcassets/AppIcon.appiconset/icon.png --clobber
