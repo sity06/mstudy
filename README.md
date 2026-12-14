@@ -260,7 +260,7 @@ Choices are kept in the browser's local storage under `mstudy`: the dorm and sch
 ## Later plans
 
 - **Accounts, if the site is published.** Signing in would be optional, so saved places, favorites and settings can follow someone to another device, and the planned review system knows who wrote each review. Everything keeps working without one. It would need a server (free tiers like Supabase or Firebase would do), a privacy policy and a way to delete an account. U-M's own login isn't open to unofficial sites without U-M's approval.
-- **The iPhone app** keeps the same choices in the app's own storage, which lasts until the app is deleted, and can back them up through iCloud with no MStudy server.
+- **iCloud backup in the iPhone app.** The app keeps choices in its own storage until it's deleted. It could also back them up through iCloud, with no MStudy server.
 
 ## iPhone app
 
@@ -268,7 +268,34 @@ Choices are kept in the browser's local storage under `mstudy`: the dorm and sch
 
 After each push that changes **ios/** or the site's code, GitHub builds an unsigned **MStudy.ipa** on its Mac machines and puts it on the [iphone-app release](https://github.com/sity06/mstudy/releases/tag/iphone-app). The site itself updates in the app without reinstalling, so only changes to the app need a new install.
 
-To install it for free, use [Sideloadly](https://sideloadly.io) on Windows: plug in the iPhone, drag in MStudy.ipa, sign in with an Apple ID, and start. Apple only lets an app installed this way run for 7 days at a time, with 3 such apps on a phone. Sideloadly can refresh it over Wi-Fi while the computer is on.
+### Install it on an iPhone (free, with Sideloadly)
+
+An app from outside the App Store has to be "sideloaded": signed with your own Apple ID, then installed from a computer. With a free Apple ID, it runs for 7 days before it needs a refresh, and a phone can have 3 such apps at once. The paid Apple Developer Program ($99 a year) removes those limits and adds TestFlight.
+
+One-time setup on Windows:
+
+1. Install [Sideloadly](https://sideloadly.io), the Windows download on its home page.
+2. Install iTunes and iCloud from the "Web iTunes" and "Web iCloud" links on Sideloadly's site, not from the Microsoft Store. If the Store versions are installed, uninstall them first. Restart afterward.
+   - After the restart, Windows may say Bonjour's `mdnsNSP.dll` "is blocked from loading into the Local Security Authority". That's harmless: tick "Don't show this message again" and cancel. Don't turn off the protection to stop it.
+   - To check the setup, Settings → Apps should list iTunes, iCloud and Apple Mobile Device Support, and the Services app should show Apple Mobile Device Service running.
+3. Plug in the iPhone with a cable that carries data (many only charge), unlock it, and tap **Trust**. If no Trust prompt appears, Windows isn't seeing the phone: try another cable or port.
+
+Each install:
+
+1. Download [MStudy.ipa](https://github.com/sity06/mstudy/releases/download/iphone-app/MStudy.ipa).
+2. In Sideloadly, check the iPhone shows under iDevice, drag in MStudy.ipa, enter the Apple ID, and click **Start**. Enter the password and the code Apple sends.
+3. On the iPhone, the first time: Settings → General → VPN & Device Management → trust the Apple ID's developer app, and turn on Settings → Privacy & Security → **Developer Mode** (it restarts).
+
+To keep it from expiring, turn on Sideloadly's automatic refresh and tick "Sync with this iPhone over Wi-Fi" for the phone in iTunes. It then refreshes over Wi-Fi whenever the computer is on. Otherwise, plug in and click Start again within 7 days.
+
+### Why not SideStore
+
+SideStore can refresh apps on the phone itself, with a Shortcuts automation, but it was tried and set aside in December 2026:
+
+- It needs a local VPN app. LocalDevVPN and StosVPN aren't in the App Store in every country, and a regular VPN such as ProtonVPN doesn't work. SideStore's older WireGuard method does: install [WireGuard](https://apps.apple.com/app/wireguard/id1441195209), import [SideStore.conf](https://github.com/SideStore/SideStore/releases/download/0.3.1/SideStore.conf) with + → Create from file or archive, and switch it on. SideStore's docs call WireGuard outdated, and it only works with some SideStore versions.
+- Signing in to SideStore failed with an "ADI" error, even after Reset adi.pb and a clean reinstall from [iloader](https://github.com/nab138/iloader/releases). iloader itself signed in fine, so the trouble was SideStore's sign-in on the phone.
+
+Sideloadly needs neither the VPN nor SideStore's sign-in.
 
 The app icon is the MStudy wordmark in the dark theme's colors, drawn on each build by **ios/make-icon.swift**. It uses the font [Inter](https://rsms.me/inter/) (SIL Open Font License), since Apple's license for SF Pro doesn't allow it in a logo. The latest icon is on the release page as icon.png.
 

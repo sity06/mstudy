@@ -2,7 +2,7 @@
 
 ## Overview
 
-MStudy is a website (with an app in development) that students can use the same way they use M-Bus or MDex. Its goal is to help students quickly find detailed information about study spots around campus, and then get them there in just a few clicks. If you allow it, MStudy can use your location to time the trip and walk you to the right door.
+MStudy is a website (with an iPhone app in testing) that students can use the same way they use M-Bus or MDex. Its goal is to help students quickly find detailed information about study spots around campus, and then get them there in just a few clicks. If you allow it, MStudy can use your location to time the trip and walk you to the right door.
 
 As a student myself, I’ve gotten frustrated with the constant growing pain of figuring out where I’m going to study after classes. Is it going to be too busy? I’ve never been there before, so what’s it like? When I’d get there, it’d be freezing, and the nearest outlet must have been in some pocket dimension. Then I’d end up throwing in the towel and going home.
 
