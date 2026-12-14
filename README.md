@@ -262,6 +262,14 @@ Choices are kept in the browser's local storage under `mstudy`: the dorm and sch
 - **Accounts, if the site is published.** Signing in would be optional, so saved places, favorites and settings can follow someone to another device, and the planned review system knows who wrote each review. Everything keeps working without one. It would need a server (free tiers like Supabase or Firebase would do), a privacy policy and a way to delete an account. U-M's own login isn't open to unofficial sites without U-M's approval.
 - **The iPhone app** keeps the same choices in the app's own storage, which lasts until the app is deleted, and can back them up through iCloud with no MStudy server.
 
+## iPhone app
+
+**ios/** is a small app that shows the live site full-screen, and a copy of the site built into the app when there's no connection. Favorites and settings are kept in the app. Maps, the bus app and source links open in their own apps.
+
+After each push that changes **ios/** or the site's code, GitHub builds an unsigned **MStudy.ipa** on its Mac machines and puts it on the [iphone-app release](https://github.com/sity06/mstudy/releases/tag/iphone-app). The site itself updates in the app without reinstalling, so only changes to the app need a new install.
+
+To install it for free, use [Sideloadly](https://sideloadly.io) on Windows: plug in the iPhone, drag in MStudy.ipa, sign in with an Apple ID, and start. Apple only lets an app installed this way run for 7 days at a time, with 3 such apps on a phone. Sideloadly can refresh it over Wi-Fi while the computer is on. The app has no icon yet.
+
 ## Try location on your computer
 
 Browsers only share location with secure pages. If it doesn't work from the file and `py add_photos.py` is running, open http://127.0.0.1:8124/index.html. Otherwise, run this and open http://localhost:8000.

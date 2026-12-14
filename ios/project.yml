@@ -1,0 +1,33 @@
+# XcodeGen turns this into MStudy.xcodeproj on GitHub's Mac (see .github/workflows/ios.yml).
+name: MStudy
+options:
+  bundleIdPrefix: io.github.sity06
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MStudy:
+    type: application
+    platform: iOS
+    sources:
+      - path: MStudy
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.sity06.mstudy
+        PRODUCT_NAME: MStudy
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+    info:
+      path: MStudy/Info.plist
+      properties:
+        CFBundleDisplayName: MStudy
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        NSLocationWhenInUseUsageDescription: MStudy uses your location only when you ask, to time the trip and show the way.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true

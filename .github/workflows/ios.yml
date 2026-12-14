@@ -1,0 +1,49 @@
+# Builds the iPhone app as an unsigned MStudy.ipa and puts it on the "iphone-app" release.
+# Sideloadly (or another sideloading tool) signs it with your Apple ID when it installs.
+name: iPhone app
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "src/**", "build.py", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build the site copy the app uses offline
+        run: |
+          python build.py --public
+          cp index.html ios/MStudy/index.html
+      - name: Build the app
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project MStudy.xcodeproj -scheme MStudy -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/MStudy.app Payload/
+          zip -qry MStudy.ipa Payload
+      - name: Publish
+        working-directory: ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view iphone-app >/dev/null 2>&1 || gh release create iphone-app --prerelease \
+            --title "iPhone app" --notes "MStudy.ipa, rebuilt on every change. Install it with Sideloadly. See the README."
+          gh release upload iphone-app MStudy.ipa --clobber

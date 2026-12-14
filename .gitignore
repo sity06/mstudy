@@ -7,3 +7,9 @@ page-copies/
 photos/private/
 photos/removed/
 my-old-reviews.json
+ios/MStudy/index.html
+ios/MStudy/Info.plist
+ios/*.xcodeproj/
+ios/build/
+ios/Payload/
+ios/*.ipa
